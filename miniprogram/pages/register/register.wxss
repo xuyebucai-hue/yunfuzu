@@ -1,0 +1,29 @@
+page { background-color: #f8f9fa; padding-bottom: 80rpx; }
+.container { display: flex; flex-direction: column; align-items: center; }
+
+/* 超明显的返回按钮 */
+.nav-back { width: 100%; padding: 0 40rpx 30rpx; font-size: 32rpx; color: #2c3e50; font-weight: bold; display: flex; align-items: center; box-sizing: border-box; }
+.back-icon { font-size: 56rpx; margin-right: 12rpx; margin-top: -8rpx; color: #6b6dfa; font-weight: 300; }
+
+/* 顶部胶囊 */
+.role-toggle-wrap { width: 100%; display: flex; justify-content: center; margin-bottom: 30rpx; }
+.role-toggle { background: #fff; display: flex; border-radius: 60rpx; padding: 10rpx; box-shadow: 0 6rpx 20rpx rgba(0,0,0,0.04); width: 360rpx; }
+.role-btn { flex: 1; text-align: center; height: 70rpx; line-height: 70rpx; font-size: 26rpx; color: #666; border-radius: 50rpx; font-weight: 500; transition: all 0.2s; }
+.role-btn.active { background: linear-gradient(135deg, #6b6dfa, #9774f8); color: #fff; box-shadow: 0 4rpx 12rpx rgba(107,109,250,0.3); }
+
+/* 修复长条形头像：强制固定宽高为正方形 */
+.gradient-card.avatar-card { width: 240rpx; height: 240rpx; background: linear-gradient(135deg, #6b6dfa, #9774f8); border-radius: 40rpx; padding: 0; margin-bottom: 40rpx; color: #fff; box-shadow: 0 15rpx 30rpx rgba(107,109,250,0.25); display: flex; flex-direction: column; justify-content: center; align-items: center; flex-shrink: 0; }
+.avatar-box { width: 100rpx; height: 100rpx; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 50rpx; margin-bottom: 12rpx; border: 4rpx solid rgba(255,255,255,0.5); }
+.avatar-text { font-size: 22rpx; opacity: 0.9; }
+
+/* 表单区域 */
+.section-title { width: 85%; font-size: 26rpx; color: #a0aec0; margin-bottom: 15rpx; font-weight: bold; text-align: left; }
+.white-card { width: 85%; background: #fff; border-radius: 30rpx; padding: 10rpx 40rpx; margin-bottom: 40rpx; box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.03); box-sizing: border-box; }
+.input-row { display: flex; align-items: center; height: 110rpx; border-bottom: 2rpx solid #f0f2f5; }
+.border-none { border-bottom: none; }
+.label { width: 140rpx; font-size: 28rpx; font-weight: 600; color: #2c3e50; }
+.input-row input { flex: 1; font-size: 28rpx; color: #333; }
+.ph-color { color: #a0aec0; font-size: 26rpx; }
+
+/* 底部按钮 */
+.gradient-btn { width: 85% !important; background: linear-gradient(135deg, #6b6dfa, #9774f8); color: #fff; border-radius: 50rpx; height: 100rpx; line-height: 100rpx; font-size: 32rpx; font-weight: bold; margin-bottom: 40rpx; box-shadow: 0 12rpx 30rpx rgba(107,109,250,0.3); }

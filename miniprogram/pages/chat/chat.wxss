@@ -1,0 +1,155 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f5f6fa;
+  overflow: hidden;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 30rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+}
+
+.nav-back {
+  padding: 10rpx;
+}
+
+.back-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.nav-new {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.new-icon {
+  font-size: 40rpx;
+  color: #6b6dfa;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.message-list {
+  flex: 1;
+  padding: 20rpx 30rpx;
+  overflow-y: scroll;
+}
+
+.msg-item {
+  display: flex;
+  margin-bottom: 30rpx;
+  align-items: flex-start;
+}
+
+.msg-item.user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bot-avatar {
+  background: #f0f0f0;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 20rpx 24rpx;
+  margin: 0 16rpx;
+  font-size: 28rpx;
+  line-height: 1.6;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.msg-item.bot .bubble {
+  background: #fff;
+  border-radius: 0 20rpx 20rpx 20rpx;
+  color: #333;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+
+.msg-item.user .bubble {
+  background: linear-gradient(135deg, #6b6dfa, #8b8cff);
+  border-radius: 20rpx 0 20rpx 20rpx;
+  color: #fff;
+}
+
+.loading-bubble {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.dot {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #999;
+  animation: blink 1.4s infinite;
+  margin: 0 2rpx;
+}
+
+.dot:nth-child(2) { animation-delay: .2s; }
+.dot:nth-child(3) { animation-delay: .4s; }
+
+@keyframes blink {
+  0%, 20% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.input-area {
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #eee;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 40rpx;
+  padding: 6rpx 6rpx 6rpx 24rpx;
+}
+
+.input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 28rpx;
+}
+
+.send-btn {
+  padding: 14rpx 30rpx;
+  border-radius: 30rpx;
+  font-size: 28rpx;
+  color: #ccc;
+  background: #e8e8e8;
+  transition: all .2s;
+}
+
+.send-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, #6b6dfa, #8b8cff);
+}

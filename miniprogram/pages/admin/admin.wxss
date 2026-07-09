@@ -1,0 +1,175 @@
+/* pages/admin/admin.wxss */
+page { 
+  background-color: #f4f6f9; 
+}
+
+.header { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; /* 🌟 让标题绝对居中 */
+  position: relative;      /* 🌟 必须开启相对定位 */
+  height: 88rpx; 
+  margin-bottom: 40rpx; 
+}
+
+/* 退出/返回按钮：强制钉在左上角 */
+.logout-btn, .back-btn { 
+  position: absolute; 
+  left: 30rpx;             /* 🌟 强制靠左 30rpx */
+  top: 50%; 
+  transform: translateY(-50%); /* 垂直居中对齐 */
+  font-size: 32rpx; 
+  color: #FFFFFF;          /* 黑色背景配白色字 */
+  font-weight: bold;
+  padding: 10rpx;
+  z-index: 100;            /* 保证不被其他东西挡住 */
+}
+
+/* 标题区 (SUPER ADMIN 和 系统管理员) */
+.title-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.admin-header {
+  background: #1c1c1e;
+  padding: 30rpx;
+  color: #fff;
+  border-radius: 0 0 20rpx 20rpx;
+}
+.header-content { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+}
+.badge {
+  background: #ff6b6b;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  margin-right: 15rpx;
+}
+.admin-name { 
+  font-size: 36rpx; 
+  font-weight: bold; 
+}
+.logout-btn { 
+  font-size: 26rpx; 
+  opacity: 0.7; 
+  border: 1rpx solid #fff; 
+  padding: 6rpx 20rpx; 
+  border-radius: 30rpx; 
+  background: transparent;
+  color: #fff;
+}
+
+.stats-grid {
+  display: flex; 
+  gap: 20rpx; 
+  padding: 30rpx;
+}
+.stats-card {
+  flex: 1; 
+  background: #fff; 
+  padding: 40rpx 30rpx; 
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05); 
+  text-align: center;
+}
+.stats-num { 
+  font-size: 50rpx; 
+  font-weight: bold; 
+  color: #1c1c1e; 
+  margin-bottom: 10rpx; 
+}
+.stats-label { 
+  font-size: 24rpx; 
+  color: #999; 
+}
+
+.action-bar {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 20rpx 30rpx;
+  background: white;
+  margin: 0 30rpx 20rpx;
+  border-radius: 15rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+.section-title { 
+  font-size: 32rpx; 
+  font-weight: bold; 
+  color: #333; 
+}
+.add-btn { 
+  background: #6b6dfa; 
+  color: #fff; 
+  font-size: 24rpx; 
+  padding: 12rpx 25rpx; 
+  border-radius: 10rpx; 
+  border: none;
+  line-height: 1;
+}
+
+.house-list { 
+  padding: 0 30rpx 60rpx; 
+}
+.house-item {
+  background: #fff; 
+  border-radius: 16rpx; 
+  padding: 20rpx;
+  display: flex; 
+  align-items: center; 
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+.house-img { 
+  width: 120rpx; 
+  height: 120rpx; 
+  border-radius: 10rpx; 
+  margin-right: 20rpx; 
+  background: #eee; 
+}
+.house-info { 
+  flex: 1; 
+  overflow: hidden; 
+}
+.house-title { 
+  font-size: 28rpx; 
+  font-weight: bold; 
+  margin-bottom: 8rpx; 
+  white-space: nowrap; 
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+}
+.house-price { 
+  color: #ff6b6b; 
+  font-size: 26rpx; 
+  font-weight: bold; 
+  margin-bottom: 5rpx; 
+}
+.house-landlord { 
+  font-size: 20rpx; 
+  color: #ccc; 
+}
+
+.delete-btn {
+  background: #fff0f0; 
+  color: #ff6b6b; 
+  font-size: 24rpx;
+  padding: 15rpx 30rpx; 
+  border-radius: 10rpx; 
+  border: 1rpx solid #ffdada;
+  line-height: 1;
+}
+
+.empty-tip { 
+  text-align: center; 
+  padding: 100rpx; 
+  color: #999; 
+  font-size: 26rpx; 
+  background: white;
+  border-radius: 15rpx;
+  margin: 0 30rpx;
+}

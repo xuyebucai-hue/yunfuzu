@@ -1,0 +1,46 @@
+<view class="admin-container">
+  <view class="admin-header" style="padding-top: {{statusBarHeight + 10}}px">
+    <view class="header-content">
+      <view class="admin-info">
+        <text class="badge">SUPER ADMIN</text>
+        <text class="admin-name">系统管理员</text>
+      </view>
+      <!-- 已移除顶部的退出按钮 -->
+    </view>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stats-card">
+      <view class="stats-num">{{totalHouses}}</view>
+      <view class="stats-label">全平台房源</view>
+    </view>
+    <view class="stats-card">
+      <view class="stats-num">{{totalUsers}}</view>
+      <view class="stats-label">注册用户数</view>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <view class="section-title">房源管控</view>
+    <view class="add-btn" bindtap="goToPublish">+ 发布官办房源</view>
+  </view>
+  
+  <view class="house-list">
+    <view class="house-item" wx:for="{{houseList}}" wx:key="_id">
+      <image class="house-img" src="{{item.image || '/images/default-goods-image.png'}}" mode="aspectFill"></image>
+      <view class="house-info">
+        <view class="house-title">{{item.title}}</view>
+        <view class="house-price">¥{{item.price}}/月</view>
+        <view class="house-landlord">ID: {{item._id}}</view>
+      </view>
+      <view class="delete-btn" bindtap="handleDelete" data-id="{{item._id}}" data-title="{{item.title}}">删除</view>
+    </view>
+    
+    <view class="empty-tip" wx:if="{{houseList.length === 0}}">系统内暂无房源数据</view>
+  </view>
+
+  <!-- 🌟 底部退出按钮区域 -->
+  <view class="bottom-action">
+    <button class="logout-btn-bottom" bindtap="adminLogout">退出登录</button>
+  </view>
+</view>

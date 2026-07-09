@@ -1,0 +1,28 @@
+page { background: #F8FAFC; }
+.modern-wrapper { padding: 0 40rpx; min-height: 100vh; }
+
+/* 角色切换开关 */
+.role-toggle-wrap { display: flex; justify-content: center; margin: 40rpx 0; }
+.role-toggle { display: flex; background: #fff; padding: 10rpx; border-radius: 50rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.05); }
+.role-btn { padding: 16rpx 40rpx; font-size: 28rpx; color: #718096; border-radius: 40rpx; transition: 0.3s; display: flex; align-items: center; }
+.role-btn.active { background: #6366F1; color: #fff; box-shadow: 0 6rpx 20rpx rgba(99,102,241,0.3); }
+.role-btn .icon { margin-right: 10rpx; }
+
+/* 个人信息卡片 */
+.profile-card { background: linear-gradient(135deg, #6366F1 0%, #A855F7 100%); border-radius: 40rpx; padding: 50rpx; display: flex; align-items: center; position: relative; margin-bottom: 50rpx; box-shadow: 0 20rpx 40rpx rgba(99,102,241,0.2); }
+.avatar { width: 140rpx; height: 140rpx; border-radius: 70rpx; border: 6rpx solid rgba(255,255,255,0.3); background: #fff; }
+.user-info { margin-left: 30rpx; color: #fff; }
+.nickname { font-size: 40rpx; font-weight: bold; margin-bottom: 10rpx; }
+.account-id { font-size: 24rpx; opacity: 0.8; }
+.edit-btn { position: absolute; right: 40rpx; background: rgba(255,255,255,0.2); color: #fff; font-size: 24rpx; padding: 10rpx 30rpx; border-radius: 30rpx; backdrop-filter: blur(10px); }
+
+/* 菜单区 */
+.menu-container { background: #fff; border-radius: 40rpx; padding: 10rpx 0; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.02); }
+.menu-item { display: flex; align-items: center; padding: 40rpx; border-bottom: 1rpx solid #F1F5F9; transition: all 0.2s ease-out; }
+.menu-item:active { background: #f8f9ff; transform: scale(0.98); }
+.menu-item:last-child { border-bottom: none; }
+.menu-icon { font-size: 40rpx; margin-right: 30rpx; }
+.menu-text { font-size: 30rpx; color: #2D3748; font-weight: 500; flex: 1; }
+
+/* 退出按钮 */
+.logout-btn { margin-top: 60rpx; text-align: center; color: #EF4444; font-size: 30rpx; font-weight: bold; padding: 30rpx; }

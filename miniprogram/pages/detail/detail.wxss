@@ -1,0 +1,231 @@
+page { background: #F8FAFC; }
+.detail-page { position: relative; width: 100vw; overflow-x: hidden; }
+
+/* 强制悬浮在最顶层的返回按钮 */
+.nav-back-btn { position: fixed; left: 30rpx; width: 70rpx; height: 70rpx; background: rgba(0, 0, 0, 0.45); border-radius: 50%; display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+.back-icon { color: #ffffff; font-size: 56rpx; font-weight: 300; margin-top: -8rpx; margin-left: -4rpx; }
+
+/* 顶部大图 */
+.top-swiper { width: 100%; height: 650rpx; }
+.slide-img { width: 100%; height: 100%; }
+.image-placeholder { width: 100%; height: 100%; background: #E2E8F0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #A0AEC0; }
+.placeholder-icon { font-size: 80rpx; margin-bottom: 10rpx; opacity: 0.6; }
+.placeholder-text { font-size: 28rpx; }
+
+/* 核心错层白卡片 */
+.content-card { position: relative; background: #fff; border-top-left-radius: 40rpx; border-top-right-radius: 40rpx; margin-top: -60rpx; padding: 50rpx 40rpx; box-shadow: 0 -10rpx 30rpx rgba(0,0,0,0.05); z-index: 10; min-height: 50vh; }
+
+/* 价格 */
+.price-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx; }
+.price { color: #ff6b6b; font-weight: bold; font-size: 30rpx; }
+.big-num { font-size: 58rpx; }
+
+/* 标题与标签 */
+.title { font-size: 40rpx; font-weight: 800; color: #1A202C; line-height: 1.4; margin-bottom: 25rpx; }
+.tags-row { display: flex; flex-wrap: wrap; gap: 16rpx; margin-bottom: 40rpx; }
+.tag { font-size: 22rpx; color: #6b6dfa; background: rgba(107,109,250, 0.1); padding: 8rpx 16rpx; border-radius: 8rpx; font-weight: bold; }
+
+/* 地址行 */
+.address-row { display: flex; align-items: center; background: #F8FAFC; padding: 24rpx 30rpx; border-radius: 20rpx; margin-bottom: 40rpx; border: 1px solid #EDF2F7; }
+.address-left { display: flex; align-items: center; flex: 1; overflow: hidden; }
+.address-icon { font-size: 32rpx; margin-right: 10rpx; }
+.address-text { font-size: 28rpx; color: #2D3748; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 详情描述 */
+.desc-section { margin-top: 10rpx; }
+.section-header { font-size: 32rpx; font-weight: bold; color: #1A202C; margin-bottom: 20rpx; }
+.desc-content { font-size: 28rpx; color: #4A5568; line-height: 1.8; text-align: justify; }
+.highlight-text { color: #1A202C; font-weight: bold; }
+
+/* 底部吸底操作栏 */
+.bottom-action-bar { position: fixed; bottom: 0; width: 100vw; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); display: flex; align-items: center; padding: 20rpx 30rpx; box-sizing: border-box; box-shadow: 0 -10rpx 30rpx rgba(0,0,0,0.05); padding-bottom: calc(20rpx + env(safe-area-inset-bottom)); z-index: 999; }
+.action-icon { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100rpx; margin-right: 20rpx; }
+.icon { font-size: 40rpx; margin-bottom: 4rpx; }
+.icon-text { font-size: 22rpx; color: #4A5568; font-weight: 500; }
+
+.action-btn { flex: 1; height: 88rpx; line-height: 88rpx; border-radius: 44rpx; font-size: 30rpx; font-weight: bold; color: #fff; margin: 0 10rpx; padding: 0; }
+.action-btn::after { border: none; }
+.call-btn { background: #E2E8F0; color: #2D3748; }
+.book-btn { background: #6b6dfa; box-shadow: 0 10rpx 20rpx rgba(107,109,250, 0.3); }
+
+/* 加载动画 */
+.loading-wrap { width: 100vw; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #F8FAFC; }
+.loading-icon { font-size: 60rpx; margin-bottom: 20rpx; animation: pulse 1.5s infinite; }
+.loading-text { font-size: 28rpx; color: #A0AEC0; }
+@keyframes pulse { 0% { opacity: 0.5; transform: scale(0.9); } 50% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0.5; transform: scale(0.9); } }
+
+/* 图片展示区 */
+.image-box {
+  width: 100%;
+  height: 500rpx;
+  background-color: #e0e0e0;
+}
+
+.top-img {
+  width: 100%;
+  height: 100%;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #999;
+  font-size: 30rpx;
+}
+
+.image-placeholder text:first-child {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 核心信息卡片 */
+.info-section {
+  background: #fff;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.price-row {
+  color: #ff6b6b;
+  margin-bottom: 10rpx;
+}
+
+.price-symbol { font-size: 32rpx; font-weight: bold; }
+.price-num { font-size: 50rpx; font-weight: bold; }
+.price-unit { font-size: 26rpx; color: #888; margin-left: 10rpx; }
+
+.house-title {
+  font-size: 38rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 20rpx;
+}
+
+.address-row {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.address-icon { margin-right: 10rpx; }
+
+/* 描述区 */
+.desc-section {
+  background: #fff;
+  padding: 30rpx;
+}
+
+.section-header {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  border-left: 8rpx solid #6b6dfa;
+  padding-left: 15rpx;
+}
+
+.desc-content {
+  font-size: 28rpx;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* 底部操作栏 */
+.bottom-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+  box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.fav-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100rpx;
+  margin-right: 20rpx;
+}
+
+.fav-icon { font-size: 40rpx; }
+.fav-text { font-size: 22rpx; color: #666; }
+
+.btn-group {
+  flex: 1;
+  display: flex;
+}
+
+.call-btn, .book-btn {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+  margin: 0 10rpx;
+}
+
+.call-btn {
+  background: #f1f1f1;
+  color: #333;
+}
+
+.book-btn {
+  background: #6b6dfa;
+  color: #fff;
+}
+
+/* 加载状态 */
+.loading-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+  color: #999;
+}
+/* 强制悬浮在最顶层的返回按钮 */
+.nav-back-btn {
+  position: fixed; /* 使用 fixed 防止跟随页面滚动而消失 */
+  left: 30rpx;
+  width: 70rpx;
+  height: 70rpx;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* 极高层级，绝对不会被遮挡 */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.back-icon {
+  color: #ffffff;
+  font-size: 56rpx;
+  font-weight: 300;
+  margin-top: -8rpx; /* 微调箭头居中 */
+  margin-left: -4rpx;
+}
+/* 预约弹窗样式 */
+.booking-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; backdrop-filter: blur(2px); transition: all 0.3s; }
+.booking-panel { position: fixed; bottom: -700rpx; left: 0; width: 100%; background: #fff; z-index: 1001; border-top-left-radius: 40rpx; border-top-right-radius: 40rpx; padding: 40rpx 40rpx calc(40rpx + env(safe-area-inset-bottom)) 40rpx; box-sizing: border-box; transition: bottom 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); box-shadow: 0 -10rpx 30rpx rgba(0,0,0,0.1); }
+.booking-panel.show { bottom: 0; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40rpx; }
+.panel-title { font-size: 36rpx; font-weight: 800; color: #1A202C; }
+.close-icon { font-size: 50rpx; color: #A0AEC0; font-weight: 300; line-height: 1; padding: 0 10rpx; }
+.picker-row { display: flex; justify-content: space-between; align-items: center; padding: 30rpx 0; border-bottom: 1px solid #EDF2F7; }
+.picker-label { font-size: 30rpx; color: #4A5568; font-weight: bold; }
+.picker-val { font-size: 30rpx; color: #6b6dfa; font-weight: bold; }
+.remark-input { flex: 1; text-align: right; font-size: 28rpx; color: #1A202C; margin-left: 40rpx; }
+.confirm-book-btn { width: 100%; background: #6b6dfa; color: #fff; border-radius: 44rpx; margin-top: 50rpx; height: 88rpx; line-height: 88rpx; font-size: 32rpx; font-weight: bold; box-shadow: 0 10rpx 20rpx rgba(107,109,250,0.3); padding: 0; }
+.confirm-book-btn::after { border: none; }

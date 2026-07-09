@@ -1,0 +1,29 @@
+<view class="container" style="padding-top: {{statusBarHeight + 20}}px">
+  <view class="header">
+    <text class="back-icon" bindtap="goBack">‹</text>
+    <text class="title">我的心愿单</text>
+  </view>
+
+  <scroll-view scroll-y class="list-area">
+    <view class="loading-tips" wx:if="{{loading}}">正在寻找您的心动房源...</view>
+    
+    <view class="empty-tips" wx:if="{{!loading && list.length === 0}}">
+      <text class="emoji">💔</text>
+      <text>您还没有收藏任何房源哦</text>
+      <button class="go-find-btn" bindtap="goFindHouse">去逛逛</button>
+    </view>
+
+    <view class="house-item" wx:for="{{list}}" wx:key="_id" bindtap="goToDetail" data-id="{{item.houseId}}">
+      <image class="cover" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="info">
+        <view class="name">{{item.title}}</view>
+        <view class="price">¥{{item.price}}<text class="unit">/月</text></view>
+      </view>
+      
+      <view class="heart-btn" catchtap="cancelFavorite" data-id="{{item._id}}" data-houseid="{{item.houseId}}">
+        ❤️ 取消
+      </view>
+    </view>
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+</view>

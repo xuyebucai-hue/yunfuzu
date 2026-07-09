@@ -1,0 +1,92 @@
+<view class="detail-page" wx:if="{{house}}">
+  
+  <view class="nav-back-btn" bindtap="goBack" style="top: {{statusBarHeight ? statusBarHeight + 10 : 45}}px;">
+    <text class="back-icon">‹</text>
+  </view>
+
+  <swiper class="top-swiper" indicator-dots="{{house.image ? true : false}}" indicator-active-color="#fff">
+    <swiper-item wx:if="{{house.image}}">
+      <image src="{{house.image}}" mode="aspectFill" class="slide-img" bindtap="previewImage"></image>
+    </swiper-item>
+    <swiper-item wx:else>
+      <view class="image-placeholder">
+        <text class="placeholder-icon">🏠</text>
+        <text class="placeholder-text">暂无房源实拍图</text>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view class="content-card">
+    
+    <view class="price-header">
+      <view class="price">¥ <text class="big-num">{{house.price}}</text> /月</view>
+    </view>
+    
+    <view class="title">{{house.title}}</view>
+    
+    <view class="tags-row" wx:if="{{house.tags && house.tags.length > 0}}">
+      <text class="tag" wx:for="{{house.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <view class="address-row" bindtap="openLocation">
+      <view class="address-left">
+        <text class="address-icon">📍</text>
+        <text class="address-text">{{house.address_name}}</text>
+      </view>
+      <view class="map-nav-btn">看地图 ›</view>
+    </view>
+
+    <view class="desc-section">
+      <view class="section-header">房源详情</view>
+      <view class="desc-content">
+        这套房源位于 <text class="highlight-text">{{house.address_name}}</text> 附近，交通十分便利，周边配套齐全。房东直租，诚心招租，看房方便。如果您感兴趣，欢迎点击下方“预约看房”按钮与我联系！
+      </view>
+    </view>
+
+    <view style="height: 160rpx;"></view>
+  </view>
+
+  <view class="bottom-action-bar">
+    <view class="action-icon" bindtap="toggleFavorite">
+      <text class="icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+      <text class="icon-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
+    </view>
+    <button class="action-btn call-btn" bindtap="callLandlord">电话沟通</button>
+    <button class="action-btn book-btn" bindtap="bookHouse">预约看房</button>
+  </view>
+
+</view>
+
+<view class="loading-wrap" wx:else>
+  <view class="loading-icon">✨</view>
+  <text class="loading-text">正在为您获取房源信息...</text>
+</view>
+<view class="booking-mask" wx:if="{{showBooking}}" bindtap="closeBooking"></view>
+
+<view class="booking-panel {{showBooking ? 'show' : ''}}">
+  <view class="panel-header">
+    <text class="panel-title">选择看房时间</text>
+    <text class="close-icon" bindtap="closeBooking">×</text>
+  </view>
+  
+  <view class="picker-row">
+    <text class="picker-label">看房日期</text>
+    <picker mode="date" start="{{today}}" bindchange="onDateChange">
+      <view class="picker-val">{{bookDate || '请选择日期 >'}}</view>
+    </picker>
+  </view>
+  
+  <view class="picker-row">
+    <text class="picker-label">具体时间</text>
+    <picker mode="time" start="09:00" end="20:00" bindchange="onTimeChange">
+      <view class="picker-val">{{bookTime || '请选择时间 >'}}</view>
+    </picker>
+  </view>
+  
+  <view class="picker-row">
+    <text class="picker-label">联系备注</text>
+    <input class="remark-input" placeholder="例如：到了小区门口打电话" bindinput="inputRemark" />
+  </view>
+  
+  <button class="confirm-book-btn" bindtap="submitBooking">确认发送预约</button>
+</view>

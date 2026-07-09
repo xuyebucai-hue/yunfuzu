@@ -1,0 +1,35 @@
+page { background: #F8FAFC; }
+.orders-page { height: 100vh; display: flex; flex-direction: column; padding: 0 30rpx; box-sizing: border-box; }
+
+.nav-header { display: flex; align-items: center; margin-bottom: 40rpx; }
+.back-btn { font-size: 60rpx; color: #1A202C; margin-right: 20rpx; font-weight: 300; }
+.page-title { font-size: 44rpx; font-weight: 800; color: #1A202C; }
+
+.list-scroll { flex: 1; overflow: hidden; }
+
+.order-card { background: #fff; border-radius: 32rpx; padding: 30rpx; margin-bottom: 30rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.03); }
+
+.card-top { display: flex; align-items: center; margin-bottom: 25rpx; }
+.house-img { width: 120rpx; height: 120rpx; border-radius: 20rpx; background: #eee; flex-shrink: 0; }
+.house-info { flex: 1; margin-left: 20rpx; overflow: hidden; }
+.house-name { font-size: 30rpx; font-weight: bold; color: #1A202C; margin-bottom: 8rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book-time { font-size: 24rpx; color: #718096; }
+
+/* 状态标签样式 */
+.status-tag { font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 10rpx; font-weight: bold; }
+.status-tag.pending { background: #FFF9E6; color: #D97706; }
+.status-tag.accepted { background: #ECFDF5; color: #10B981; }
+.status-tag.rejected { background: #FEF2F2; color: #EF4444; }
+
+.card-msg { background: #F8FAFC; padding: 20rpx; border-radius: 16rpx; font-size: 24rpx; color: #4A5568; line-height: 1.5; }
+.label { font-weight: bold; color: #718096; }
+
+/* 操作按钮区 */
+.action-bar { display: flex; gap: 20rpx; margin-top: 30rpx; border-top: 1rpx solid #F1F5F9; pt: 30rpx; padding-top: 25rpx; }
+.btn { flex: 1; height: 72rpx; line-height: 72rpx; font-size: 26rpx; border-radius: 36rpx; font-weight: bold; padding: 0; }
+.btn::after { border: none; }
+.reject { background: #F1F5F9; color: #64748B; }
+.accept { background: #6b6dfa; color: #fff; box-shadow: 0 8rpx 15rpx rgba(107,109,250,0.2); }
+
+.loading-box, .empty-box { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; color: #A0AEC0; font-size: 28rpx; }
+.empty-icon { font-size: 100rpx; margin-bottom: 20rpx; opacity: 0.5; }

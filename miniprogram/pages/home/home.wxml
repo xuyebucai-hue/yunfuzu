@@ -1,0 +1,83 @@
+<view class="container">
+  <swiper class="banner" indicator-dots autoplay circular indicator-active-color="#fff">
+    <swiper-item wx:for="{{bannerList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <image src="{{item.image}}" mode="aspectFill" class="banner-img"></image>
+    </swiper-item>
+  </swiper>
+
+  <view class="status-bar" style="top: {{statusBarHeight + 8}}px">
+    <view class="loc-box" bindtap="chooseCity">
+      <text class="city">{{currentCity}}</text>
+      <text class="arrow">▼</text>
+    </view>
+  </view>
+
+  <view class="main-body">
+    <view class="nav-grid">
+      <view class="nav-item" bindtap="goToMap">
+        <view class="icon-wrap bg-blue">🗺️</view> 
+        <text>地图找房</text>
+      </view>
+      <view class="nav-item" bindtap="goToList" data-type="合租">
+        <view class="icon-wrap bg-green">🏠</view>
+        <text>合租找房</text>
+      </view>
+      <view class="nav-item" bindtap="goToList" data-type="公寓">
+        <view class="icon-wrap bg-orange">🏢</view>
+        <text>公寓民宿</text>
+      </view>
+
+    </view>
+
+    <view class="data-board">
+      <view class="board-item main-item" bindtap="goToList" data-type="优质">
+        <view class="board-title">优质房源</view>
+        <view class="board-sub">品质生活之选</view>
+        <image src="/images/banner1.jpg" class="board-img"></image> 
+      </view>
+      <view class="board-group">
+        <view class="board-item sub-item bg-light-blue" bindtap="goToList" data-type="特价">
+          <text class="board-title s">特价好房</text>
+          <text class="board-sub s">每天更新</text>
+        </view>
+        <view class="board-item sub-item bg-light-green" bindtap="goToList" data-type="地铁">
+          <text class="board-title s">近地铁</text>
+          <text class="board-sub s">出行便利</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="list-section">
+      <view class="section-header">
+        <view class="tab-box">
+          <text class="tab {{tabIndex === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">精选好房</text>
+          <text class="tab {{tabIndex === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">特惠好房</text>
+        </view>
+        <text class="more" bindtap="viewMore">查看更多 ></text>
+      </view>
+
+      <view class="house-grid">
+        <view class="house-card" wx:for="{{tabIndex === 0 ? recommendList : cheapList}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+          <view class="card-img-box">
+            <image src="{{item.image || '/images/default-goods-image.png'}}" mode="aspectFill"></image>
+            <view class="price-tag">¥{{item.price}}<text>/月</text></view>
+          </view>
+          <view class="card-info">
+            <view class="house-name">{{item.title}}</view>
+            <view class="tag-row">
+              <text class="tag red">精选</text>
+              <text class="tag blue">近地铁</text>
+            </view>
+            <view class="house-loc">📍 {{item.address_name}}</view>
+          </view>
+        </view>
+      </view>
+      
+      <view wx:if="{{(tabIndex === 0 && recommendList.length === 0) || (tabIndex === 1 && cheapList.length === 0)}}" style="text-align:center; color:#999; padding: 40rpx 0; font-size:26rpx;">
+        暂无更多房源~
+      </view>
+    </view>
+
+    <view style="height: 100rpx;"></view>
+  </view>
+</view>

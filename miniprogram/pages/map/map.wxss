@@ -1,0 +1,40 @@
+.map-wrapper { width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+.full-map { width: 100%; height: 100%; }
+
+.map-top-bar { position: absolute; left: 30rpx; right: 30rpx; z-index: 100; display: flex; gap: 20rpx; }
+.back-btn { 
+  width: 80rpx; 
+  height: 80rpx; 
+  background: #fff; 
+  border-radius: 50%; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  font-size: 50rpx; 
+  font-weight: 300; 
+  box-shadow: 0 4rpx 15rpx rgba(0,0,0,0.1); 
+  color: #333; 
+  z-index: 9999 !important;  /* 🌟 强行把层级提到最高，压过地图 */
+  position: relative;        /* 🌟 z-index 必须配合 position 才能生效 */
+}
+.search-box { flex: 1; height: 80rpx; background: #fff; border-radius: 40rpx; display: flex; align-items: center; padding: 0 30rpx; box-shadow: 0 4rpx 15rpx rgba(0,0,0,0.1); font-size: 28rpx; color: #999; }
+
+.float-card { position: absolute; bottom: -300rpx; left: 5%; width: 90%; background: #fff; border-radius: 30rpx; padding: 30rpx; box-shadow: 0 -4rpx 30rpx rgba(0,0,0,0.1); transition: bottom 0.3s ease; z-index: 100; box-sizing: border-box; }
+.float-card.show { bottom: 50rpx; padding-bottom: env(safe-area-inset-bottom); }
+
+.detail-btn { background: #6B6DFA; color: #fff; border-radius: 40rpx; margin-top: 20rpx; }
+
+/* 一键定位按钮样式 */
+.locate-btn {
+  position: absolute;
+  right: 40rpx;
+  bottom: 120rpx; /* 距离底部的高度，避开苹果手机底部的横条 */
+  background: #ffffff;
+  padding: 20rpx 30rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.15);
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1A202C;
+  z-index: 999;
+}

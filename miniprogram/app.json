@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/list/list",
+    "pages/profile/profile",
+    "pages/register/register",
+    "pages/admin/admin",
+    "pages/publish/publish",
+    "pages/map/map",
+    "pages/detail/detail",
+    "pages/favorite/favorite",
+    "pages/orders/orders",
+    "pages/chat/chat",
+    "pages/myhouse/myhouse"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#6b6dfa",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/list/list",
+        "text": "找房"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "云福租",
+    "navigationStyle": "custom"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于为您推荐附近的优质房源"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "networkTimeout": {
+    "request": 60000
+  }
+}

@@ -1,0 +1,54 @@
+<view class="container" style="padding-top: {{statusBarHeight + 10}}px">
+  
+  <view class="nav-back" bindtap="goBack">
+    <text class="back-icon">‹</text> 返回登录
+  </view>
+
+  <view class="role-toggle-wrap">
+    <view class="role-toggle">
+      <view class="role-btn {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">🙎‍♂️ 我是租客</view>
+      <view class="role-btn {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">🏠 我是房东</view>
+    </view>
+  </view>
+
+  <view class="gradient-card avatar-card">
+    <view class="avatar-box">👤</view>
+    <view class="avatar-text">点击设置头像</view>
+  </view>
+
+  <view class="section-title">基本信息</view>
+  <view class="white-card">
+    <view class="input-row">
+      <text class="label">账号</text>
+      <input placeholder="请输入账号 (用于登录)" bindinput="inputAccount" placeholder-class="ph-color"/>
+    </view>
+    <view class="input-row">
+      <text class="label">密码</text>
+      <input type="password" placeholder="请输入密码" bindinput="inputPassword" placeholder-class="ph-color"/>
+    </view>
+    <view class="input-row">
+      <text class="label">昵称</text>
+      <input placeholder="如: 用户" bindinput="inputName" placeholder-class="ph-color"/>
+    </view>
+    <view class="input-row border-none">
+      <text class="label">手机号</text>
+      <input type="number" placeholder="请输入手机号" bindinput="inputPhone" placeholder-class="ph-color"/>
+    </view>
+  </view>
+
+  <view class="section-title">实名信息 (选填)</view>
+  <view class="white-card">
+    <view class="input-row">
+      <text class="label">姓名</text>
+      <input placeholder="真实姓名" bindinput="inputRealName" placeholder-class="ph-color"/>
+    </view>
+    <view class="input-row border-none">
+      <text class="label">身份证</text>
+      <input type="idcard" placeholder="身份证号" bindinput="inputIDCard" placeholder-class="ph-color"/>
+    </view>
+  </view>
+
+  <button class="gradient-btn" bindtap="handleRegister">确认注册</button>
+  
+  <view style="height: 40rpx;"></view> 
+</view>

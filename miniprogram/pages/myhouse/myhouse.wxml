@@ -1,0 +1,33 @@
+<view class="container" style="padding-top: {{statusBarHeight + 20}}px">
+  <view class="header">
+    <text class="back-icon" bindtap="goBack">‹</text>
+    <text class="title">我的房源管理</text>
+  </view>
+
+  <scroll-view scroll-y class="list-area">
+    <view class="loading-tips" wx:if="{{loading}}">正在加载您的资产...</view>
+    
+    <view class="empty-tips" wx:if="{{!loading && list.length === 0}}">
+      <text class="emoji">🏘️</text>
+      <text>您还没有发布过房源哦</text>
+    </view>
+
+    <view class="house-item" wx:for="{{list}}" wx:key="_id">
+      <image class="cover" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="info">
+        <view class="name">{{item.title}}</view>
+        <view class="price">¥{{item.price}}/月</view>
+        <view class="status-tag {{item.isShow === false ? 'off' : 'on'}}">
+          {{item.isShow === false ? '已下架' : '展示中'}}
+        </view>
+      </view>
+      
+      <view class="actions">
+        <button class="btn toggle" bindtap="toggleStatus" data-id="{{item._id}}" data-status="{{item.isShow}}">
+          {{item.isShow === false ? '上架' : '下架'}}
+        </button>
+        <button class="btn delete" bindtap="deleteHouse" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </scroll-view>
+</view>
