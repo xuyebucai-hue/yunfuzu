@@ -1,7 +1,7 @@
 const { execFileSync } = require('child_process')
 const path = require('path')
 
-const suites = ['util.test.js', 'orderOps.test.js']
+const suites = ['util.test.js', 'userAuth.test.js', 'orderOps.test.js']
 let failed = 0
 
 for (const file of suites) {

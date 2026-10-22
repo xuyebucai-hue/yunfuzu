@@ -57,7 +57,7 @@ docs/                   架构与发布清单
 ## 工程化
 - 组件化：`components/empty-state` 复用于列表、收藏、我的房源、消息、预约、后台共 6 处。
 - 静态检查：`npm run check`，校验页面文件、事件绑定、图片、跳转 API、组件路径、BOM、包体。
-- 单元测试：`npm test`，覆盖工具函数与 `orderOps` 预约/消息主流程。
+- 单元测试：`npm test`，覆盖工具函数、`userAuth` 注册/登录/统计、`orderOps` 预约/消息主流程。
 - 发布前门禁：`npm run release`（静态检查 + 单元测试）。
 
 ## 安全
