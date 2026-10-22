@@ -19,8 +19,9 @@
       <view class="hero-title">住成想要的样子</view>
       <view class="hero-sub">真实房源 <text class="dot">·</text> 直连房东 <text class="dot">·</text> 通勤可计算</view>
       <view class="hero-search" bindtap="goSearch">
+        <view class="hero-search-icon"></view>
         <text class="hero-search-text">搜索小区、商圈或地铁站</text>
-        <text class="hero-search-arrow">→</text>
+        <text class="hero-search-cta">搜索</text>
       </view>
       <view class="scroll-cue">
         <text class="scroll-text">SCROLL</text>
@@ -29,24 +30,10 @@
     </view>
   </view>
 
-  <view class="manifesto">
-    <view class="eyebrow">01 / OUR BELIEF</view>
-    <view class="manifesto-title">房子是租的，</view>
-    <view class="manifesto-title">生活不是。</view>
-    <view class="manifesto-body">好的租住不是将就。我们从位置、采光与通勤重新审视每一套房源，让城市生活回到它应有的样子。</view>
-    <view class="manifesto-sign">云福租 · 城市居住编辑部</view>
-  </view>
-
-  <view class="guest-note" wx:if="{{guestTip}}">
-    <text class="guest-text">登录后可收藏房源、预约看房</text>
-    <text class="guest-link" catchtap="goLogin">登录 →</text>
-    <text class="guest-close" catchtap="closeTip">×</text>
-  </view>
-
   <view class="section explore">
     <view class="section-head">
-      <view class="eyebrow">02 / EXPLORE</view>
-      <view class="section-title">换一种方式找房</view>
+      <view class="eyebrow">01 / EXPLORE</view>
+      <view class="section-title">开始找房</view>
     </view>
     <view class="explore-list">
       <view class="explore-item" bindtap="goToMap">
@@ -55,7 +42,7 @@
           <view class="explore-title">地图找房</view>
           <view class="explore-desc">在地图上比较位置、周边与通勤</view>
         </view>
-        <text class="explore-arrow">→</text>
+        <view class="explore-cta">进入 <text class="explore-cta-arrow">→</text></view>
       </view>
       <view class="explore-item" bindtap="goToCommute">
         <text class="explore-no">02</text>
@@ -63,7 +50,7 @@
           <view class="explore-title">通勤找房</view>
           <view class="explore-desc">输入工作地点，按通勤时间筛选</view>
         </view>
-        <text class="explore-arrow">→</text>
+        <view class="explore-cta">进入 <text class="explore-cta-arrow">→</text></view>
       </view>
       <view class="explore-item" bindtap="goSearch">
         <text class="explore-no">03</text>
@@ -71,14 +58,20 @@
           <view class="explore-title">全部房源</view>
           <view class="explore-desc">按区域、租金、距离慢慢挑</view>
         </view>
-        <text class="explore-arrow">→</text>
+        <view class="explore-cta">进入 <text class="explore-cta-arrow">→</text></view>
       </view>
     </view>
   </view>
 
+  <view class="guest-note" wx:if="{{guestTip}}">
+    <text class="guest-text">登录后可收藏房源、预约看房</text>
+    <text class="guest-link" catchtap="goLogin">登录 →</text>
+    <text class="guest-close" catchtap="closeTip">×</text>
+  </view>
+
   <view class="section">
     <view class="section-head">
-      <view class="eyebrow">03 / SELECTED HOMES</view>
+      <view class="eyebrow">02 / SELECTED HOMES</view>
       <view class="section-title-row">
         <view class="section-title">精选住居</view>
         <view class="section-more" bindtap="viewMore">全部 →</view>
@@ -119,6 +112,12 @@
         </block>
       </view>
     </scroll-view>
+  </view>
+
+  <view class="manifesto">
+    <view class="eyebrow">03 / OUR BELIEF</view>
+    <view class="manifesto-title">房子是租的，生活不是。</view>
+    <view class="manifesto-body">我们把位置、采光与通勤重新看一遍，让每一次搬家都更接近想要的生活。</view>
   </view>
 
   <view class="section notes">
