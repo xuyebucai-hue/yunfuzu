@@ -1,52 +1,245 @@
-page { background-color: #F7F4EE; padding-bottom: 50rpx; }
-.modern-wrapper { padding: 0 40rpx; box-sizing: border-box; }
+page {
+  background: #F7F4EE;
+  padding-bottom: 50rpx;
+}
 
-.nav-back { width: 100%; margin-bottom: 30rpx; }
-.back-icon { font-size: 56rpx; color: #14171C; font-weight: 300; }
+.modern-wrapper {
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
 
-.hero-text { margin-bottom: 60rpx; }
-.title { font-size: 52rpx; font-weight: 800; color: #14171C; margin-bottom: 10rpx; }
-.subtitle { font-size: 26rpx; color: #6B665D; }
+.nav-back {
+  padding: 8rpx 0 20rpx;
+}
 
-.form-container { width: 100%; background: #fff; border-radius: 32rpx; padding: 40rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.03); box-sizing: border-box; margin-bottom: 60rpx; }
+.back-icon {
+  color: #14171C;
+  font-size: 48rpx;
+  font-weight: 300;
+  line-height: 1;
+}
 
-/* 极简输入框 */
-.input-line { border-bottom: 1px solid #EAE4D9; margin-bottom: 40rpx; padding-bottom: 15rpx; transition: all 0.3s; }
-.input-line:focus-within { border-bottom: 1px solid #0E3B2E; }
-.input-line input { font-size: 32rpx; color: #14171C; height: 60rpx; }
-.ph-style { color: #C9C3B8; font-size: 28rpx; font-weight: 300; }
+.hero-text {
+  margin-bottom: 30rpx;
+}
 
-/* 标签区域 */
-.section-header { font-size: 28rpx; font-weight: bold; color: #14171C; margin-bottom: 20rpx; margin-top: 10rpx; }
+.title {
+  margin-bottom: 8rpx;
+  color: #14171C;
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+}
 
-.selected-tags-box, .preset-tags-box { display: flex; flex-wrap: wrap; gap: 16rpx; margin-bottom: 30rpx; }
+.subtitle {
+  color: #8A857B;
+  font-size: 21rpx;
+}
 
-.tag-item { padding: 10rpx 24rpx; border-radius: 40rpx; font-size: 24rpx; transition: all 0.2s; }
-/* 已选标签样式 */
-.tag-item.active { background: #EBF4FF; color: #3182CE; border: 1px solid #BEE3F8; display: flex; align-items: center; }
-.delete-icon { margin-left: 8rpx; font-size: 28rpx; font-weight: bold; margin-top: -2rpx; }
-/* 预设标签样式 */
-.tag-item.preset { background: #F7F4EE; color: #6B665D; border: 1px solid #E2E8F0; }
-.tag-item.preset:active { background: #EAE4D9; transform: scale(0.95); }
+.form-container {
+  width: 100%;
+  margin-bottom: 40rpx;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
 
-/* 自定义标签输入行 */
-.custom-tag-row { display: flex; align-items: center; justify-content: space-between; background: #F7F4EE; border-radius: 20rpx; padding: 10rpx 10rpx 10rpx 30rpx; }
-.custom-input { flex: 1; font-size: 26rpx; color: #14171C; }
-.add-btn { background: #14171C; color: #fff; font-size: 24rpx; padding: 12rpx 30rpx; border-radius: 16rpx; font-weight: bold; }
+/* 区块标题 */
+.section-header {
+  margin: 32rpx 0 14rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #E5DFD4;
+  color: #14171C;
+  font-size: 26rpx;
+  font-weight: 600;
+}
 
-/* 底部按钮 */
-.glow-btn { width: 100% !important; background: #14171C; color: #fff; height: 110rpx; line-height: 110rpx; border-radius: 30rpx; font-size: 32rpx; font-weight: bold; box-shadow: 0 15rpx 30rpx rgba(26, 32, 44, 0.15); letter-spacing: 4rpx; }
-/* 图片上传区样式 */
-.image-upload-wrap { display: flex; flex-wrap: wrap; gap: 20rpx; margin-bottom: 40rpx; }
-.img-box { position: relative; width: 150rpx; height: 150rpx; border-radius: 16rpx; overflow: hidden; box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.05); }
-.uploaded-img { width: 100%; height: 100%; }
-.delete-img-btn { position: absolute; top: 0; right: 0; width: 40rpx; height: 40rpx; background: rgba(0,0,0,0.5); color: #fff; display: flex; justify-content: center; align-items: center; border-bottom-left-radius: 16rpx; font-size: 28rpx; z-index: 10; }
-.upload-btn { width: 150rpx; height: 150rpx; background: #F7F4EE; border: 2rpx dashed #C9C3B8; border-radius: 16rpx; display: flex; justify-content: center; align-items: center; box-sizing: border-box; }
-.plus-icon { font-size: 60rpx; color: #9A948A; font-weight: 300; }
+.section-header:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
 
-/* 地图位置区样式 */
-.location-box { display: flex; align-items: center; background: #F7F4EE; padding: 24rpx 30rpx; border-radius: 20rpx; margin-bottom: 40rpx; border: 1px solid #EAE4D9; }
-.location-box .icon { font-size: 32rpx; margin-right: 15rpx; }
-.loc-text { flex: 1; font-size: 28rpx; color: #9A948A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.loc-text.active { color: #14171C; font-weight: 500; }
-.location-box .arrow { font-size: 36rpx; color: #C9C3B8; font-family: consolas; }
+/* 输入 */
+.input-line {
+  margin-bottom: 28rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 1rpx solid #E5DFD4;
+}
+
+.input-line input {
+  height: 56rpx;
+  color: #14171C;
+  font-size: 27rpx;
+}
+
+.ph-style {
+  color: #9A948A;
+  font-size: 23rpx;
+}
+
+/* 图片 */
+.image-upload-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 8rpx;
+}
+
+.img-box {
+  position: relative;
+  width: 150rpx;
+  height: 150rpx;
+  border-radius: 2rpx;
+  overflow: hidden;
+  background: #E9E1D3;
+}
+
+.uploaded-img {
+  width: 100%;
+  height: 100%;
+}
+
+.delete-img-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 10;
+  width: 40rpx;
+  height: 40rpx;
+  background: rgba(20, 23, 28, 0.6);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-btn {
+  width: 150rpx;
+  height: 150rpx;
+  border: 1rpx dashed #C9C3B8;
+  border-radius: 2rpx;
+  background: #FBF9F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.plus-icon {
+  color: #8A857B;
+  font-size: 52rpx;
+  font-weight: 300;
+}
+
+/* 位置 */
+.location-box {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 0;
+  margin-bottom: 28rpx;
+  background: transparent;
+  border-bottom: 1rpx solid #E5DFD4;
+  border-radius: 0;
+}
+
+.loc-text {
+  flex: 1;
+  color: #9A948A;
+  font-size: 26rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.loc-text.active {
+  color: #14171C;
+  font-weight: 500;
+}
+
+.location-box .arrow {
+  color: #C9C3B8;
+  font-size: 34rpx;
+}
+
+/* 标签 */
+.selected-tags-box,
+.preset-tags-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.tag-item {
+  padding: 8rpx 18rpx;
+  border-radius: 2rpx;
+  font-size: 22rpx;
+  transition: opacity 0.2s ease;
+}
+
+.tag-item.active {
+  display: flex;
+  align-items: center;
+  color: #0E3B2E;
+  background: transparent;
+  border: 1rpx solid #0E3B2E;
+}
+
+.delete-icon {
+  margin-left: 8rpx;
+  font-size: 24rpx;
+}
+
+.tag-item.preset {
+  color: #6B665D;
+  background: transparent;
+  border: 1rpx solid #E5DFD4;
+}
+
+.tag-item.preset:active {
+  opacity: 0.6;
+}
+
+.custom-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6rpx 6rpx 6rpx 20rpx;
+  background: #FBF9F5;
+  border: 1rpx solid #E5DFD4;
+  border-radius: 2rpx;
+}
+
+.custom-input {
+  flex: 1;
+  color: #14171C;
+  font-size: 24rpx;
+}
+
+.add-btn {
+  padding: 12rpx 22rpx;
+  background: #0E3B2E;
+  color: #F7F4EE;
+  font-size: 21rpx;
+  font-weight: 600;
+  border-radius: 2rpx;
+}
+
+/* 提交 */
+.glow-btn {
+  width: 100% !important;
+  height: 96rpx;
+  line-height: 96rpx;
+  background: #0E3B2E;
+  color: #F7F4EE;
+  border: none;
+  border-radius: 2rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  box-shadow: none;
+}

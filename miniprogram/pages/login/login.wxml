@@ -1,17 +1,14 @@
 <view class="page-wrapper">
-  <view class="top-bg" style="height: {{statusBarHeight + 200}}px"></view>
-
-  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
-    <text class="nav-title">云福租</text>
-  </view>
-
-  <view class="main-content">
+  <view class="login-hero" style="padding-top: {{statusBarHeight + 20}}px">
+    <view class="nav-title">YUNFUZU</view>
     <view class="brand">
       <image class="brand-logo" src="/images/logo.png" mode="aspectFill"></image>
       <view class="brand-name">云福租</view>
       <view class="brand-slogan">找房，从这里开始</view>
     </view>
+  </view>
 
+  <view class="main-content">
     <view class="role-toggle">
       <view class="role-btn {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">我要租房</view>
       <view class="role-btn {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">我要出租</view>

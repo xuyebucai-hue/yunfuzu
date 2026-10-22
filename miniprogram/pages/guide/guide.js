@@ -16,6 +16,21 @@ Page({
     if (pref) this.setData({ role: pref })
   },
 
+  onShow() {
+    try {
+      wx.setNavigationBarColor({ frontColor: '#ffffff', backgroundColor: '#0E3B2E' })
+    } catch (e) {}
+  },
+
+  onHide() { this.resetNavColor() },
+  onUnload() { this.resetNavColor() },
+
+  resetNavColor() {
+    try {
+      wx.setNavigationBarColor({ frontColor: '#000000', backgroundColor: '#F7F4EE' })
+    } catch (e) {}
+  },
+
   chooseRole(e) {
     this.setData({ role: e.currentTarget.dataset.role })
   },

@@ -46,7 +46,7 @@
 
 .message-list {
   flex: 1;
-  padding: 20rpx 30rpx;
+  padding: 24rpx 40rpx;
   overflow-y: scroll;
 }
 
@@ -61,38 +61,40 @@
 }
 
 .avatar {
-  width: 60rpx;
-  height: 60rpx;
-  border-radius: 30rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 28rpx;
   overflow: hidden;
   flex-shrink: 0;
 }
 
 .bot-avatar {
-  background: #f0f0f0;
+  border: 1rpx solid #E5DFD4;
+  background: #FBF9F5;
 }
 
 .bubble {
-  max-width: 70%;
-  padding: 20rpx 24rpx;
+  max-width: 72%;
+  padding: 18rpx 22rpx;
   margin: 0 16rpx;
-  font-size: 28rpx;
-  line-height: 1.6;
+  font-size: 27rpx;
+  line-height: 1.7;
   word-break: break-word;
   white-space: pre-wrap;
 }
 
 .msg-item.bot .bubble {
-  background: #fff;
-  border-radius: 0 20rpx 20rpx 20rpx;
-  color: #333;
-  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+  background: #FBF9F5;
+  border: 1rpx solid #E5DFD4;
+  border-radius: 2rpx;
+  color: #14171C;
+  box-shadow: none;
 }
 
 .msg-item.user .bubble {
-  background: linear-gradient(135deg, #0E3B2E, #1C5A46);
-  border-radius: 20rpx 0 20rpx 20rpx;
-  color: #fff;
+  background: #0E3B2E;
+  border-radius: 2rpx;
+  color: #F7F4EE;
 }
 
 .loading-bubble {

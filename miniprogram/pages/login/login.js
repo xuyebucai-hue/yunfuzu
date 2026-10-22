@@ -27,6 +27,22 @@ Page({
     }
   },
 
+  onShow() { this.setHeroNavColor() },
+  onHide() { this.resetNavColor() },
+  onUnload() { this.resetNavColor() },
+
+  setHeroNavColor() {
+    try {
+      wx.setNavigationBarColor({ frontColor: '#ffffff', backgroundColor: '#0E3B2E' })
+    } catch (e) {}
+  },
+
+  resetNavColor() {
+    try {
+      wx.setNavigationBarColor({ frontColor: '#000000', backgroundColor: '#F7F4EE' })
+    } catch (e) {}
+  },
+
   inputAccount(e) { this.setData({ account: e.detail.value.trim() }) },
   inputPassword(e) { this.setData({ password: e.detail.value.trim() }) },
   chooseRole(e) { this.setData({ role: e.currentTarget.dataset.role, isAdmin: false }) },

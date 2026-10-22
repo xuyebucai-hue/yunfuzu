@@ -6,7 +6,7 @@
 
   <view class="hero-text">
     <view class="title">{{editing ? '编辑房源' : '发布新房源'}}</view>
-    <view class="subtitle">完善实拍图与位置，吸引更多优质租客</view>
+    <view class="subtitle">至少 1 张实拍图，位置要准确</view>
   </view>
 
   <view class="form-container">

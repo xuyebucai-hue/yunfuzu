@@ -4,6 +4,11 @@
     <text class="back-icon">‹</text> 返回登录
   </view>
 
+  <view class="page-head">
+    <view class="page-title">创建账号</view>
+    <view class="page-sub">加入云福租，开始找房</view>
+  </view>
+
   <view class="role-toggle-wrap">
     <view class="role-toggle">
       <view class="role-btn {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">我是租客</view>
