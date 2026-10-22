@@ -12,6 +12,7 @@
           <view class="search-icon"></view>
           <input class="search-input" type="text" placeholder="你想住在哪儿？" value="{{keyword}}"
             bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+          <text class="search-clear" wx:if="{{keyword}}" catchtap="clearSearch">×</text>
         </view>
         <view class="search-submit" bindtap="onSearch">搜索</view>
       </view>

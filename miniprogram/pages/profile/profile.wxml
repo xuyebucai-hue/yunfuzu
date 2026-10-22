@@ -59,6 +59,9 @@
       <view class="menu-item" bindtap="navTo" data-url="/pages/chat/chat">
         <text class="menu-text">智能助手</text><text class="menu-arrow">→</text>
       </view>
+      <button class="menu-item menu-contact" open-type="contact" hover-class="none">
+        <text class="menu-text">在线咨询</text><text class="menu-arrow">→</text>
+      </button>
     </view>
   </view>
 

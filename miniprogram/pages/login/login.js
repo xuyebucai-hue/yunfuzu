@@ -76,6 +76,35 @@ Page({
       })
   },
 
+  wxLogin() {
+    if (this.data.submitting) return
+    this.setData({ submitting: true })
+    wx.showLoading({ title: '正在登录...', mask: true })
+    util.callCloud('userAuth', {
+      action: 'wxlogin',
+      nickName: '微信用户',
+      avatarUrl: '/images/avatar.png'
+    }, { showError: false })
+      .then((res) => {
+        if (!res || res.code !== 0 || !res.data) {
+          throw new Error((res && res.msg) || '微信登录失败')
+        }
+        const data = res.data
+        const info = data.userInfo || {}
+        this.afterLogin(
+          data.account,
+          data.role || 'tenant',
+          info.nickName || '微信用户',
+          info.avatarUrl || '/images/avatar.png'
+        )
+      })
+      .catch((err) => {
+        wx.hideLoading()
+        this.setData({ submitting: false })
+        util.toast((err && (err.message || err.errMsg)) || '微信登录失败')
+      })
+  },
+
   afterLogin(account, role, nickName, avatarUrl) {
     wx.setStorageSync('account', account)
     wx.setStorageSync('role', role)

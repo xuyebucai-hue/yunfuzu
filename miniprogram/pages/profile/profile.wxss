@@ -123,6 +123,18 @@ page {
   font-size: 26rpx;
   color: #C9C3B8;
 }
+.menu-contact {
+  width: 100%;
+  margin: 0;
+  padding: 34rpx 0;
+  background: transparent;
+  border-radius: 0;
+  text-align: left;
+  line-height: normal;
+}
+.menu-contact::after {
+  border: none;
+}
 .menu-badge {
   min-width: 34rpx;
   height: 34rpx;

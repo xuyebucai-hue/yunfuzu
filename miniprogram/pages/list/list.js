@@ -64,6 +64,10 @@ Page({
     const resetSearch = wx.getStorageSync('resetSearch')
     if (resetSearch) {
       wx.removeStorageSync('resetSearch')
+      if (this.__clearTimer) {
+        clearTimeout(this.__clearTimer)
+        this.__clearTimer = null
+      }
       this.setData({
         keyword: '',
         selectedRegion: '全部',
@@ -101,8 +105,39 @@ Page({
     this.loadPage(false).then(() => this.setData({ loadingMore: false }))
   },
 
-  onSearchInput(e) { this.setData({ keyword: e.detail.value.trim() }) },
-  onSearch() { this.getHouseList(this.data.keyword) },
+  onSearchInput(e) {
+    const value = e.detail.value
+    this.setData({ keyword: value })
+    if (this.__clearTimer) {
+      clearTimeout(this.__clearTimer)
+      this.__clearTimer = null
+    }
+    if (String(value).trim() === '') {
+      this.__clearTimer = setTimeout(() => {
+        this.__clearTimer = null
+        this.getHouseList('')
+      }, 250)
+    }
+  },
+
+  onSearch() {
+    if (this.__clearTimer) {
+      clearTimeout(this.__clearTimer)
+      this.__clearTimer = null
+    }
+    const keyword = String(this.data.keyword || '').trim()
+    if (this.data.keyword !== keyword) this.setData({ keyword: keyword })
+    this.getHouseList(keyword)
+  },
+
+  clearSearch() {
+    if (this.__clearTimer) {
+      clearTimeout(this.__clearTimer)
+      this.__clearTimer = null
+    }
+    this.setData({ keyword: '' })
+    this.getHouseList('')
+  },
 
   getHouseList(searchWord) {
     this.__searchWord = searchWord || ''
@@ -272,6 +307,10 @@ Page({
   },
 
   clearFilters() {
+    if (this.__clearTimer) {
+      clearTimeout(this.__clearTimer)
+      this.__clearTimer = null
+    }
     this.setData({
       keyword: '',
       selectedRegion: '全部',

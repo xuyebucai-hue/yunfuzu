@@ -6,8 +6,16 @@
     <view class="search-btn" catchtap="onSearch">搜索</view>
   </view>
 
+  <view class="radius-bar" style="top: {{statusBarHeight ? (statusBarHeight + 96) : 131}}px;">
+    <view class="radius-chip {{radiusKm === 0 ? 'active' : ''}}" bindtap="setRadius" data-km="0">全部</view>
+    <view class="radius-chip {{radiusKm === 1 ? 'active' : ''}}" bindtap="setRadius" data-km="1">1km</view>
+    <view class="radius-chip {{radiusKm === 3 ? 'active' : ''}}" bindtap="setRadius" data-km="3">3km</view>
+    <view class="radius-chip {{radiusKm === 5 ? 'active' : ''}}" bindtap="setRadius" data-km="5">5km</view>
+    <view class="radius-chip {{radiusKm === 10 ? 'active' : ''}}" bindtap="setRadius" data-km="10">10km</view>
+  </view>
+
   <map id="myMap" class="house-map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13"
-    markers="{{markers}}" show-location="true" bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap">
+    markers="{{markers}}" circles="{{circles}}" show-location="true" bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap">
   </map>
 
   <cover-view class="map-action-btn nearby-btn" bindtap="nearbyHouses">附近房源</cover-view>

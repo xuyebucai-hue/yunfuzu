@@ -40,6 +40,7 @@
         <view class="chip {{sortBy === 'commute' ? 'active' : ''}}" bindtap="setSort" data-sort="commute">通勤最短</view>
         <view class="chip {{sortBy === 'value' ? 'active' : ''}}" bindtap="setSort" data-sort="value">性价比</view>
         <view class="chip {{sortBy === 'balanced' ? 'active' : ''}}" bindtap="setSort" data-sort="balanced">综合推荐</view>
+        <view class="chip {{sortBy === 'subway' ? 'active' : ''}}" bindtap="setSort" data-sort="subway">近地铁优先</view>
       </view>
     </view>
 

@@ -182,7 +182,7 @@ exports.main = async (event) => {
   const work = { lat: Number(event.workLat), lng: Number(event.workLng) }
   const mode = ['walking', 'transit', 'driving'].indexOf(event.mode) > -1 ? event.mode : 'transit'
   const maxMinutes = Number(event.maxMinutes) || 0
-  const sortBy = ['commute', 'value', 'balanced'].indexOf(event.sortBy) > -1 ? event.sortBy : 'commute'
+  const sortBy = ['commute', 'value', 'balanced', 'subway'].indexOf(event.sortBy) > -1 ? event.sortBy : 'commute'
   const maxResults = Math.min(Math.max(Number(event.maxResults) || 20, 1), 30)
 
   if (!work.lat || !work.lng) return { code: 400, error: '缺少工作地点坐标' }
@@ -234,12 +234,19 @@ exports.main = async (event) => {
         longitude: Number(h.longitude),
         durationMin: minutes,
         distanceKm: (m.distance / 1000).toFixed(1),
+        subwayScore: subwayScore,
         score: score,
         scoreText: Math.round(Math.max(0, Math.min(1, score)) * 100) + '%'
       })
     })
 
     if (sortBy === 'value') results.sort((a, b) => a.price - b.price)
+    else if (sortBy === 'subway') {
+      results.sort((a, b) => {
+        if (b.subwayScore !== a.subwayScore) return b.subwayScore - a.subwayScore
+        return a.durationMin - b.durationMin
+      })
+    }
     else if (sortBy === 'balanced') results.sort((a, b) => b.score - a.score)
     else results.sort((a, b) => a.durationMin - b.durationMin)
 

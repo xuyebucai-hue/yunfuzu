@@ -7,6 +7,10 @@ page { background: #F7F4EE; }
 .search-btn { flex-shrink: 0; height: 64rpx; line-height: 64rpx; padding: 0 26rpx; margin-left: 12rpx; border-radius: 32rpx; background: linear-gradient(135deg, #0E3B2E, #1C5A46); color: #fff; font-size: 24rpx; font-weight: 600; box-shadow: 0 4rpx 12rpx rgba(14,59,46,0.3); }
 .search-btn:active { opacity: 0.85; }
 
+.radius-bar { position: fixed; left: 30rpx; right: 30rpx; z-index: 20; display: flex; }
+.radius-chip { height: 52rpx; line-height: 52rpx; padding: 0 18rpx; margin-right: 10rpx; background: rgba(255,255,255,0.96); color: #6B665D; font-size: 20rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08); }
+.radius-chip.active { background: #0E3B2E; color: #F7F4EE; font-weight: 600; }
+
 .house-map { width: 100%; height: 100vh; }
 
 .map-action-btn { position: fixed; right: 30rpx; height: 76rpx; line-height: 76rpx; padding: 0 30rpx; border-radius: 40rpx; background: rgba(255,255,255,0.97); color: #14171C; font-size: 26rpx; box-shadow: 0 6rpx 18rpx rgba(0,0,0,0.14); }

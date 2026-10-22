@@ -26,6 +26,7 @@
     </view>
 
     <button class="login-btn" loading="{{submitting}}" bindtap="handleLogin">登 录</button>
+    <button class="wechat-btn" wx:if="{{role === 'tenant'}}" bindtap="wxLogin">微信一键登录</button>
 
     <view class="register-link" wx:if="{{role !== 'admin'}}" bindtap="goToRegister">
       还没有账号？<text class="link-text">立即注册</text>
