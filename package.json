@@ -1,0 +1,11 @@
+{
+  "name": "yunfuzu-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "云福租 - 微信小程序 + 云开发",
+  "scripts": {
+    "test": "node tests/run.js",
+    "check": "node tests/static-check.js",
+    "release": "node tests/static-check.js && node tests/run.js"
+  }
+}
