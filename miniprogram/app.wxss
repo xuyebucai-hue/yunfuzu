@@ -4,9 +4,9 @@
 
 /* --- 鍩虹閲嶇疆 --- */
 page {
-  background: #f5f6fa;
+  background: #F7F4EE;
   font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  color: #1a1a2e;
+  color: #14171C;
   box-sizing: border-box;
   -webkit-font-smoothing: antialiased;
 }
@@ -47,11 +47,11 @@ image { display: block; }
 .text-xl { font-size: 34rpx; }
 .text-2xl { font-size: 40rpx; }
 .text-3xl { font-size: 48rpx; }
-.text-primary { color: #6b6dfa; }
-.text-secondary { color: #64748b; }
-.text-light { color: #94a3b8; }
-.text-danger { color: #ff6b6b; }
-.text-success { color: #22c55e; }
+.text-primary { color: #0E3B2E; }
+.text-secondary { color: #6B665D; }
+.text-light { color: #8A857B; }
+.text-danger { color: #B4553F; }
+.text-success { color: #2E7D5B; }
 .font-bold { font-weight: 600; }
 .font-black { font-weight: 800; }
 .text-center { text-align: center; }
@@ -60,18 +60,18 @@ image { display: block; }
 /* --- 鍗＄墖 --- */
 .card {
   background: #fff; border-radius: 20rpx;
-  box-shadow: 0 2rpx 12rpx rgba(107,109,250,0.06);
+  box-shadow: 0 2rpx 12rpx rgba(14,59,46,0.06);
   transition: all 0.25s ease-out;
 }
 .card:active { transform: scale(0.98); }
 .card-shadow {
   background: #fff; border-radius: 20rpx;
-  box-shadow: 0 8rpx 24rpx rgba(107,109,250,0.08);
+  box-shadow: 0 8rpx 24rpx rgba(14,59,46,0.08);
   transition: all 0.25s ease-out;
 }
-.card-shadow:active { transform: scale(0.98); box-shadow: 0 4rpx 12rpx rgba(107,109,250,0.06); }
+.card-shadow:active { transform: scale(0.98); box-shadow: 0 4rpx 12rpx rgba(14,59,46,0.06); }
 .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-.card-hover:active { transform: scale(0.97); box-shadow: 0 2rpx 8rpx rgba(107,109,250,0.1); }
+.card-hover:active { transform: scale(0.97); box-shadow: 0 2rpx 8rpx rgba(14,59,46,0.1); }
 
 /* --- 鎸夐挳 --- */
 .btn {
@@ -82,16 +82,16 @@ image { display: block; }
 }
 .btn:active { transform: scale(0.96); }
 .btn-primary {
-  background: linear-gradient(135deg, #6b6dfa, #8b8cff);
-  color: #fff; box-shadow: 0 6rpx 20rpx rgba(107,109,250,0.25);
+  background: linear-gradient(135deg, #0E3B2E, #1C5A46);
+  color: #fff; box-shadow: 0 6rpx 20rpx rgba(14,59,46,0.25);
 }
-.btn-primary:active { box-shadow: 0 2rpx 8rpx rgba(107,109,250,0.15); }
-.btn-secondary { background: #f0f0ff; color: #6b6dfa; }
-.btn-secondary:active { background: #e4e4ff; }
-.btn-danger { background: #fff0f0; color: #ff6b6b; }
+.btn-primary:active { box-shadow: 0 2rpx 8rpx rgba(14,59,46,0.15); }
+.btn-secondary { background: #E9F0EB; color: #0E3B2E; }
+.btn-secondary:active { background: #DCE7DF; }
+.btn-danger { background: #F6E7E2; color: #B4553F; }
 .btn-danger:active { background: #ffe0e0; }
-.btn-ghost { background: transparent; color: #64748b; }
-.btn-ghost:active { background: #f5f6fa; }
+.btn-ghost { background: transparent; color: #6B665D; }
+.btn-ghost:active { background: #F7F4EE; }
 .btn-sm { padding: 14rpx 28rpx; font-size: 24rpx; border-radius: 30rpx; }
 .btn-lg { padding: 28rpx 48rpx; font-size: 32rpx; }
 .btn-block { width: 100%; }
@@ -113,22 +113,22 @@ image { display: block; }
   display: inline-block; font-size: 20rpx; padding: 4rpx 14rpx;
   border-radius: 8rpx; margin-right: 8rpx;
 }
-.tag-red { background: #fff0f0; color: #ff6b6b; }
-.tag-blue { background: #f0f0ff; color: #6b6dfa; }
-.tag-green { background: #f0fdf4; color: #22c55e; }
-.tag-orange { background: #fffbeb; color: #f59e0b; }
+.tag-red { background: #F6E7E2; color: #B4553F; }
+.tag-blue { background: #E9F0EB; color: #0E3B2E; }
+.tag-green { background: #E9F0EB; color: #2E7D5B; }
+.tag-orange { background: #F5EEDF; color: #9A6F35; }
 
 /* --- 瀵艰埅鏍忛€氱敤 --- */
 .nav-bar {
   display: flex; align-items: center;
   padding: 10rpx 30rpx; background: #fff;
-  border-bottom: 1rpx solid #e8ecf1;
+  border-bottom: 1rpx solid #E5DFD4;
 }
 .nav-back { padding: 10rpx; margin-right: 10rpx; }
 .nav-title {
   flex: 1; text-align: center;
   font-size: 32rpx; font-weight: 600;
-  color: #1a1a2e; margin-right: 60rpx;
+  color: #14171C; margin-right: 60rpx;
 }
 
 /* --- 鍒楄〃椤逛氦浜?--- */
@@ -136,11 +136,11 @@ image { display: block; }
   display: flex; align-items: center; padding: 30rpx;
   transition: background 0.2s;
 }
-.list-item:active { background: #f5f6fa; }
+.list-item:active { background: #F7F4EE; }
 
 /* --- 鍒嗗壊绾?--- */
-.divider { height: 2rpx; background: #e8ecf1; margin: 30rpx 0; }
-.divider-light { height: 1rpx; background: #f0f2f5; margin: 20rpx 0; }
+.divider { height: 2rpx; background: #E5DFD4; margin: 30rpx 0; }
+.divider-light { height: 1rpx; background: #EAE4D9; margin: 20rpx 0; }
 
 /* --- 姣涚幓鐠?--- */
 .glass {
@@ -151,22 +151,22 @@ image { display: block; }
 
 /* --- 娓愬彉鏂囨湰 --- */
 .gradient-text {
-  background: linear-gradient(135deg, #6b6dfa, #8b8cff);
+  background: linear-gradient(135deg, #0E3B2E, #1C5A46);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* --- 绌虹姸鎬?--- */
-.empty-state { text-align: center; padding: 80rpx 40rpx; color: #94a3b8; font-size: 28rpx; }
+.empty-state { text-align: center; padding: 80rpx 40rpx; color: #8A857B; font-size: 28rpx; }
 .empty-icon { font-size: 80rpx; margin-bottom: 20rpx; display: block; }
 
 
 /* --- 全局点击态 --- */
-[bindtap]:active { opacity: 0.85; transform: scale(0.97); }
+[bindtap]:active { opacity: 0.88; }
 .nav-item:active, .board-item:active, .tab:active,
 .filter-item:active, .action-btn:active, .stat-card:active {
-  opacity: 0.85; transform: scale(0.97);
+  opacity: 0.88;
 }
 /* --- 鍔ㄧ敾 --- */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10rpx); }
@@ -186,12 +186,12 @@ image { display: block; }
 
 /* --- 杈撳叆妗?--- */
 .input-field {
-  background: #f5f6fa; border-radius: 16rpx; padding: 24rpx 30rpx;
+  background: #F7F4EE; border-radius: 16rpx; padding: 24rpx 30rpx;
   font-size: 28rpx; border: 2rpx solid transparent;
   width: 100%; box-sizing: border-box; transition: all 0.2s;
 }
-.input-field:focus { border-color: #6b6dfa; background: #fff; }
-.input-label { font-size: 28rpx; color: #1a1a2e; font-weight: 500; margin-bottom: 12rpx; display: block; }
+.input-field:focus { border-color: #0E3B2E; background: #fff; }
+.input-label { font-size: 28rpx; color: #14171C; font-weight: 500; margin-bottom: 12rpx; display: block; }
 
 /* --- 閬僵 / 寮圭獥 --- */
 .mask {

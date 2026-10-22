@@ -20,9 +20,9 @@
     "pages/myhouse/myhouse"
   ],
   "tabBar": {
-    "color": "#94a3b8",
-    "selectedColor": "#6b6dfa",
-    "backgroundColor": "#ffffff",
+    "color": "#8A857B",
+    "selectedColor": "#0E3B2E",
+    "backgroundColor": "#FBF9F5",
     "borderStyle": "white",
     "list": [
       { "pagePath": "pages/home/home", "text": "首页", "iconPath": "images/tab/home.png", "selectedIconPath": "images/tab/home-active.png" },

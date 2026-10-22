@@ -5,21 +5,30 @@
   padding: 110rpx 40rpx;
 }
 
+.empty-mark {
+  width: 48rpx;
+  height: 1rpx;
+  margin-bottom: 28rpx;
+  background: #B98A4B;
+}
+
 .empty-icon {
-  font-size: 88rpx;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 44rpx;
   line-height: 1.2;
-  margin-bottom: 20rpx;
+  margin-bottom: 18rpx;
+  color: #B98A4B;
 }
 
 .empty-title {
   font-size: 28rpx;
-  color: #64748b;
+  color: #6B665D;
   font-weight: 500;
 }
 
 .empty-sub {
   font-size: 24rpx;
-  color: #a0aec0;
+  color: #9A948A;
   margin-top: 12rpx;
   text-align: center;
   line-height: 1.6;
@@ -27,16 +36,16 @@
 
 .empty-action {
   margin-top: 32rpx;
-  padding: 16rpx 48rpx;
-  border-radius: 40rpx;
-  background: linear-gradient(135deg, #6b6dfa, #8b8cff);
-  color: #fff;
-  font-size: 26rpx;
+  padding: 16rpx 44rpx;
+  border-radius: 2rpx;
+  background: #0E3B2E;
+  color: #F7F4EE;
+  font-size: 23rpx;
   font-weight: 600;
-  box-shadow: 0 8rpx 20rpx rgba(107,109,250,0.25);
+  letter-spacing: 1rpx;
+  box-shadow: none;
 }
 
 .empty-action:active {
-  opacity: 0.85;
-  transform: scale(0.98);
+  opacity: 0.8;
 }
