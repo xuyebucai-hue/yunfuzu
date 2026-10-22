@@ -5,7 +5,7 @@
   </view>
 
   <view class="hero-text">
-    <view class="title">发布新房源</view>
+    <view class="title">{{editing ? '编辑房源' : '发布新房源'}}</view>
     <view class="subtitle">完善实拍图与位置，吸引更多优质租客</view>
   </view>
 
@@ -55,6 +55,6 @@
 
   </view>
 
-  <button class="glow-btn" bindtap="submitHouse">立即发布</button>
+  <button class="glow-btn" bindtap="submitHouse">{{editing ? '保存修改' : '立即发布'}}</button>
   <view style="height: 60rpx;"></view> 
 </view>

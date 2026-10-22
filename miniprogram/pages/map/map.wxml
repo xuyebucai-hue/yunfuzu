@@ -1,37 +1,14 @@
 <view class="map-wrapper">
   <view class="map-top-bar" style="top: {{statusBarHeight ? (statusBarHeight + 10) : 45}}px;">
     <view class="back-btn" catchtap="goBack">‹</view>
-    <input 
-      class="search-box"
-      type="text" 
-      placeholder="搜索小区/商圈" 
-      value="{{keyword}}" 
-      bindinput="onSearchInput" 
-      bindconfirm="onSearch" 
-      confirm-type="search" 
-    />
+    <input class="search-box" type="text" placeholder="搜索小区/商圈" value="{{keyword}}"
+      bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
   </view>
 
-  <map 
-    id="myMap" 
-    class="house-map" 
-    longitude="{{longitude}}" 
-    latitude="{{latitude}}" 
-    scale="13" 
-    markers="{{markers}}" 
-    show-location="true"
-    bindmarkertap="onMarkerTap"
-    bindcallouttap="onMarkerTap"
-    style="width: 100%; height: 100vh;">
+  <map id="myMap" class="house-map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13"
+    markers="{{markers}}" show-location="true" bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap">
   </map>
 
-  <cover-view class="locate-btn" bindtap="moveToLocation">
-    📍回到我的位置
-  </cover-view>
-
-  <view class="float-card {{selectedHouse ? 'show' : ''}}">
-    <view class="title">{{selectedHouse.title}}</view>
-    <view class="price">¥{{selectedHouse.price}}</view>
-    <button class="detail-btn" bindtap="goToDetail">查看详情</button>
-  </view>
+  <cover-view class="map-action-btn nearby-btn" bindtap="nearbyHouses">📡 附近房源</cover-view>
+  <cover-view class="map-action-btn locate-btn" bindtap="moveToLocation">📍 回到我的位置</cover-view>
 </view>

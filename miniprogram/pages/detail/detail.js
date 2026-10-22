@@ -1,7 +1,9 @@
 // pages/detail/detail.js
+const util = require('../../utils/util')
+
 Page({
   data: {
-    statusBarHeight: 20,
+    statusBarHeight: util.statusBarHeight(),
     houseId: '',
     house: null,
     isFavorite: false,
@@ -9,233 +11,282 @@ Page({
     bookDate: '',
     bookTime: '',
     bookRemark: '',
-    today: new Date().toISOString().split('T')[0]
+    submitting: false,
+    today: util.formatTime(Date.now()).slice(0, 10)
   },
 
   onLoad(options) {
-    const systemInfo = wx.getSystemInfoSync();
-    this.setData({ statusBarHeight: systemInfo.statusBarHeight });
-
-    this.db = wx.cloud.database();
-
-    if (options.id) {
-      this.setData({ houseId: options.id });
-      this.getHouseDetail(options.id);
-      this.checkFavoriteStatus(options.id);
-    } else {
-      wx.showToast({ title: '参数丢失，请重试', icon: 'none' });
-      setTimeout(() => wx.navigateBack(), 1500);
+    this.db = wx.cloud.database()
+    if (!options || !options.id) {
+      util.toast('参数丢失，请重试')
+      setTimeout(() => wx.navigateBack(), 1200)
+      return
     }
+    // 需登录才能查看房源详情，登录后自动返回本页
+    if (!wx.getStorageSync('account')) {
+      const target = '/pages/detail/detail?id=' + options.id
+      wx.redirectTo({ url: '/pages/login/login?redirect=' + encodeURIComponent(target) })
+      return
+    }
+    this.setData({ houseId: options.id })
+    this.getHouseDetail(options.id)
+    this.checkFavoriteStatus(options.id)
   },
 
-  // 1. 获取房源详情
   getHouseDetail(id) {
-    wx.showLoading({ title: '加载中...' });
-    this.db.collection('houses').doc(id).get({
-      success: res => {
-        wx.hideLoading();
-        this.setData({ house: res.data });
-      },
-      fail: err => {
-        wx.hideLoading();
-        console.error('获取详情失败', err);
-        wx.showToast({ title: '加载失败', icon: 'none' });
-      }
-    });
+    wx.showLoading({ title: '加载中...', mask: true })
+    this.db.collection('houses').doc(id).get()
+      .then((res) => {
+        wx.hideLoading()
+        const h = res.data || {}
+        if (h.isShow === false) {
+          const me = wx.getStorageSync('account')
+          const role = wx.getStorageSync('role')
+          if (h.ownerAccount !== me && role !== 'admin') {
+            util.toast('该房源已下架')
+            setTimeout(() => wx.navigateBack(), 900)
+            return
+          }
+        }
+        this.setData({ house: h })
+      })
+      .catch((err) => {
+        wx.hideLoading()
+        console.error('[detail] 获取详情失败', err)
+        util.toast('房源不存在或已下架')
+        setTimeout(() => wx.navigateBack(), 1200)
+      })
   },
 
-  // 2. 检查收藏状态
   checkFavoriteStatus(id) {
-    const account = wx.getStorageSync('account') || 'test_user';
-
-    this.db.collection('favorites').where({
-      houseId: id,
-      userAccount: account
-    }).get({
-      success: res => {
-        this.setData({ isFavorite: res.data.length > 0 });
-      }
-    });
+    const account = wx.getStorageSync('account') || 'test_user'
+    this.db.collection('favorites').where({ houseId: id, userAccount: account }).get()
+      .then((res) => this.setData({ isFavorite: (res.data || []).length > 0 }))
+      .catch(() => {})
   },
 
-  // 3. 切换收藏
   toggleFavorite() {
-    const account = wx.getStorageSync('account') || 'test_user';
-    const { houseId, house, isFavorite } = this.data;
-    if (!house) return;
+    if (!util.requireLogin()) return
+    const account = wx.getStorageSync('account')
+    const { houseId, house, isFavorite } = this.data
+    if (!house) return
 
-    wx.showLoading({ title: '处理中...' });
+    wx.showLoading({ title: '处理中...', mask: true })
 
     if (isFavorite) {
-      this.db.collection('favorites')
-        .where({ houseId, userAccount: account })
-        .remove({
-          success: () => {
-            wx.hideLoading();
-            this.setData({ isFavorite: false });
-            wx.showToast({ title: '已取消收藏', icon: 'none' });
-          },
-          fail: (err) => {
-            wx.hideLoading();
-            wx.showToast({ title: '操作失败', icon: 'none' });
-          }
-        });
+      this.db.collection('favorites').where({ houseId: houseId, userAccount: account }).remove()
+        .then(() => {
+          wx.hideLoading()
+          this.setData({ isFavorite: false })
+          util.toast('已取消收藏')
+        })
+        .catch(() => { wx.hideLoading(); util.toast('操作失败，请重试') })
     } else {
       this.db.collection('favorites').add({
         data: {
-          houseId,
-          userAccount: account,
-          title: house.title,
-          price: house.price,
-          image: house.image,
+          houseId, userAccount: account,
+          title: house.title, price: house.price, image: house.image,
           createTime: this.db.serverDate()
-        },
-        success: () => {
-          wx.hideLoading();
-          this.setData({ isFavorite: true });
-          wx.showToast({ title: '收藏成功', icon: 'success' });
-        },
-        fail: (err) => {
-          wx.hideLoading();
-          wx.showToast({ title: '收藏失败', icon: 'none' });
         }
-      });
+      })
+        .then(() => {
+          wx.hideLoading()
+          this.setData({ isFavorite: true })
+          util.success('收藏成功')
+        })
+        .catch(() => { wx.hideLoading(); util.toast('收藏失败，请重试') })
     }
   },
 
-  // 4. 预览图片
   previewImage() {
-    const { house } = this.data;
-    if (house?.image) {
-      wx.previewImage({ urls: [house.image] });
+    const house = this.data.house
+    if (!house) return
+    const urls = (house.images && house.images.length) ? house.images.slice() : (house.image ? [house.image] : [])
+    if (!urls.length) return
+    const cloudIds = urls.filter(function (u) { return typeof u === 'string' && u.indexOf('cloud://') === 0 })
+    if (!cloudIds.length) {
+      wx.previewImage({ current: urls[0], urls: urls })
+      return
     }
+    wx.cloud.getTempFileURL({ fileList: cloudIds }).then(function (res) {
+      const map = {}
+      ;(res.fileList || []).forEach(function (f) { map[f.fileID] = f.tempFileURL })
+      const finalUrls = urls.map(function (u) { return map[u] || u })
+      wx.previewImage({ current: finalUrls[0], urls: finalUrls })
+    }).catch(function () {
+      wx.previewImage({ current: urls[0], urls: urls })
+    })
   },
 
-  // 5. 打开地图
   openLocation() {
-    const { house } = this.data;
-    if (!house || !house.location || !house.location.latitude) {
-      return wx.showToast({ title: '该房源暂无精确坐标', icon: 'none' });
+    const house = this.data.house
+    if (!house) return
+    let lat = Number(house.latitude)
+    let lng = Number(house.longitude)
+    const loc = house.location
+    if ((!lat || !lng) && loc) {
+      if (loc.coordinates && loc.coordinates.length === 2) {
+        lng = Number(loc.coordinates[0]); lat = Number(loc.coordinates[1])
+      } else if (loc.latitude !== undefined && loc.longitude !== undefined) {
+        lat = Number(loc.latitude); lng = Number(loc.longitude)
+      }
     }
-
+    if (!lat || !lng || isNaN(lat) || isNaN(lng)) return util.toast('该房源暂无精确坐标')
     wx.openLocation({
-      latitude: house.location.latitude,
-      longitude: house.location.longitude,
+      latitude: lat,
+      longitude: lng,
       name: house.title,
       address: house.address_name || '',
       scale: 16
-    });
+    })
   },
 
-  // 6. 联系房东
   callLandlord() {
-    const phone = this.data.house?.phone || '13800138000';
-    wx.makePhoneCall({ phoneNumber: phone });
+    const phone = this.data.house && this.data.house.phone
+    if (!phone) {
+      wx.showModal({
+        title: '联系房东',
+        content: '该房源暂未提供联系电话，可以直接预约看房，房东会在「消息中心」收到通知。',
+        cancelText: '知道了',
+        confirmText: '去预约',
+        confirmColor: '#6b6dfa',
+        success: (r) => { if (r.confirm) this.bookHouse() }
+      })
+      return
+    }
+    wx.makePhoneCall({ phoneNumber: String(phone) })
   },
 
-  // 7. 预约看房
   bookHouse() {
-    this.setData({ 
-      showBooking: true,
-      bookDate: '',
-      bookTime: '',
-      bookRemark: ''
-    });
+    if (!util.requireLogin()) return
+    this.setData({ showBooking: true, bookDate: '', bookTime: '', bookRemark: '' })
   },
 
-  // 8. 关闭弹窗
-  closeBooking() {
-    this.setData({ showBooking: false });
-  },
+  closeBooking() { this.setData({ showBooking: false }) },
 
-  // 9. 表单数据绑定
-  onDateChange(e) { 
-    this.setData({ bookDate: e.detail.value }); 
-  },
-  
-  onTimeChange(e) { 
-    this.setData({ bookTime: e.detail.value }); 
-  },
-  
-  inputRemark(e) { 
-    this.setData({ bookRemark: e.detail.value.trim() }); 
-  },
+  onDateChange(e) { this.setData({ bookDate: e.detail.value }) },
+  onTimeChange(e) { this.setData({ bookTime: e.detail.value }) },
+  inputRemark(e) { this.setData({ bookRemark: e.detail.value.trim() }) },
 
-  // 10. 提交预约请求 - ✅ 已修改（添加房东账号关联）
   submitBooking() {
-    const { bookDate, bookTime, bookRemark, house, houseId } = this.data;
-    
-    if (!bookDate || !bookTime) {
-      return wx.showToast({ title: '请完整选择日期和时间', icon: 'none' });
-    }
+    if (this.data.submitting) return
+    const { bookDate, bookTime, bookRemark, house, houseId } = this.data
 
-    // 🌟 关键：获取当前登录的真实账号
-    const myAccount = wx.getStorageSync('account');
-    if (!myAccount) {
-      return wx.showToast({ title: '请先登录', icon: 'none' });
-    }
-    
-    wx.showLoading({ title: '发送请求中...' });
+    if (!house) return util.toast('房源信息未就绪')
+    if (!bookDate || !bookTime) return util.toast('请完整选择日期和时间')
 
-    // 🌟 修复：使用 this.db
-    this.db.collection('orders').add({
+    const myAccount = wx.getStorageSync('account')
+    if (!myAccount) return util.toast('请先登录')
+
+    this.setData({ submitting: true })
+    wx.showLoading({ title: '发送请求中...', mask: true })
+
+    util.callCloud('orderOps', {
+      action: 'create',
+      account: myAccount,
+      houseId: houseId,
+      bookDate: bookDate,
+      bookTime: bookTime,
+      remark: bookRemark || ''
+    }, { showError: false })
+      .then((res) => {
+        if (res && res.code === 0) return res
+        // 云函数未部署时退回直接写入，保证演示可用
+        if (res && res.code >= 400 && res.code < 500) {
+          const err = new Error(res.msg || '预约失败')
+          err.__biz = true
+          throw err
+        }
+        return this.createOrderLocally(myAccount)
+      })
+      .catch((err) => {
+        if (err && err.__biz) throw err
+        console.warn('[detail] orderOps 不可用，使用本地兜底', err)
+        return this.createOrderLocally(myAccount)
+      })
+      .then((result) => {
+        wx.hideLoading()
+        this.setData({ submitting: false, showBooking: false, bookDate: '', bookTime: '', bookRemark: '' })
+        if (result && result.duplicated) {
+          wx.showModal({
+            title: '预约已存在',
+            content: '你已提交过该时段的看房预约，请等待房东确认，可在「消息中心」查看进度。',
+            cancelText: '知道了',
+            confirmText: '查看消息',
+            success: (r) => { if (r.confirm) wx.navigateTo({ url: '/pages/messages/messages' }) }
+          })
+          return
+        }
+        wx.showModal({
+          title: '预约已发送',
+          content: '房东收到后会尽快与您确认，结果会发送到「消息中心」。',
+          cancelText: '知道了',
+          confirmText: '查看消息',
+          success: (r) => { if (r.confirm) wx.navigateTo({ url: '/pages/messages/messages' }) }
+        })
+      })
+      .catch((err) => {
+        wx.hideLoading()
+        this.setData({ submitting: false })
+        console.error('[detail] 预约失败', err)
+        util.toast((err && err.message) || '提交失败，请重试')
+      })
+  },
+
+  // 兜底：云函数不可用时沿用客户端写入
+  createOrderLocally(myAccount) {
+    const { bookDate, bookTime, bookRemark, house, houseId } = this.data
+    const landlord = house.ownerAccount || house.owner || ''
+    return this.db.collection('orders').add({
       data: {
-        // 租客信息
-        tenantAccount: myAccount,             // 🌟 真实的租客账号
-        tenantNickname: wx.getStorageSync('userInfo')?.nickName || myAccount, // 租客昵称
-        
-        // 房东信息
-        landlordAccount: house.ownerAccount || house.owner || '未知房东', // 房源所属的房东账号
-        
-        // 房源信息
+        tenantAccount: myAccount,
+        tenantNickname: (wx.getStorageSync('userInfo') || {}).nickName || myAccount,
+        landlordAccount: landlord,
         houseId: houseId,
         houseTitle: house.title,
         houseImage: house.image,
-        
-        // 预约信息
         bookDate: bookDate,
         bookTime: bookTime,
         remark: bookRemark || '',
-        
-        // 系统信息
-        status: 'pending',               // 初始状态：待确认
-        createTime: this.db.serverDate() // 🌟 使用 this.db
-      },
-      success: () => {
-        wx.hideLoading();
-        this.setData({ 
-          showBooking: false,
-          bookDate: '',
-          bookTime: '',
-          bookRemark: ''
-        });
-        
-        wx.showModal({
-          title: '预约已发送',
-          content: '房东收到后会尽快与您确认，请留意消息',
-          showCancel: false,
-          confirmText: '知道了'
-        });
-      },
-      fail: (err) => {
-        wx.hideLoading();
-        console.error('预约失败:', err);
-        wx.showToast({ title: '提交失败，请重试', icon: 'error' });
+        status: 'pending',
+        createTime: this.db.serverDate()
       }
-    });
+    }).then((res) => {
+      const sends = []
+      if (landlord) {
+        sends.push(util.callCloud('msgOps', {
+          action: 'send',
+          account: myAccount,
+          toAccount: landlord,
+          type: 'order_new',
+          title: '收到新的看房预约',
+          content: ((wx.getStorageSync('userInfo') || {}).nickName || myAccount) +
+            ' 预约 ' + (house.title || '房源') + ' · ' + bookDate + ' ' + bookTime,
+          orderId: res._id
+        }, { showError: false }).catch(function () {}))
+      }
+      sends.push(util.callCloud('msgOps', {
+        action: 'send',
+        account: myAccount,
+        toAccount: myAccount,
+        type: 'order_submitted',
+        title: '预约已提交',
+        content: (house.title || '房源') + ' · ' + bookDate + ' ' + bookTime + '，等待房东确认',
+        orderId: res._id
+      }, { showError: false }).catch(function () {}))
+      return Promise.all(sends).then(function () {
+        return { code: 0, id: res._id }
+      })
+    })
   },
 
-  // 11. 返回
-  goBack() {
-    wx.navigateBack({ delta: 1 });
-  },
+  goBack() { wx.navigateBack({ delta: 1 }) },
 
-  // 12. 分享
   onShareAppMessage() {
-    const { house, houseId } = this.data;
+    const { house, houseId } = this.data
     return {
-      title: house?.title || '优质房源推荐',
-      path: `/pages/detail/detail?id=${houseId}`
-    };
+      title: (house && house.title) || '优质房源推荐',
+      path: '/pages/detail/detail?id=' + houseId
+    }
   }
-});
+})

@@ -9,14 +9,14 @@
     </view>
   </view>
 
-  <scroll-view class="message-list" scroll-y enhanced show-scrollbar="{{false}}" scroll-with-animation="{{true}}">
-    <view class="msg-item {{item.role === 'user' ? 'user' : 'bot'}}" wx:for="{{messages}}" wx:key="index">
+  <scroll-view class="message-list" scroll-y enhanced show-scrollbar="{{false}}" scroll-with-animation="{{true}}" scroll-into-view="{{scrollTo}}">
+    <view class="msg-item {{item.role === 'user' ? 'user' : 'bot'}}" id="msg-{{index}}" wx:for="{{messages}}" wx:key="index">
       <image class="avatar bot-avatar" wx:if="{{item.role === 'bot'}}" src="/images/logo.png" mode="aspectFill"></image>
       <view class="bubble">{{item.content}}</view>
       <image class="avatar" wx:if="{{item.role === 'user'}}" src="{{userAvatar}}" mode="aspectFill"></image>
     </view>
 
-    <view class="msg-item bot" wx:if="{{loading}}">
+    <view class="msg-item bot" id="msg-loading" wx:if="{{loading}}">
       <image class="avatar bot-avatar" src="/images/logo.png" mode="aspectFill"></image>
       <view class="bubble loading-bubble">
         <text class="dot">.</text>

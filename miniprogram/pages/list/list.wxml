@@ -2,21 +2,19 @@
   <view class="top-header">
     <image class="header-bg" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" mode="aspectFill"></image>
     <view class="header-overlay"></view>
-    
+
     <view class="search-bar-wrap" style="padding-top: {{statusBarHeight + 10}}px">
-      <view class="location-btn">福州 ▼</view>
-      <view class="search-box">
-        <input 
-          class="search-input" 
-          type="text" 
-          placeholder="你想住在哪儿？" 
-          value="{{keyword}}" 
-          bindinput="onSearchInput" 
-          bindconfirm="onSearch" 
-          confirm-type="search" 
-        />
+      <view class="top-row">
+        <view class="location-btn" bindtap="chooseCity">{{currentCity}} ▼</view>
       </view>
-      <view class="map-icon-btn" bindtap="goToMap">🗺️</view>
+      <view class="search-row">
+        <view class="search-box">
+          <text class="search-icon">🔍</text>
+          <input class="search-input" type="text" placeholder="你想住在哪儿？" value="{{keyword}}"
+            bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+        </view>
+        <view class="search-submit" bindtap="onSearch">搜索</view>
+      </view>
     </view>
   </view>
 
@@ -26,6 +24,9 @@
     </view>
     <view class="filter-item {{activeFilter === 'price' ? 'active' : ''}}" bindtap="toggleFilter" data-type="price">
       {{selectedPrice === '全部' ? '租金' : selectedPrice}} <text class="arrow">▼</text>
+    </view>
+    <view class="filter-item {{activeFilter === 'range' ? 'active' : ''}}" bindtap="toggleFilter" data-type="range">
+      {{selectedRange === '全部' ? '距离' : selectedRange}} <text class="arrow">▼</text>
     </view>
   </view>
 
@@ -41,32 +42,62 @@
     </view>
   </view>
 
+  <view class="dropdown-panel" wx:if="{{activeFilter === 'range'}}">
+    <view class="dropdown-item {{selectedRange === item ? 'selected' : ''}}" wx:for="{{rangeOptions}}" wx:key="*this" bindtap="selectRange" data-val="{{item}}">
+      {{item}}
+    </view>
+  </view>
+
   <view class="mask" wx:if="{{activeFilter !== ''}}" bindtap="toggleFilter" data-type=""></view>
 
-  <scroll-view scroll-y class="list-container">
-    
-    <view class="loading-state" wx:if="{{loading}}">数据加载中...</view>
-    
-    <view class="empty-state" wx:elif="{{houseList.length === 0}}">
-      <text class="empty-icon">📭</text>
-      <text>没有找到符合条件的房源</text>
-    </view>
-
-    <view class="house-card" wx:for="{{houseList}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
-      <image class="house-img" src="{{item.image}}" mode="aspectFill"></image>
-      <view class="tag-jingxuan" wx:if="{{index < 3}}">精选</view>
-      <view class="house-info">
-        <view class="house-title">{{item.title}}</view>
-        <view class="house-desc">{{item.address_name}}</view>
-        <view class="tags-row" wx:if="{{item.tags && item.tags.length > 0}}">
-          <text class="sub-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
-        </view>
-        <view class="price-row">
-          <text class="price-num">{{item.price}}</text><text class="price-unit">元/月</text>
+  <scroll-view scroll-y class="list-container" bindscrolltolower="loadMore" lower-threshold="120">
+    <block wx:if="{{loading}}">
+      <view class="house-card sk-card" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+        <view class="skeleton sk-img"></view>
+        <view class="sk-info">
+          <view class="skeleton sk-line w70"></view>
+          <view class="skeleton sk-line w40"></view>
+          <view class="skeleton sk-line w55"></view>
         </view>
       </view>
+    </block>
+
+    <view class="state-box" wx:elif="{{error}}">
+      <text class="state-emoji">📡</text>
+      <text class="state-text">加载失败，请检查网络后重试</text>
+      <view class="state-btn" bindtap="retry">重新加载</view>
     </view>
 
+    <empty-state
+      wx:elif="{{houseList.length === 0}}"
+      icon="📭"
+      text="没有找到符合条件的房源"
+      sub-text="换个关键词或放宽筛选条件试试"
+      action-text="查看全部房源"
+      bindaction="clearFilters"
+    ></empty-state>
+
+    <block wx:else>
+      <view class="house-card" wx:for="{{houseList}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+        <image class="house-img" src="{{item.image || '/images/default-goods-image.png'}}" mode="aspectFill" lazy-load="{{true}}"></image>
+        <view class="tag-jingxuan" wx:if="{{index < 3}}">精选</view>
+        <view class="house-info">
+          <view class="house-title">{{item.title}}</view>
+          <view class="house-desc">{{item.address_name}}</view>
+          <view class="house-distance" wx:if="{{item.distanceText}}">📍 距你 {{item.distanceText}}</view>
+          <view class="tags-row" wx:if="{{item.tags && item.tags.length > 0}}">
+            <text class="sub-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+          </view>
+          <view class="price-row">
+            <text class="price-num">{{item.price}}</text><text class="price-unit">元/月</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="load-more" wx:if="{{!loading && !error && houseList.length > 0}}">
+      {{loadingMore ? '正在加载...' : (hasMore ? '上拉加载更多' : '已经到底啦')}}
+    </view>
     <view style="height: 40rpx;"></view>
   </scroll-view>
 </view>

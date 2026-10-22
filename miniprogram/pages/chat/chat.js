@@ -1,23 +1,21 @@
-const app = getApp()
+const util = require('../../utils/util')
 
 Page({
   data: {
-    statusBarHeight: wx.getSystemInfoSync().statusBarHeight,
+    statusBarHeight: util.statusBarHeight(),
     messages: [
       { role: 'bot', content: '你好！我是云福租智能助手 🤖\n有什么租房问题都可以问我～' }
     ],
     inputValue: '',
     loading: false,
     userAvatar: '',
-    convId: '' // 当前对话的 conversation_id
+    scrollTo: ''
   },
 
   onLoad() {
     const userInfo = wx.getStorageSync('userInfo') || {}
     const avatar = userInfo.avatarUrl || '/images/avatar.png'
-    // 恢复保存的对话 ID
-    const savedConvId = wx.getStorageSync('cozeConvId') || ''
-    this.setData({ userAvatar: avatar, convId: savedConvId })
+    this.setData({ userAvatar: avatar })
   },
 
   onInput(e) {
@@ -29,12 +27,12 @@ Page({
     if (!content || this.data.loading) return
 
     // 构建历史：从现有的 messages 取（不含当前要发的消息，不含欢迎语）
-    const history = this.data.messages.slice(1) // 跳过欢迎语
+    const history = this.data.messages.slice(1).slice(-10) // 跳过欢迎语，仅带最近 10 条
       .map(m => ({ role: m.role === 'user' ? 'user' : 'assistant', content: m.content }))
 
     // 再将当前消息加入显示
     const newMessages = this.data.messages.concat([{ role: 'user', content }])
-    this.setData({ messages: newMessages, inputValue: '', loading: true })
+    this.setData({ messages: newMessages, inputValue: '', loading: true, scrollTo: 'msg-loading' })
 
     try {
       const res = await wx.cloud.callFunction({
@@ -49,18 +47,28 @@ Page({
       const result = res.result
 
       if (result && result.code === 200) {
+        const next = this.data.messages.concat([{ role: 'bot', content: result.data }])
         this.setData({
-          messages: this.data.messages.concat([{ role: 'bot', content: result.data }]),
-          loading: false
+          messages: next,
+          loading: false,
+          scrollTo: 'msg-' + (next.length - 1)
         })
       } else {
-        throw new Error(result?.error || '未知错误')
+        const msg = (result && result.error) ? result.error : '智能助手暂不可用，请稍后再试'
+        const next = this.data.messages.concat([{ role: 'bot', content: msg }])
+        this.setData({
+          messages: next,
+          loading: false,
+          scrollTo: 'msg-' + (next.length - 1)
+        })
       }
     } catch (err) {
       console.error('Coze 调用失败:', err)
+      const next = this.data.messages.concat([{ role: 'bot', content: '网络开小差了，请稍后再试 😅' }])
       this.setData({
-        messages: this.data.messages.concat([{ role: 'bot', content: '网络开小差了，请稍后再试 😅' }]),
-        loading: false
+        messages: next,
+        loading: false,
+        scrollTo: 'msg-' + (next.length - 1)
       })
     }
   },
@@ -72,10 +80,9 @@ Page({
       content: '确定要清空当前对话记录吗？',
       success: (res) => {
         if (res.confirm) {
-          wx.removeStorageSync('cozeConvId')
           this.setData({
-            convId: '',
-            messages: [{ role: 'bot', content: '你好！我是云福租智能助手 🤖\n有什么租房问题都可以问我～' }]
+            messages: [{ role: 'bot', content: '你好！我是云福租智能助手 🤖\n有什么租房问题都可以问我～' }],
+            scrollTo: ''
           })
           wx.showToast({ title: '已开启新对话', icon: 'success' })
         }

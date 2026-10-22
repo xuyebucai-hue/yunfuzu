@@ -1,103 +1,143 @@
-const db = wx.cloud.database();
+// pages/orders/orders.js
+const util = require('../../utils/util')
+const db = wx.cloud.database()
 
 Page({
   data: {
-    statusBarHeight: wx.getSystemInfoSync().statusBarHeight,
-    role: '', // 'tenant' 租客 或 'landlord' 房东
+    statusBarHeight: util.statusBarHeight(),
+    role: '',
     orders: [],
-    loading: true
+    loading: true,
+    error: false,
+    refreshing: false
   },
 
   onLoad() {
-    // 1. 获取当前角色和账号
-    const role = wx.getStorageSync('role') || 'tenant';
-    this.setData({ role });
-    this.fetchOrders();
+    const role = wx.getStorageSync('role') || 'tenant'
+    this.setData({ role })
   },
 
-  // 🌟 核心：拉取订单数据（已替换为你提供的方法）
-  fetchOrders() {
-    // 🌟 强行获取账号，如果没有就用 test_user
-    const account = wx.getStorageSync('account') || 'test_user';
-    const { role } = this.data;
-    
-    console.log("当前查询账号:", account, "当前角色:", role);
+  onShow() { this.fetchOrders() },
 
-    let query = {};
-    if (role === 'tenant') {
-      // 租客：只看我发起的
-      query = { tenantAccount: account };
-    } else {
-      // 房东：暂时显示所有人的订单（方便你现在联调测试）
-      // 等我们做了房源管理，再改成 query = { landlordAccount: account }
-      query = {}; 
-    }
-
-    this.setData({ loading: true });
-
-    db.collection('orders').where(query).orderBy('createTime', 'desc').get({
-      success: res => {
-        console.log("查询到的订单数量:", res.data.length);
-        console.log("查询结果:", res.data);
-        this.setData({ 
-          orders: res.data, 
-          loading: false 
-        });
-      },
-      fail: err => {
-        console.error("数据库查询失败:", err);
-        wx.showToast({ 
-          title: '加载失败，请重试', 
-          icon: 'none' 
-        });
-        this.setData({ loading: false });
-      }
-    });
-  },
-
-  // 🌟 核心：房东处理订单（接受/拒绝）
-  async handleOrder(e) {
-    const { id, type } = e.currentTarget.dataset;
-    const statusText = type === 'accepted' ? '已接受预约' : '已拒绝预约';
-
-    wx.showLoading({ title: '处理中...' });
-
-    try {
-      await db.collection('orders').doc(id).update({
-        data: { status: type }
-      });
-      
-      wx.hideLoading();
-      wx.showToast({ title: statusText, icon: 'success' });
-      
-      // 刷新列表
-      this.fetchOrders();
-    } catch (err) {
-      wx.hideLoading();
-      console.error("更新订单状态失败:", err);
-      wx.showToast({ title: '操作失败', icon: 'none' });
-    }
-  },
-
-  // 下拉刷新
   onPullDownRefresh() {
-    this.fetchOrders();
-    wx.stopPullDownRefresh();
+    this.fetchOrders().then(() => wx.stopPullDownRefresh())
   },
 
-  // 返回
-  goBack() { 
-    wx.navigateBack(); 
+  onRefresh() {
+    this.setData({ refreshing: true })
+    this.fetchOrders().then(() => this.setData({ refreshing: false }))
   },
 
-  // 复制订单号（如果需要）
+  retry() { this.fetchOrders() },
+
+  fetchOrders() {
+    const account = wx.getStorageSync('account')
+    const role = this.data.role
+    this.setData({ loading: true, error: false })
+
+    if (!account) {
+      this.setData({ orders: [], loading: false, error: false })
+      return Promise.resolve()
+    }
+
+    return util.callCloud('orderOps', {
+      action: 'list', account: account, role: role, limit: 100
+    }, { showError: false })
+      .then((res) => {
+        if (!res || res.code !== 0) throw new Error((res && res.msg) || '加载失败')
+        this.setData({ orders: res.data || [], loading: false, error: false })
+      })
+      .catch((err) => {
+        console.warn('[orders] 云函数不可用，使用本地查询兜底', err)
+        return this.fetchOrdersLocally(account, role)
+      })
+  },
+
+  fetchOrdersLocally(account, role) {
+    const query = role === 'tenant' ? { tenantAccount: account } : { landlordAccount: account }
+    return db.collection('orders').where(query).orderBy('createTime', 'desc').get()
+      .then((res) => this.setData({ orders: res.data || [], loading: false, error: false }))
+      .catch((err) => {
+        console.error('[orders] 加载失败', err)
+        this.setData({ loading: false, error: true })
+      })
+  },
+
+  handleOrder(e) {
+    const { id, type } = e.currentTarget.dataset
+    const statusText = type === 'accepted' ? '已接受预约' : '已拒绝预约'
+    wx.showLoading({ title: '处理中...', mask: true })
+
+    util.callCloud('orderOps', {
+      action: 'update',
+      account: wx.getStorageSync('account'),
+      id: id,
+      status: type
+    }, { showError: false })
+      .then((res) => {
+        if (res && res.code === 0) return res
+        if (res && (res.code === 409 || res.code === 403 || res.code === 404)) {
+          const e2 = new Error(res.msg || '该预约已处理')
+          e2.__biz = true
+          throw e2
+        }
+        return this.handleOrderLocally(id, type)
+      })
+      .catch((err) => {
+        if (err && err.__biz) throw err
+        console.warn('[orders] orderOps 不可用，本地兜底', err)
+        return this.handleOrderLocally(id, type)
+      })
+      .then(() => {
+        wx.hideLoading()
+        util.success(statusText)
+        this.fetchOrders()
+      })
+      .catch((err) => {
+        wx.hideLoading()
+        const msg = this.explainError(err)
+        if (msg.length > 18) {
+          wx.showModal({ title: '无法处理预约', content: msg, showCancel: false, confirmText: '知道了' })
+        } else {
+          util.toast(msg)
+        }
+        this.fetchOrders()
+      })
+  },
+
+  explainError(err) {
+    const s = String((err && (err.errMsg || err.message)) || '')
+    if (err && (err.errCode === -501000 || s.indexOf('-501000') > -1 || /function not found/i.test(s))) {
+      return '预约服务未部署。请在开发者工具中右键 cloudfunctions/orderOps，选择「上传并部署：云端安装依赖」后重试。'
+    }
+    if (/permission|permission denied|无权/i.test(s)) {
+      return '没有权限处理该预约。请确认当前登录的是发布该房源的房东账号，并已部署 orderOps 云函数（房东处理预约必须走云函数）。'
+    }
+    return (err && err.message) || s || '操作失败，请重试'
+  },
+
+  handleOrderLocally(id, type) {
+    const order = (this.data.orders || []).filter(function (o) { return o._id === id })[0] || {}
+    return db.collection('orders').doc(id).update({ data: { status: type } })
+      .then(() => {
+        if (!order.tenantAccount) return
+        return util.callCloud('msgOps', {
+          action: 'send',
+          account: wx.getStorageSync('account'),
+          toAccount: order.tenantAccount,
+          type: type === 'accepted' ? 'order_accepted' : 'order_rejected',
+          title: type === 'accepted' ? '预约已接受' : '预约未通过',
+          content: (order.houseTitle || '房源') + ' · ' + (order.bookDate || '') + ' ' + (order.bookTime || ''),
+          orderId: id
+        }, { showError: false }).catch(function () {})
+      })
+  },
+
   copyOrderId(e) {
-    const id = e.currentTarget.dataset.id;
-    wx.setClipboardData({
-      data: id,
-      success: () => {
-        wx.showToast({ title: '已复制订单号', icon: 'none' });
-      }
-    });
-  }
-});
+    wx.setClipboardData({ data: e.currentTarget.dataset.id, success: () => util.toast('已复制订单号') })
+  },
+
+  goFind() { wx.switchTab({ url: '/pages/list/list' }) },
+
+  goBack() { wx.navigateBack() }
+})

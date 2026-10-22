@@ -1,0 +1,33 @@
+<view class="guide">
+  <view class="g-bg" style="height: {{statusBarHeight + 340}}px"></view>
+
+  <view class="g-brand" style="padding-top: {{statusBarHeight + 90}}px">
+    <image class="g-logo" src="/images/logo.png" mode="aspectFill"></image>
+    <view class="g-name">云福租</view>
+    <view class="g-slogan">选好房，安好家</view>
+  </view>
+
+  <view class="g-cards">
+    <view class="g-card {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">
+      <text class="g-emoji">🧑‍💼</text>
+      <view class="g-info">
+        <view class="g-title">我要租房</view>
+        <view class="g-desc">找房 · 收藏 · 预约看房</view>
+      </view>
+      <text class="g-check" wx:if="{{role === 'tenant'}}">✓</text>
+    </view>
+
+    <view class="g-card {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">
+      <text class="g-emoji">🏠</text>
+      <view class="g-info">
+        <view class="g-title">我要出租</view>
+        <view class="g-desc">发布房源 · 管理预约</view>
+      </view>
+      <text class="g-check" wx:if="{{role === 'landlord'}}">✓</text>
+    </view>
+  </view>
+
+  <button class="g-start" bindtap="start">开始使用</button>
+  <view class="g-skip" bindtap="skip">先随便逛逛 ›</view>
+  <view class="g-login" bindtap="goLogin">已有账号，去登录</view>
+</view>

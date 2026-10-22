@@ -1,67 +1,84 @@
+// pages/profile/profile.js
+const util = require('../../utils/util')
+
 Page({
   data: {
-    statusBarHeight: wx.getSystemInfoSync().statusBarHeight,
-    role: '',       // 真实英文角色
-    roleName: '',   // 中文角色名（用于界面显示）
+    statusBarHeight: util.statusBarHeight(),
+    role: 'tenant',
+    roleName: '',
     userInfo: {},
-    account: ''
+    account: '',
+    unread: 0
   },
 
   onShow() {
-    // 1. 读取全局缓存
-    const role = wx.getStorageSync('role') || 'tenant';
-    const userInfo = wx.getStorageSync('userInfo');
-    const account = wx.getStorageSync('account');
+    const account = wx.getStorageSync('account') || ''
+    const role = wx.getStorageSync('role') || 'tenant'
+    const preferredRole = wx.getStorageSync('preferredRole') || 'tenant'
+    const userInfo = wx.getStorageSync('userInfo')
 
-    // 2. 转换成中文身份
-    let roleName = '租客';
-    if (role === 'landlord') roleName = '房东';
-    if (role === 'admin') roleName = '超级管理员';
+    let roleName = '租客'
+    if (role === 'landlord') roleName = '房东'
+    if (role === 'admin') roleName = '超级管理员'
 
-    // 3. 更新界面
     this.setData({
-      role: role,
-      roleName: roleName,
-      userInfo: userInfo || { nickName: '未登录用户', avatarUrl: '/images/avatar.png' },
-      account: account || ''
-    });
+      account: account,
+      role: account ? role : preferredRole,
+      roleName: account ? roleName : '',
+      userInfo: userInfo || { nickName: '未登录', avatarUrl: '/images/avatar.png' }
+    })
+
+    this.refreshUnread()
   },
 
-  // 页面跳转统一处理
-  navTo(e) {
-    const url = e.currentTarget.dataset.url;
-    if (!url) return wx.showToast({ title: '该功能模块正在开发中', icon: 'none' });
-    wx.navigateTo({ url });
-  },
-
-  // 🌟 核心：退出登录逻辑
-  logout() {
-    wx.showModal({
-      title: '退出登录',
-      content: '确定要退出当前账号并重新登录吗？',
-      success: (res) => {
-        if (res.confirm) {
-          // 1. 彻底清空当前账号的所有缓存
-          wx.removeStorageSync('account');
-          wx.removeStorageSync('role');
-          wx.removeStorageSync('userInfo');
-          
-          // 2. 清理界面数据
-          this.setData({
-            role: '',
-            roleName: '',
-            account: '',
-            userInfo: { nickName: '未登录用户' }
-          });
-
-          // 3. 跳转到登录页
-          wx.showToast({ title: '已安全退出', icon: 'success' });
-          setTimeout(() => {
-            // 如果你的登录页不是 tab 页，就用 navigateTo 或 redirectTo
-            wx.navigateTo({ url: '/pages/login/login' });
-          }, 800);
+  refreshUnread() {
+    if (!wx.getStorageSync('account')) {
+      this.setData({ unread: 0 })
+      this.clearBadge()
+      return
+    }
+    util.callCloud('msgOps', { action: 'unreadCount', account: wx.getStorageSync('account') }, { showError: false })
+      .then((res) => {
+        const n = (res && res.code === 0) ? (res.count || 0) : 0
+        this.setData({ unread: n })
+        if (n > 0) {
+          try { wx.setTabBarBadge({ index: 2, text: n > 99 ? '99+' : String(n) }) } catch (e) {}
+        } else {
+          this.clearBadge()
         }
+      })
+      .catch(() => {})
+  },
+
+  clearBadge() {
+    try { wx.removeTabBarBadge({ index: 2 }) } catch (e) {}
+  },
+
+  navTo(e) {
+    const url = e.currentTarget.dataset.url
+    if (!url) return
+    if (!wx.getStorageSync('account')) return util.requireLogin()
+    wx.navigateTo({ url: url })
+  },
+
+
+
+  gotoLogin() { wx.navigateTo({ url: '/pages/login/login' }) },
+
+  logout() {
+    util.confirm('确定要退出当前账号吗？', '退出登录').then((ok) => {
+      if (!ok) return
+      const app = getApp()
+      if (app && app.clearSession) app.clearSession()
+      else {
+        wx.removeStorageSync('account')
+        wx.removeStorageSync('role')
+        wx.removeStorageSync('userInfo')
       }
-    });
+      this.clearBadge()
+      this.setData({ account: '', role: 'tenant', roleName: '', userInfo: { nickName: '未登录' }, unread: 0 })
+      util.success('已退出登录')
+      setTimeout(() => wx.reLaunch({ url: '/pages/login/login' }), 600)
+    })
   }
-});
+})

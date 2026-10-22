@@ -153,3 +153,7 @@
   color: #fff;
   background: linear-gradient(135deg, #6b6dfa, #8b8cff);
 }
+
+/* 避开右上角胶囊 */
+.nav-bar { padding-right: 200rpx; }
+.nav-title { margin-right: 0; }

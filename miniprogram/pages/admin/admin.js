@@ -1,4 +1,5 @@
 // pages/admin/admin.js
+const util = require('../../utils/util')
 const db = wx.cloud.database();
 
 Page({
@@ -7,7 +8,7 @@ Page({
     totalUsers: 0,
     totalOrders: 0,
     houseList: [],
-    statusBarHeight: wx.getSystemInfoSync().statusBarHeight,
+    statusBarHeight: util.statusBarHeight(),
     adminInfo: {},
     currentTime: '',
     activeTab: 'houses', // 当前激活的标签
@@ -67,18 +68,16 @@ Page({
       content: '确定要强制删除此房源吗？',
       success: (res) => {
         if (res.confirm) {
-          db.collection('houses').doc(id).remove({
-            success: (res) => {
-              console.log("删除成功响应:", res);
-              wx.showToast({ title: '删除成功' });
-              this.fetchAllHouses(); // 刷新列表
-              this.fetchStats();     // 刷新统计数据
-            },
-            fail: (err) => {
-              console.error("删除失败报错:", err); // 🌟 如果权限不对，这里会报 permission denied
-              wx.showToast({ title: '无权操作或网络错误', icon: 'none' });
-            }
-          })
+          wx.showLoading({ title: '删除中...', mask: true });
+          this.removeHouse(id).then(() => {
+            wx.hideLoading();
+            wx.showToast({ title: '删除成功' });
+            this.fetchAllHouses();
+            this.fetchStats();
+          }).catch((e) => {
+            wx.hideLoading();
+            wx.showToast({ title: (e && e.__msg) || '删除失败，请重试', icon: 'none' });
+          });
         }
       }
     })
@@ -101,6 +100,20 @@ Page({
 
   // 1. 获取全局统计数据
   async fetchStats() {
+    const account = wx.getStorageSync('account')
+    try {
+      const cloudRes = await util.callCloud('userAuth', { action: 'stats', account: account }, { showError: false })
+      if (cloudRes && cloudRes.code === 0 && cloudRes.data) {
+        this.setData({
+          totalHouses: cloudRes.data.houses || 0,
+          totalUsers: cloudRes.data.users || 0,
+          totalOrders: cloudRes.data.orders || 0
+        })
+        return
+      }
+    } catch (e) {
+      console.warn('[admin] stats 云函数不可用，改用本地统计', e)
+    }
     try {
       const [houseCount, userCount, orderCount] = await Promise.all([
         db.collection('houses').count(),
@@ -124,7 +137,7 @@ Page({
     try {
       const res = await db.collection('houses')
         .orderBy('createTime', 'desc')
-        .limit(20)
+        .limit(100)
         .get();
       
       this.setData({ houseList: res.data });
@@ -142,7 +155,7 @@ Page({
     try {
       const res = await db.collection('users')
         .orderBy('createTime', 'desc')
-        .limit(20)
+        .limit(100)
         .get();
       
       this.setData({ userList: res.data });
@@ -160,7 +173,7 @@ Page({
     try {
       const res = await db.collection('orders')
         .orderBy('createTime', 'desc')
-        .limit(20)
+        .limit(100)
         .get();
       
       this.setData({ orderList: res.data });
@@ -185,7 +198,7 @@ Page({
         if (res.confirm) {
           wx.showLoading({ title: '正在删除...' });
           try {
-            await db.collection('houses').doc(id).remove();
+            await this.removeHouse(id);
             wx.hideLoading();
             wx.showToast({ title: '删除成功', icon: 'success' });
             
@@ -267,9 +280,7 @@ Page({
 
     wx.showLoading({ title: '处理中...' });
     try {
-      await db.collection('houses').doc(id).update({
-        data: { isShow: newStatus }
-      });
+      await this.updateHouseShow(id, newStatus);
       
       wx.hideLoading();
       wx.showToast({ 
@@ -282,6 +293,34 @@ Page({
       wx.hideLoading();
       wx.showToast({ title: '操作失败', icon: 'none' });
     }
+  },
+
+  // 管理员删除房源（优先云函数，失败本地兜底）
+  removeHouse(id) {
+    return util.callCloud('houseOps', { action: 'remove', id: id }, { showError: false })
+      .then((res) => {
+        if (res && res.code === 0) return;
+        if (res && (res.code === 403 || res.code === 404)) { const e = new Error('x'); e.__msg = res.msg; throw e; }
+        return db.collection('houses').doc(id).remove();
+      })
+      .catch((err) => {
+        if (err && err.__msg) throw err;
+        return db.collection('houses').doc(id).remove();
+      });
+  },
+
+  // 管理员上下架房源（优先云函数，失败本地兜底）
+  updateHouseShow(id, isShow) {
+    return util.callCloud('houseOps', { action: 'toggle', id: id, isShow: isShow }, { showError: false })
+      .then((res) => {
+        if (res && res.code === 0) return;
+        if (res && (res.code === 403 || res.code === 404)) { const e = new Error('x'); e.__msg = res.msg; throw e; }
+        return db.collection('houses').doc(id).update({ data: { isShow: isShow } });
+      })
+      .catch((err) => {
+        if (err && err.__msg) throw err;
+        return db.collection('houses').doc(id).update({ data: { isShow: isShow } });
+      });
   },
 
   // 9. 跳转到发布页

@@ -1,0 +1,42 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 110rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 88rpx;
+  line-height: 1.2;
+  margin-bottom: 20rpx;
+}
+
+.empty-title {
+  font-size: 28rpx;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.empty-sub {
+  font-size: 24rpx;
+  color: #a0aec0;
+  margin-top: 12rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.empty-action {
+  margin-top: 32rpx;
+  padding: 16rpx 48rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(135deg, #6b6dfa, #8b8cff);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+  box-shadow: 0 8rpx 20rpx rgba(107,109,250,0.25);
+}
+
+.empty-action:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}

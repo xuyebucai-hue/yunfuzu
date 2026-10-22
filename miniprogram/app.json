@@ -1,37 +1,33 @@
 {
   "pages": [
-    "pages/login/login",
     "pages/home/home",
+    "pages/guide/guide",
     "pages/list/list",
     "pages/profile/profile",
+    "pages/login/login",
     "pages/register/register",
     "pages/admin/admin",
     "pages/publish/publish",
     "pages/map/map",
+    "pages/commute/commute",
+    "pages/locationPicker/locationPicker",
+    "pages/route/route",
     "pages/detail/detail",
     "pages/favorite/favorite",
     "pages/orders/orders",
+    "pages/messages/messages",
     "pages/chat/chat",
     "pages/myhouse/myhouse"
   ],
   "tabBar": {
-    "color": "#999999",
+    "color": "#94a3b8",
     "selectedColor": "#6b6dfa",
     "backgroundColor": "#ffffff",
     "borderStyle": "white",
     "list": [
-      {
-        "pagePath": "pages/home/home",
-        "text": "首页"
-      },
-      {
-        "pagePath": "pages/list/list",
-        "text": "找房"
-      },
-      {
-        "pagePath": "pages/profile/profile",
-        "text": "我的"
-      }
+      { "pagePath": "pages/home/home", "text": "首页", "iconPath": "images/tab/home.png", "selectedIconPath": "images/tab/home-active.png" },
+      { "pagePath": "pages/list/list", "text": "找房", "iconPath": "images/tab/search.png", "selectedIconPath": "images/tab/search-active.png" },
+      { "pagePath": "pages/profile/profile", "text": "我的", "iconPath": "images/tab/mine.png", "selectedIconPath": "images/tab/mine-active.png" }
     ]
   },
   "window": {
@@ -39,16 +35,12 @@
     "navigationBarTitleText": "云福租",
     "navigationStyle": "custom"
   },
+  "lazyCodeLoading": "requiredComponents",
   "permission": {
     "scope.userLocation": {
       "desc": "你的位置信息将用于为您推荐附近的优质房源"
     }
   },
-  "requiredPrivateInfos": [
-    "getLocation",
-    "chooseLocation"
-  ],
-  "networkTimeout": {
-    "request": 60000
-  }
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+  "networkTimeout": { "request": 60000 }
 }

@@ -1,68 +1,54 @@
-const db = wx.cloud.database();
+// pages/favorite/favorite.js
+const util = require('../../utils/util')
+const db = wx.cloud.database()
 
 Page({
   data: {
-    statusBarHeight: wx.getSystemInfoSync().statusBarHeight,
+    statusBarHeight: util.statusBarHeight(),
     list: [],
     loading: true
   },
 
-  onShow() {
-    this.fetchFavorites();
-  },
+  onShow() { this.fetchFavorites() },
 
-  // 🌟 核心：拉取我的收藏列表
   fetchFavorites() {
-    const account = wx.getStorageSync('account');
-    if (!account) return this.setData({ loading: false });
-
-    this.setData({ loading: true });
-    
-    db.collection('favorites').where({
-      userAccount: account // 只找当前租客收藏的
-    }).orderBy('createTime', 'desc').get({
-      success: res => {
-        this.setData({ list: res.data, loading: false });
-      },
-      fail: err => {
-        console.error('拉取收藏失败', err);
-        this.setData({ loading: false });
-      }
-    });
+    const account = wx.getStorageSync('account')
+    if (!account) {
+      this.setData({ loading: false, list: [] })
+      return
+    }
+    this.setData({ loading: true })
+    db.collection('favorites').where({ userAccount: account }).orderBy('createTime', 'desc').limit(100).get()
+      .then((res) => this.setData({ list: res.data || [], loading: false }))
+      .catch((err) => {
+        console.error('[favorite] 拉取失败', err)
+        this.setData({ loading: false })
+        util.toast('加载失败，请稍后重试')
+      })
   },
 
-  // 🌟 核心：在列表页直接取消收藏
   cancelFavorite(e) {
-    const { id } = e.currentTarget.dataset; // 拿到这条收藏记录的 _id
-    
-    wx.showModal({
-      title: '取消收藏',
-      content: '确定要把这套房源移出心愿单吗？',
-      success: (res) => {
-        if (res.confirm) {
-          wx.showLoading({ title: '处理中...' });
-          db.collection('favorites').doc(id).remove({
-            success: () => {
-              wx.hideLoading();
-              wx.showToast({ title: '已取消', icon: 'success' });
-              this.fetchFavorites(); // 刷新列表
-            }
-          });
-        }
-      }
-    });
+    const id = e.currentTarget.dataset.id
+    util.confirm('确定要把这套房源移出心愿单吗？', '取消收藏').then((ok) => {
+      if (!ok) return
+      wx.showLoading({ title: '处理中...', mask: true })
+      db.collection('favorites').doc(id).remove()
+        .then(() => {
+          wx.hideLoading()
+          util.success('已取消')
+          this.fetchFavorites()
+        })
+        .catch(() => { wx.hideLoading(); util.toast('操作失败，请重试') })
+    })
   },
 
-  // 点击卡片跳转到详情页
   goToDetail(e) {
-    const houseId = e.currentTarget.dataset.id;
-    wx.navigateTo({ url: `/pages/detail/detail?id=${houseId}` });
+    const id = e.currentTarget.dataset.id
+    if (!id) return
+    wx.navigateTo({ url: '/pages/detail/detail?id=' + id })
   },
 
-  // 空状态时去首页找房
-  goFindHouse() {
-    wx.switchTab({ url: '/pages/index/index' }); // 假设你的首页或找房页是 index
-  },
+  goFindHouse() { wx.switchTab({ url: '/pages/list/list' }) },
 
-  goBack() { wx.navigateBack(); }
-});
+  goBack() { wx.navigateBack() }
+})

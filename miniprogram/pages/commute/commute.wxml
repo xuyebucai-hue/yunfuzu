@@ -1,0 +1,88 @@
+<view class="page" style="padding-top: {{statusBarHeight + 10}}px">
+  <view class="header">
+    <text class="back" bindtap="goBack">‹</text>
+    <text class="title">通勤找房</text>
+    <text class="sub">按通勤时间智能匹配</text>
+  </view>
+
+  <view class="card">
+    <view class="row" bindtap="chooseWork">
+      <text class="row-icon">🏢</text>
+      <view class="row-main">
+        <text class="row-label">工作地点</text>
+        <text class="row-value {{workName ? 'active' : ''}}">{{workName || '点击选择工作地点'}}</text>
+      </view>
+      <text class="row-arrow">›</text>
+    </view>
+
+    <view class="block">
+      <text class="block-label">出行方式</text>
+      <view class="chips">
+        <view class="chip {{mode === 'walking' ? 'active' : ''}}" bindtap="setMode" data-mode="walking">🚶 步行</view>
+        <view class="chip {{mode === 'transit' ? 'active' : ''}}" bindtap="setMode" data-mode="transit">🚇 公交地铁</view>
+        <view class="chip {{mode === 'driving' ? 'active' : ''}}" bindtap="setMode" data-mode="driving">🚗 驾车</view>
+      </view>
+    </view>
+
+    <view class="block">
+      <text class="block-label">可接受通勤时长</text>
+      <view class="chips">
+        <view class="chip {{!isCustom && maxMinutes === 15 ? 'active' : ''}}" bindtap="setMinutes" data-min="15">≤15分钟</view>
+        <view class="chip {{!isCustom && maxMinutes === 30 ? 'active' : ''}}" bindtap="setMinutes" data-min="30">≤30分钟</view>
+        <view class="chip {{!isCustom && maxMinutes === 45 ? 'active' : ''}}" bindtap="setMinutes" data-min="45">≤45分钟</view>
+        <view class="chip {{!isCustom && maxMinutes === 0 ? 'active' : ''}}" bindtap="setMinutes" data-min="0">不限</view>
+        <view class="chip {{isCustom ? 'active' : ''}}" bindtap="setCustomMinutes">{{isCustom ? '≤' + maxMinutes + '分钟' : '自定义…'}}</view>
+      </view>
+    </view>
+
+    <view class="block">
+      <text class="block-label">排序偏好</text>
+      <view class="chips">
+        <view class="chip {{sortBy === 'commute' ? 'active' : ''}}" bindtap="setSort" data-sort="commute">通勤最短</view>
+        <view class="chip {{sortBy === 'value' ? 'active' : ''}}" bindtap="setSort" data-sort="value">性价比</view>
+        <view class="chip {{sortBy === 'balanced' ? 'active' : ''}}" bindtap="setSort" data-sort="balanced">综合推荐</view>
+      </view>
+    </view>
+
+    <view class="match-btn" bindtap="doMatch">开始匹配</view>
+  </view>
+
+  <view class="result-head" wx:if="{{matched && !loading}}">
+    <text>匹配到 {{results.length}} 套房源</text>
+    <text class="source">{{usingAmap ? '高德实时通勤' : '估算通勤'}}</text>
+  </view>
+
+  <view class="list">
+    <block wx:if="{{loading}}">
+      <view class="item" wx:for="{{[1,2,3]}}" wx:key="*this">
+        <view class="skeleton thumb"></view>
+        <view class="info">
+          <view class="skeleton line w60"></view>
+          <view class="skeleton line w40"></view>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty" wx:elif="{{!results.length}}">
+      <text class="emoji">🚇</text>
+      <text class="empty-text">选择工作地点后，点「开始匹配」</text>
+      <text class="empty-tip">系统会按通勤时长筛选并排序房源</text>
+    </view>
+
+    <block wx:else>
+      <view class="item" wx:for="{{results}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <image class="thumb" src="{{item.image || '/images/default-goods-image.png'}}" mode="aspectFill"></image>
+        <view class="info">
+          <view class="name">{{item.title}}</view>
+          <view class="meta">{{item.address_name}}</view>
+          <view class="commute">⏱ {{item.durationMin}} 分钟 · {{item.distanceKm}} km</view>
+          <view class="bottom">
+            <text class="price">¥{{item.price}}<text class="unit">/月</text></text>
+            <text class="score">匹配度 {{item.scoreText}}</text>
+          </view>
+          <view class="route-btn" catchtap="goRoute" data-index="{{index}}">🗺️ 查看通勤路线</view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

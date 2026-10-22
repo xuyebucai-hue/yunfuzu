@@ -3,6 +3,24 @@ page {
   background-color: #f4f6f9; 
 }
 
+.admin-container { min-height: 100vh; padding-bottom: 20rpx; }
+.admin-info { display: flex; align-items: center; }
+
+.bottom-action {
+  padding: 20rpx 30rpx calc(30rpx + env(safe-area-inset-bottom));
+}
+.logout-btn-bottom {
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  background: #fff;
+  color: #ff4d4f;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: 1rpx solid #ffe0e0;
+}
+.logout-btn-bottom::after { border: none; }
+
 .header { 
   display: flex; 
   align-items: center; 

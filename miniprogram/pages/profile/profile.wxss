@@ -1,28 +1,28 @@
 page { background: #F8FAFC; }
-.modern-wrapper { padding: 0 40rpx; min-height: 100vh; }
+.modern-wrapper { padding: 0 40rpx; min-height: 100vh; box-sizing: border-box; }
 
-/* 角色切换开关 */
-.role-toggle-wrap { display: flex; justify-content: center; margin: 40rpx 0; }
-.role-toggle { display: flex; background: #fff; padding: 10rpx; border-radius: 50rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.05); }
-.role-btn { padding: 16rpx 40rpx; font-size: 28rpx; color: #718096; border-radius: 40rpx; transition: 0.3s; display: flex; align-items: center; }
-.role-btn.active { background: #6366F1; color: #fff; box-shadow: 0 6rpx 20rpx rgba(99,102,241,0.3); }
-.role-btn .icon { margin-right: 10rpx; }
+.profile-card { background: linear-gradient(135deg, #6b6dfa 0%, #8b8cff 100%); border-radius: 36rpx; padding: 48rpx 44rpx; display: flex; align-items: center; margin-bottom: 40rpx; box-shadow: 0 18rpx 40rpx rgba(107,109,250,0.22); }
+.avatar { width: 132rpx; height: 132rpx; border-radius: 66rpx; border: 6rpx solid rgba(255,255,255,0.35); background: #fff; }
+.user-info { margin-left: 28rpx; color: #fff; flex: 1; overflow: hidden; }
+.nickname { font-size: 40rpx; font-weight: 800; margin-bottom: 10rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-id { font-size: 24rpx; opacity: 0.85; }
 
-/* 个人信息卡片 */
-.profile-card { background: linear-gradient(135deg, #6366F1 0%, #A855F7 100%); border-radius: 40rpx; padding: 50rpx; display: flex; align-items: center; position: relative; margin-bottom: 50rpx; box-shadow: 0 20rpx 40rpx rgba(99,102,241,0.2); }
-.avatar { width: 140rpx; height: 140rpx; border-radius: 70rpx; border: 6rpx solid rgba(255,255,255,0.3); background: #fff; }
-.user-info { margin-left: 30rpx; color: #fff; }
-.nickname { font-size: 40rpx; font-weight: bold; margin-bottom: 10rpx; }
-.account-id { font-size: 24rpx; opacity: 0.8; }
-.edit-btn { position: absolute; right: 40rpx; background: rgba(255,255,255,0.2); color: #fff; font-size: 24rpx; padding: 10rpx 30rpx; border-radius: 30rpx; backdrop-filter: blur(10px); }
+.guest-card { background: #fff; border-radius: 36rpx; padding: 40rpx; display: flex; align-items: center; margin-bottom: 40rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.05); }
+.guest-avatar { width: 96rpx; height: 96rpx; border-radius: 28rpx; background: #f0f0ff; }
+.guest-info { flex: 1; margin-left: 24rpx; }
+.guest-title { font-size: 34rpx; font-weight: 700; color: #1a1a2e; }
+.guest-sub { font-size: 24rpx; color: #94a3b8; margin-top: 8rpx; }
+.guest-btn { background: linear-gradient(135deg, #6b6dfa, #8b8cff); color: #fff; font-size: 26rpx; font-weight: 600; padding: 16rpx 32rpx; border-radius: 40rpx; box-shadow: 0 8rpx 20rpx rgba(107,109,250,0.28); }
+.guest-btn:active { transform: scale(0.96); }
 
-/* 菜单区 */
-.menu-container { background: #fff; border-radius: 40rpx; padding: 10rpx 0; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.02); }
-.menu-item { display: flex; align-items: center; padding: 40rpx; border-bottom: 1rpx solid #F1F5F9; transition: all 0.2s ease-out; }
-.menu-item:active { background: #f8f9ff; transform: scale(0.98); }
+.menu-container { background: #fff; border-radius: 36rpx; padding: 8rpx 0; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.03); overflow: hidden; }
+.menu-item { display: flex; align-items: center; padding: 36rpx 40rpx; border-bottom: 1rpx solid #F1F5F9; transition: all 0.2s ease-out; }
 .menu-item:last-child { border-bottom: none; }
-.menu-icon { font-size: 40rpx; margin-right: 30rpx; }
+.menu-item:active { background: #f8f9ff; }
+.menu-icon { font-size: 40rpx; margin-right: 28rpx; }
 .menu-text { font-size: 30rpx; color: #2D3748; font-weight: 500; flex: 1; }
 
-/* 退出按钮 */
-.logout-btn { margin-top: 60rpx; text-align: center; color: #EF4444; font-size: 30rpx; font-weight: bold; padding: 30rpx; }
+.logout-btn { margin-top: 48rpx; text-align: center; color: #EF4444; font-size: 30rpx; font-weight: 600; padding: 30rpx; }
+.version { text-align: center; color: #cbd5e1; font-size: 22rpx; padding: 10rpx 0 60rpx; }
+/* 未读角标 */
+.menu-badge { min-width: 34rpx; height: 34rpx; padding: 0 10rpx; border-radius: 20rpx; background: #ff6b6b; color: #fff; font-size: 22rpx; line-height: 34rpx; text-align: center; box-sizing: border-box; }

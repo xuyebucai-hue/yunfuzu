@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="top" style="padding-top: {{statusBarHeight + 10}}px">
+    <view class="back" bindtap="goBack">‹</view>
+    <view class="title">{{mode === 'walking' ? '步行路线' : (mode === 'driving' ? '驾车路线' : '公交 / 地铁路线')}}</view>
+  </view>
+
+  <view class="map-wrap">
+    <map class="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13"
+      markers="{{markers}}" polyline="{{polyline}}" include-points="{{includePoints}}" show-location></map>
+  </view>
+
+  <view class="bottom">
+    <view class="modes">
+      <view class="mode {{mode === 'walking' ? 'active' : ''}}" bindtap="setMode" data-mode="walking">🚶 步行</view>
+      <view class="mode {{mode === 'transit' ? 'active' : ''}}" bindtap="setMode" data-mode="transit">🚇 公交地铁</view>
+      <view class="mode {{mode === 'driving' ? 'active' : ''}}" bindtap="setMode" data-mode="driving">🚗 驾车</view>
+    </view>
+
+    <view class="info">
+      <view class="info-main">
+        <view class="duration">{{loading ? '计算中…' : durationMin + ' 分钟'}}</view>
+        <view class="distance">{{loading ? '' : distanceKm + ' km' + (estimated ? ' · 估算' : '')}}</view>
+      </view>
+      <view class="detail-btn" bindtap="goDetail">查看房源</view>
+    </view>
+  </view>
+</view>

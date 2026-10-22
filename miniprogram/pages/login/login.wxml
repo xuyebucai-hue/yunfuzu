@@ -1,72 +1,43 @@
 <view class="page-wrapper">
-  <view class="top-blue-bg" style="height: {{statusBarHeight + 120}}px"></view>
+  <view class="top-bg" style="height: {{statusBarHeight + 200}}px"></view>
 
   <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
     <text class="nav-title">云福租</text>
   </view>
 
   <view class="main-content">
-    
-    <view class="role-toggle-wrap">
-      <view class="role-toggle">
-        <view class="role-btn {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">
-          <text class="emoji">🙎‍♂️</text> 租客
-        </view>
-        <view class="role-btn {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">
-          <text class="emoji">🏠</text> 房东
-        </view>
-        <view class="role-btn {{role === 'admin' ? 'active' : ''}}" bindtap="chooseRole" data-role="admin">
-          <text class="emoji">🛡️</text> 管理
-        </view>
-      </view>
+    <view class="brand">
+      <image class="brand-logo" src="/images/logo.png" mode="aspectFill"></image>
+      <view class="brand-name">云福租</view>
+      <view class="brand-slogan">找房，从这里开始</view>
     </view>
 
-    <view class="welcome-card">
-      <view class="welcome-title">欢迎回来</view>
-      <view class="welcome-subtitle">登录云福租，找到心仪的避风港</view>
+    <view class="role-toggle">
+      <view class="role-btn {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">我要租房</view>
+      <view class="role-btn {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">我要出租</view>
     </view>
 
-    <!-- ✅ 表单卡片 - 已添加昵称输入框 -->
     <view class="form-card">
       <view class="input-row">
         <text class="label">账号</text>
-        <input 
-          type="text" 
-          placeholder="请输入账号" 
-          bindinput="inputAccount" 
-          value="{{account}}" 
-          placeholder-class="ph-color"
-        />
-      </view>
-      <view class="input-row">
-        <text class="label">密码</text>
-        <input 
-          type="password" 
-          placeholder="请输入密码" 
-          bindinput="inputPassword" 
-          value="{{password}}" 
-          placeholder-class="ph-color"
-        />
+        <input type="text" placeholder="请输入账号" bindinput="inputAccount" value="{{account}}" placeholder-class="ph-color" />
       </view>
       <view class="input-row border-none">
-        <text class="label">昵称</text>
-        <input 
-          type="text" 
-          placeholder="你想叫什么？" 
-          bindinput="inputNickname" 
-          value="{{nickname}}" 
-          placeholder-class="ph-color"
-        />
+        <text class="label">密码</text>
+        <input type="password" placeholder="请输入密码" bindinput="inputPassword" value="{{password}}" placeholder-class="ph-color" />
       </view>
     </view>
 
-    <view class="btn-wrap">
-      <button class="login-btn" bindtap="handleLogin">立即登录</button>
-    </view>
+    <button class="login-btn" loading="{{submitting}}" bindtap="handleLogin">登 录</button>
 
     <view class="register-link" wx:if="{{role !== 'admin'}}" bindtap="goToRegister">
-      还没有账号？<text class="link-text">点击注册</text>
+      还没有账号？<text class="link-text">立即注册</text>
     </view>
 
+    <view class="admin-entry {{isAdmin ? 'on' : ''}}" bindtap="chooseAdmin">
+      {{isAdmin ? '● 管理员模式' : '管理员登录 ›'}}
+    </view>
+
+    <view class="skip-link" wx:if="{{redirect}}" bindtap="skip">暂不登录，先逛逛 ›</view>
   </view>
 </view>

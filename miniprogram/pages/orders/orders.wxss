@@ -22,10 +22,12 @@ page { background: #F8FAFC; }
 .status-tag.rejected { background: #FEF2F2; color: #EF4444; }
 
 .card-msg { background: #F8FAFC; padding: 20rpx; border-radius: 16rpx; font-size: 24rpx; color: #4A5568; line-height: 1.5; }
+.card-applicant { margin-top: 16rpx; font-size: 24rpx; color: #4A5568; background: #F6F7FF; padding: 16rpx 20rpx; border-radius: 16rpx; display: flex; align-items: center; }
+.applicant-phone { color: #8b8cff; margin-left: 6rpx; }
 .label { font-weight: bold; color: #718096; }
 
 /* 操作按钮区 */
-.action-bar { display: flex; gap: 20rpx; margin-top: 30rpx; border-top: 1rpx solid #F1F5F9; pt: 30rpx; padding-top: 25rpx; }
+.action-bar { display: flex; gap: 20rpx; margin-top: 30rpx; border-top: 1rpx solid #F1F5F9; padding-top: 25rpx; }
 .btn { flex: 1; height: 72rpx; line-height: 72rpx; font-size: 26rpx; border-radius: 36rpx; font-weight: bold; padding: 0; }
 .btn::after { border: none; }
 .reject { background: #F1F5F9; color: #64748B; }
@@ -33,3 +35,7 @@ page { background: #F8FAFC; }
 
 .loading-box, .empty-box { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; color: #A0AEC0; font-size: 28rpx; }
 .empty-icon { font-size: 100rpx; margin-bottom: 20rpx; opacity: 0.5; }
+
+/* ===== 重试按钮 ===== */
+.retry-btn { margin-top: 24rpx; font-size: 26rpx; color: #6b6dfa; background: #f0f0ff; padding: 14rpx 40rpx; border-radius: 40rpx; }
+.retry-btn:active { opacity: 0.8; }

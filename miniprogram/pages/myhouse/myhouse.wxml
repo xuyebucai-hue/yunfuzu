@@ -6,14 +6,26 @@
 
   <scroll-view scroll-y class="list-area">
     <view class="loading-tips" wx:if="{{loading}}">正在加载您的资产...</view>
-    
-    <view class="empty-tips" wx:if="{{!loading && list.length === 0}}">
-      <text class="emoji">🏘️</text>
-      <text>您还没有发布过房源哦</text>
-    </view>
+
+    <empty-state
+      wx:elif="{{error}}"
+      icon="📡"
+      text="加载失败，请检查网络"
+      action-text="重新加载"
+      bindaction="retry"
+    ></empty-state>
+
+    <empty-state
+      wx:elif="{{list.length === 0}}"
+      icon="🏘️"
+      text="您还没有发布过房源哦"
+      sub-text="发布后即可接收租客预约"
+      action-text="去发布房源"
+      bindaction="goPublish"
+    ></empty-state>
 
     <view class="house-item" wx:for="{{list}}" wx:key="_id">
-      <image class="cover" src="{{item.image}}" mode="aspectFill"></image>
+      <image class="cover" src="{{item.image || '/images/default-goods-image.png'}}" mode="aspectFill" lazy-load="{{true}}"></image>
       <view class="info">
         <view class="name">{{item.title}}</view>
         <view class="price">¥{{item.price}}/月</view>
@@ -21,7 +33,7 @@
           {{item.isShow === false ? '已下架' : '展示中'}}
         </view>
       </view>
-      
+
       <view class="actions">
         <button class="btn toggle" bindtap="toggleStatus" data-id="{{item._id}}" data-status="{{item.isShow}}">
           {{item.isShow === false ? '上架' : '下架'}}

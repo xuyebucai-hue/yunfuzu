@@ -1,5 +1,5 @@
 <view class="container" style="padding-top: {{statusBarHeight + 10}}px">
-  
+
   <view class="nav-back" bindtap="goBack">
     <text class="back-icon">‹</text> 返回登录
   </view>
@@ -10,45 +10,70 @@
       <view class="role-btn {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">🏠 我是房东</view>
     </view>
   </view>
+  <view class="role-hint">{{role === 'landlord' ? '注册后即可发布房源、接收看房预约' : '注册后即可收藏房源、预约看房'}}</view>
 
-  <view class="gradient-card avatar-card">
-    <view class="avatar-box">👤</view>
-    <view class="avatar-text">点击设置头像</view>
+  <view class="avatar-wrap">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{avatarPreview}}" class="avatar-img" src="{{avatarPreview}}" mode="aspectFill"></image>
+      <view wx:else class="avatar-box">👤</view>
+      <view class="avatar-cam">📷</view>
+    </button>
+    <view class="avatar-text">{{avatarUploading ? '头像上传中…' : '点击设置头像（选填）'}}</view>
   </view>
 
   <view class="section-title">基本信息</view>
   <view class="white-card">
     <view class="input-row">
       <text class="label">账号</text>
-      <input placeholder="请输入账号 (用于登录)" bindinput="inputAccount" placeholder-class="ph-color"/>
+      <input maxlength="20" placeholder="3-20 位字母、数字" bindinput="inputAccount" bindblur="onAccountBlur" placeholder-class="ph-color"/>
+      <text class="check-icon ok" wx:if="{{accountStatus === 'ok'}}">✓ 可用</text>
+      <text class="check-icon checking" wx:elif="{{accountStatus === 'checking'}}">检查中</text>
+      <text class="check-icon bad" wx:elif="{{accountStatus === 'exists'}}">已被占用</text>
     </view>
     <view class="input-row">
       <text class="label">密码</text>
-      <input type="password" placeholder="请输入密码" bindinput="inputPassword" placeholder-class="ph-color"/>
+      <input password="{{!showPwd}}" placeholder="至少 6 位" bindinput="inputPassword" placeholder-class="ph-color"/>
+      <view class="eye" bindtap="togglePwd">{{showPwd ? '🙈' : '👁'}}</view>
+    </view>
+    <view class="pwd-strength" wx:if="{{password}}">
+      <view class="bar {{pwdStrength >= 1 ? 'on' : ''}}"></view>
+      <view class="bar {{pwdStrength >= 2 ? 'on' : ''}}"></view>
+      <view class="bar {{pwdStrength >= 3 ? 'on' : ''}}"></view>
+      <text class="pwd-label">{{pwdText ? '强度：' + pwdText : '少于 6 位'}}</text>
+    </view>
+    <view class="input-row">
+      <text class="label">确认密码</text>
+      <input password="{{!showPwd}}" placeholder="再次输入密码" bindinput="inputConfirm" placeholder-class="ph-color"/>
     </view>
     <view class="input-row">
       <text class="label">昵称</text>
-      <input placeholder="如: 用户" bindinput="inputName" placeholder-class="ph-color"/>
+      <input type="nickname" maxlength="20" placeholder="如：小王" bindinput="inputName" placeholder-class="ph-color"/>
     </view>
     <view class="input-row border-none">
       <text class="label">手机号</text>
-      <input type="number" placeholder="请输入手机号" bindinput="inputPhone" placeholder-class="ph-color"/>
+      <input type="number" maxlength="11" placeholder="用于预约联系（选填）" bindinput="inputPhone" placeholder-class="ph-color"/>
     </view>
   </view>
 
-  <view class="section-title">实名信息 (选填)</view>
+  <view class="section-title">实名信息（选填）</view>
   <view class="white-card">
     <view class="input-row">
       <text class="label">姓名</text>
-      <input placeholder="真实姓名" bindinput="inputRealName" placeholder-class="ph-color"/>
+      <input maxlength="20" placeholder="真实姓名" bindinput="inputRealName" placeholder-class="ph-color"/>
     </view>
     <view class="input-row border-none">
       <text class="label">身份证</text>
-      <input type="idcard" placeholder="身份证号" bindinput="inputIDCard" placeholder-class="ph-color"/>
+      <input type="idcard" maxlength="18" placeholder="身份证号" bindinput="inputIDCard" placeholder-class="ph-color"/>
     </view>
   </view>
 
-  <button class="gradient-btn" bindtap="handleRegister">确认注册</button>
-  
-  <view style="height: 40rpx;"></view> 
+  <view class="agree-row" bindtap="toggleAgree">
+    <view class="agree-check {{agreed ? 'on' : ''}}">{{agreed ? '✓' : ''}}</view>
+    <view class="agree-text">我已阅读并同意<text class="agree-link" catchtap="openAgreement">《用户协议与隐私说明》</text></view>
+  </view>
+
+  <button class="gradient-btn {{agreed && !submitting ? '' : 'disabled'}}" bindtap="handleRegister">{{submitting ? '注册中…' : '确认注册'}}</button>
+
+  <view class="login-link" bindtap="goLogin">已有账号？<text class="link-text">去登录</text></view>
+  <view style="height: 60rpx;"></view>
 </view>

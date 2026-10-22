@@ -1,0 +1,41 @@
+<view class="container" style="padding-top: {{statusBarHeight + 16}}px">
+  <view class="header">
+    <text class="back-icon" bindtap="goBack">‹</text>
+    <text class="title">消息中心</text>
+  </view>
+
+  <scroll-view scroll-y class="list-area" refresher-enabled="{{true}}" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
+    <block wx:if="{{loading}}">
+      <view class="msg-item" wx:for="{{[1,2,3]}}" wx:key="*this">
+        <view class="skeleton line w60"></view>
+        <view class="skeleton line w90"></view>
+      </view>
+    </block>
+
+    <empty-state
+      wx:elif="{{list.length === 0}}"
+      icon="📭"
+      text="暂无消息"
+      sub-text="预约看房后，房东的确认结果会出现在这里"
+    ></empty-state>
+
+    <block wx:else>
+      <view class="msg-item {{item.read ? '' : 'is-unread'}}" wx:for="{{list}}" wx:key="_id" bindtap="openMessage" data-index="{{index}}">
+        <view class="msg-dot" wx:if="{{!item.read}}"></view>
+        <view class="msg-icon">{{item.iconText}}</view>
+        <view class="msg-main">
+          <view class="msg-head">
+            <view class="msg-title">{{item.title}}</view>
+            <view class="msg-type">{{item.typeText}}</view>
+          </view>
+          <view class="msg-content">{{item.content}}</view>
+          <view class="msg-foot">
+            <text class="msg-time">{{item.timeText}}</text>
+            <text class="msg-action" wx:if="{{item.orderId}}">查看预约 ›</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+</view>

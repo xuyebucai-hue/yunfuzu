@@ -1,110 +1,139 @@
 // pages/login/login.js
+const util = require('../../utils/util')
+
 Page({
   data: {
-    statusBarHeight: wx.getSystemInfoSync().statusBarHeight,
-    role: 'tenant',    // 默认身份
+    statusBarHeight: util.statusBarHeight(),
+    role: 'tenant',
     account: '',
     password: '',
-    nickname: ''       // 昵称字段
+    submitting: false,
+    isAdmin: false,
+    redirect: ''
   },
 
-  // 输入绑定
-  inputAccount(e) { 
-    this.setData({ account: e.detail.value.trim() }); 
-  },
-  inputPassword(e) { 
-    this.setData({ password: e.detail.value.trim() }); 
-  },
-  inputNickname(e) { 
-    this.setData({ nickname: e.detail.value.trim() }); 
-  },
-
-  // 切换角色
-  chooseRole(e) {
-    this.setData({ role: e.currentTarget.dataset.role });
-  },
-
-  // 跳转注册
-  goToRegister() {
-    wx.navigateTo({
-      url: '/pages/register/register'
-    });
-  },
-
-  // ⚡️ 登录提交 - 最终版本
-  handleLogin() {
-    const { account, password, nickname, role } = this.data;
-
-    if (!account || !password) {
-      return wx.showToast({ title: '请填写账号密码', icon: 'none' });
-    }
-
-    wx.showLoading({ title: '正在登录...' });
-
-    // 1. 存入账号名
-    wx.setStorageSync('account', account);
-    // 2. 存入角色
-    wx.setStorageSync('role', role || 'tenant');
-    // 3. 存入用户信息
-    wx.setStorageSync('userInfo', {
-      nickName: nickname || (role === 'admin' ? '超级管理员' : (role === 'landlord' ? '新晋房东' : '优质租客')),
-      avatarUrl: '/images/avatar.png'
-    });
-    
-    // 记录登录时间
-    wx.setStorageSync('loginTime', new Date().getTime());
-
-    // 模拟登录过程
-    setTimeout(() => {
-      wx.hideLoading();
-      wx.showToast({
-        title: '登录成功',
-        icon: 'success',
-        success: () => {
-          // ==========================================
-          // 🌟 核心修改：角色分流跳转
-          // ==========================================
-          if (role === 'admin') {
-            // 管理员：直接使用 reLaunch 清空所有页面，跳转到管理员大屏
-            wx.reLaunch({ 
-              url: '/pages/admin/admin' 
-            }); 
-          } else {
-            // 房东/租客：正常跳转到底部 TabBar 的"我的"页面
-            wx.switchTab({ 
-              url: '/pages/profile/profile' 
-            });
-          }
-        }
-      });
-    }, 1000);
-  },
-
-  // 微信快速登录（可选）
-  wxLogin() {
-    wx.getUserProfile({
-      desc: '用于完善会员资料',
-      success: (res) => {
-        const userInfo = res.userInfo;
-        // 保存微信用户信息
-        wx.setStorageSync('userInfo', userInfo);
-        wx.setStorageSync('account', 'wx_' + Date.now()); // 生成微信临时账号
-        wx.setStorageSync('role', 'tenant'); // 默认租客
-        
-        wx.showToast({ 
-          title: '微信登录成功', 
-          icon: 'success',
-          success: () => {
-            wx.switchTab({ 
-              url: '/pages/profile/profile' 
-            });
-          }
-        });
-      },
-      fail: (err) => {
-        console.log('微信登录失败:', err);
-        wx.showToast({ title: '授权失败', icon: 'none' });
+  onLoad(options) {
+    const redirect = (options && options.redirect) ? decodeURIComponent(options.redirect) : ''
+    if (redirect) this.setData({ redirect })
+    const prefRole = wx.getStorageSync('preferredRole')
+    if (prefRole) this.setData({ role: prefRole })
+    if (wx.getStorageSync('account')) {
+      if (redirect) wx.redirectTo({ url: redirect })
+      else {
+        const role = wx.getStorageSync('role')
+        if (role === 'admin') wx.reLaunch({ url: '/pages/admin/admin' })
+        else wx.switchTab({ url: '/pages/profile/profile' })
       }
-    });
+    }
+  },
+
+  inputAccount(e) { this.setData({ account: e.detail.value.trim() }) },
+  inputPassword(e) { this.setData({ password: e.detail.value.trim() }) },
+  chooseRole(e) { this.setData({ role: e.currentTarget.dataset.role, isAdmin: false }) },
+  chooseAdmin() { this.setData({ role: this.data.isAdmin ? 'tenant' : 'admin', isAdmin: !this.data.isAdmin }) },
+  goToRegister() { wx.navigateTo({ url: '/pages/register/register' }) },
+  skip() { wx.switchTab({ url: '/pages/home/home' }) },
+
+  handleLogin() {
+    if (this.data.submitting) return
+    const account = this.data.account
+    const password = this.data.password
+    const role = this.data.role || 'tenant'
+
+    if (!account || !password) return util.toast('请填写账号和密码')
+    if (account.length < 3) return util.toast('账号至少 3 个字符')
+
+    this.setData({ submitting: true })
+    wx.showLoading({ title: '正在登录...', mask: true })
+
+    this.authenticate(account, password)
+      .then((user) => {
+        const finalRole = (user && user.role) ? user.role : role
+        const nickName = (user && user.userInfo && user.userInfo.nickName) || account
+        const avatarUrl = (user && user.userInfo && user.userInfo.avatarUrl) || '/images/avatar.png'
+        this.afterLogin(account, finalRole, nickName, avatarUrl)
+      })
+      .catch((err) => {
+        this.setData({ submitting: false })
+        wx.hideLoading()
+        util.toast((err && err.__msg) || '账号或密码错误')
+      })
+  },
+
+  afterLogin(account, role, nickName, avatarUrl) {
+    wx.setStorageSync('account', account)
+    wx.setStorageSync('role', role)
+    wx.setStorageSync('userInfo', { nickName: nickName, avatarUrl: avatarUrl })
+    wx.setStorageSync('loginTime', Date.now())
+    const app = getApp()
+    if (app && app.syncSession) app.syncSession()
+
+    wx.hideLoading()
+    this.setData({ submitting: false })
+    util.success('登录成功')
+
+    const redirect = this.data.redirect
+    setTimeout(() => {
+      if (redirect) wx.redirectTo({ url: redirect })
+      else if (role === 'admin') wx.reLaunch({ url: '/pages/admin/admin' })
+      else wx.switchTab({ url: '/pages/profile/profile' })
+    }, 500)
+  },
+
+  authenticate(account, password) {
+    return util.callCloud('userAuth', { action: 'login', account: account, password: password }, { showError: false })
+      .then((res) => {
+        if (res && res.code === 0) return res.data
+        if (res && res.code === 404) {
+          const e = new Error('auth')
+          e.__msg = res.msg || '账号不存在，请先注册'
+          throw e
+        }
+        if (res && (res.code === 401 || res.code === 400)) {
+          const e = new Error('auth'); e.__msg = res.msg || '账号或密码错误'; throw e
+        }
+        return this.localAuth(account, password)
+      })
+      .catch((err) => {
+        if (err && err.__msg) throw err
+        console.warn('[login] 云函数不可用，本地兜底', err)
+        return this.localAuth(account, password)
+      })
+  },
+
+  localAuth(account, password) {
+    return new Promise((resolve, reject) => {
+      if (!wx.cloud) {
+        const e = new Error('nocloud')
+        e.__msg = '登录服务不可用，请检查云开发配置'
+        return reject(e)
+      }
+      const db = wx.cloud.database()
+      db.collection('users').where({ account: account }).limit(1).get()
+        .then((res) => {
+          const list = (res && res.data) || []
+          if (!list.length) {
+            const e = new Error('noaccount')
+            e.__msg = '账号不存在，请先注册'
+            return reject(e)
+          }
+          const u = list[0]
+          if (String(u.password || '').indexOf('sha256$') === 0) {
+            const e = new Error('needcloud')
+            e.__msg = '登录服务未就绪，请先部署 userAuth 云函数'
+            return reject(e)
+          }
+          if (u.password && u.password !== password) {
+            const e = new Error('bad'); e.__msg = '账号或密码错误'; return reject(e)
+          }
+          resolve({ account: u.account, role: u.role || 'tenant', userInfo: { nickName: u.name || u.nickName || account } })
+        })
+        .catch((err) => {
+          if (err && err.__msg) return reject(err)
+          const e = new Error('dbfail')
+          e.__msg = '登录服务不可用，请检查网络或数据库权限'
+          reject(e)
+        })
+    })
   }
-});
+})

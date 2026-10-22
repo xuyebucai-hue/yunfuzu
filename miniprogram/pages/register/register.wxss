@@ -11,10 +11,15 @@ page { background-color: #f8f9fa; padding-bottom: 80rpx; }
 .role-btn { flex: 1; text-align: center; height: 70rpx; line-height: 70rpx; font-size: 26rpx; color: #666; border-radius: 50rpx; font-weight: 500; transition: all 0.2s; }
 .role-btn.active { background: linear-gradient(135deg, #6b6dfa, #9774f8); color: #fff; box-shadow: 0 4rpx 12rpx rgba(107,109,250,0.3); }
 
-/* 修复长条形头像：强制固定宽高为正方形 */
-.gradient-card.avatar-card { width: 240rpx; height: 240rpx; background: linear-gradient(135deg, #6b6dfa, #9774f8); border-radius: 40rpx; padding: 0; margin-bottom: 40rpx; color: #fff; box-shadow: 0 15rpx 30rpx rgba(107,109,250,0.25); display: flex; flex-direction: column; justify-content: center; align-items: center; flex-shrink: 0; }
-.avatar-box { width: 100rpx; height: 100rpx; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 50rpx; margin-bottom: 12rpx; border: 4rpx solid rgba(255,255,255,0.5); }
-.avatar-text { font-size: 22rpx; opacity: 0.9; }
+/* 头像选择 */
+.role-hint { font-size: 24rpx; color: #a0aec0; margin: -10rpx 0 26rpx; }
+.avatar-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 30rpx; }
+.avatar-btn { width: 170rpx; height: 170rpx; padding: 0; margin: 0; background: transparent; border-radius: 50%; position: relative; display: flex; align-items: center; justify-content: center; overflow: visible; }
+.avatar-btn::after { border: none; }
+.avatar-img { width: 170rpx; height: 170rpx; border-radius: 50%; }
+.avatar-box { width: 170rpx; height: 170rpx; border-radius: 50%; background: linear-gradient(135deg, #6b6dfa, #9774f8); color: #fff; font-size: 64rpx; display: flex; align-items: center; justify-content: center; box-shadow: 0 12rpx 26rpx rgba(107,109,250,0.25); }
+.avatar-cam { position: absolute; right: 0; bottom: 4rpx; width: 54rpx; height: 54rpx; border-radius: 50%; background: #fff; box-shadow: 0 4rpx 14rpx rgba(0,0,0,0.12); display: flex; align-items: center; justify-content: center; font-size: 24rpx; }
+.avatar-text { margin-top: 14rpx; font-size: 23rpx; color: #a0aec0; }
 
 /* 表单区域 */
 .section-title { width: 85%; font-size: 26rpx; color: #a0aec0; margin-bottom: 15rpx; font-weight: bold; text-align: left; }
@@ -25,5 +30,26 @@ page { background-color: #f8f9fa; padding-bottom: 80rpx; }
 .input-row input { flex: 1; font-size: 28rpx; color: #333; }
 .ph-color { color: #a0aec0; font-size: 26rpx; }
 
+/* 账号查重 / 密码强度 */
+.check-icon { flex-shrink: 0; font-size: 22rpx; margin-left: 10rpx; }
+.check-icon.ok { color: #10b981; }
+.check-icon.bad { color: #ef4444; }
+.check-icon.checking { color: #a0aec0; }
+.eye { flex-shrink: 0; padding: 0 8rpx; font-size: 28rpx; opacity: 0.65; }
+.pwd-strength { display: flex; align-items: center; padding: 0 0 14rpx 140rpx; }
+.pwd-strength .bar { width: 54rpx; height: 8rpx; border-radius: 4rpx; background: #eef1f6; margin-right: 8rpx; }
+.pwd-strength .bar.on { background: linear-gradient(135deg, #6b6dfa, #9774f8); }
+.pwd-label { font-size: 22rpx; color: #a0aec0; margin-left: 6rpx; }
+
+/* 协议 */
+.agree-row { width: 85%; display: flex; align-items: center; margin-bottom: 24rpx; }
+.agree-check { width: 34rpx; height: 34rpx; border-radius: 50%; border: 2rpx solid #cfd6e4; margin-right: 14rpx; display: flex; align-items: center; justify-content: center; font-size: 22rpx; color: #fff; flex-shrink: 0; }
+.agree-check.on { background: linear-gradient(135deg, #6b6dfa, #9774f8); border-color: transparent; }
+.agree-text { font-size: 24rpx; color: #8a94a6; }
+.agree-link { color: #6b6dfa; }
+.login-link { font-size: 26rpx; color: #8a94a6; margin-top: 6rpx; }
+.link-text { color: #6b6dfa; font-weight: 600; }
+
 /* 底部按钮 */
 .gradient-btn { width: 85% !important; background: linear-gradient(135deg, #6b6dfa, #9774f8); color: #fff; border-radius: 50rpx; height: 100rpx; line-height: 100rpx; font-size: 32rpx; font-weight: bold; margin-bottom: 40rpx; box-shadow: 0 12rpx 30rpx rgba(107,109,250,0.3); }
+.gradient-btn.disabled { opacity: 0.5; box-shadow: none; }

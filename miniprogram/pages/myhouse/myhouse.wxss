@@ -1,8 +1,14 @@
 page { background: #F7FAFC; }
-.container { padding: 0 30rpx; }
+.container { padding: 0 30rpx; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
 .header { display: flex; align-items: center; margin-bottom: 40rpx; }
+.list-area { flex: 1; min-height: 0; }
 .back-icon { font-size: 60rpx; color: #2D3748; margin-right: 20rpx; }
 .title { font-size: 40rpx; font-weight: bold; color: #2D3748; }
+.loading-tips { text-align: center; color: #A0AEC0; font-size: 26rpx; padding: 100rpx 0; }
+.empty-tips { display: flex; flex-direction: column; align-items: center; padding: 120rpx 0; color: #94a3b8; font-size: 28rpx; }
+.emoji { font-size: 88rpx; margin-bottom: 18rpx; }
+.go-publish-btn { margin-top: 32rpx; padding: 16rpx 48rpx; border-radius: 40rpx; background: linear-gradient(135deg, #6b6dfa, #8b8cff); color: #fff; font-size: 26rpx; font-weight: 600; box-shadow: 0 8rpx 20rpx rgba(107,109,250,0.25); }
+.go-publish-btn:active { opacity: 0.85; }
 
 .house-item { background: #fff; border-radius: 24rpx; padding: 20rpx; margin-bottom: 30rpx; display: flex; align-items: center; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.02); }
 .cover { width: 140rpx; height: 140rpx; border-radius: 16rpx; background: #eee; }
@@ -17,3 +23,7 @@ page { background: #F7FAFC; }
 .btn { font-size: 22rpx; padding: 10rpx 20rpx; margin: 0; line-height: 1.5; width: 120rpx; }
 .toggle { background: #EDF2F7; color: #4A5568; }
 .delete { background: #FFF5F5; color: #E53E3E; }
+
+/* ===== 重试按钮 ===== */
+.retry-btn { margin-top: 24rpx; font-size: 26rpx; color: #6b6dfa; background: #f0f0ff; padding: 14rpx 40rpx; border-radius: 40rpx; }
+.retry-btn:active { opacity: 0.8; }

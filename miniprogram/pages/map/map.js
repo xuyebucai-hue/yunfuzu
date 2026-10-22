@@ -1,145 +1,138 @@
-﻿const db = wx.cloud.database();
+// pages/map/map.js
+const util = require('../../utils/util')
+const db = wx.cloud.database()
 
 Page({
   data: {
+    statusBarHeight: util.statusBarHeight(),
     markers: [],
     houseList: [],
-    longitude: 119.523117, 
-    latitude: 25.962858,
-    keyword: '' // 🌟 新增：用来保存用户输入的搜索词
+    longitude: 116.53,
+    latitude: 39.90,
+    keyword: '',
+    nearMode: false
   },
 
-  onShow() {
-    this.fetchMapHouses(); // 默认不传参数，就是查全部
-  },
+  onShow() { this.fetchMapHouses() },
 
-  // 🌟 新增：监听用户输入
-  onSearchInput(e) {
-    this.setData({ keyword: e.detail.value.trim() });
-  },
+  onSearchInput(e) { this.setData({ keyword: e.detail.value.trim() }) },
 
-  // 🌟 新增：用户点击键盘上的"搜索"时触发
   onSearch() {
-    // 拿着用户输入的关键字，重新去数据库查一遍！
-    this.fetchMapHouses(this.data.keyword);
+    this.setData({ nearMode: false })
+    this.fetchMapHouses(this.data.keyword)
   },
 
-  // 🌟 核心升级：支持传参搜索的 fetchMapHouses
-  fetchMapHouses(searchWord = '') {
-    wx.showLoading({ title: '加载房源中...' });
-
-    // 1. 构建基础查询条件：必须是上架的房子
-    let queryCondition = { isShow: true };
-
-    // 2. 🌟 灵魂逻辑：如果有搜索词，就动用数据库的 RegExp (正则表达式) 进行模糊匹配！
-    if (searchWord) {
-      queryCondition.title = db.RegExp({
-        regexp: searchWord,
-        options: 'i', // i 表示不区分大小写
-      });
+  // 兼容 GeoPoint / 数组 / 独立经纬度字段（修复原 length===2 误判）
+  coordOf(house) {
+    if (!house) return null
+    const loc = house.location
+    if (loc) {
+      if (loc.coordinates && loc.coordinates.length === 2) {
+        const lng = Number(loc.coordinates[0]); const lat = Number(loc.coordinates[1])
+        if (lng && lat && !isNaN(lng) && !isNaN(lat)) return { lng: lng, lat: lat }
+      } else if (Array.isArray(loc) && loc.length === 2) {
+        const lng = Number(loc[0]); const lat = Number(loc[1])
+        if (lng && lat && !isNaN(lng) && !isNaN(lat)) return { lng: lng, lat: lat }
+      }
     }
-
-    db.collection('houses').where(queryCondition).get({
-      success: res => {
-        const houses = res.data;
-        const validMarkers = [];
-
-        // 数据清洗和生成大头针
-        houses.forEach((house, index) => {
-          let lat, lng;
-          if (house.location && house.location.length === 2) {
-            lng = Number(house.location[0]);
-            lat = Number(house.location[1]);
-          } else {
-            lat = Number(house.latitude);
-            lng = Number(house.longitude);
-          }
-
-          if (lat && lng && !isNaN(lat) && !isNaN(lng)) {
-            validMarkers.push({
-              id: index,
-              latitude: lat,
-              longitude: lng,
-              width: 30,
-              height: 30,
-              callout: {
-                content: ` ¥${house.price || 0} | ${house.title || '房源'} `,
-                color: '#ffffff',
-                fontSize: 12,
-                borderRadius: 8,
-                bgColor: '#6b6dfa',
-                padding: 6,
-                display: 'ALWAYS'
-              }
-            });
-          }
-        });
-
-        console.log("有效大头针数量:", validMarkers.length);
-
-        // 3. 动态调整中心点
-        let centerLng = this.data.longitude;
-        let centerLat = this.data.latitude;
-        
-        if (validMarkers.length > 0) {
-          // 如果搜到了结果，把地图中心点移到【第一个搜索结果】的位置
-          centerLng = validMarkers[0].longitude;
-          centerLat = validMarkers[0].latitude;
-          console.log("地图中心点已重置为:", centerLng, centerLat);
-        } else if (searchWord) {
-          wx.showToast({ title: '没搜到相关的房子哦', icon: 'none' });
-        } else {
-          console.log("数据库中没有带坐标的房源，使用默认中心点");
-        }
-
-        // 更新界面
-        this.setData({
-          houseList: houses,
-          markers: validMarkers,
-          longitude: centerLng,
-          latitude: centerLat
-        });
-        
-        wx.hideLoading();
-      },
-      fail: err => {
-        console.error("获取地图房源失败", err);
-        wx.hideLoading();
-        wx.showToast({ title: '加载失败', icon: 'none' });
-      }
-    });
+    const lat = Number(house.latitude); const lng = Number(house.longitude)
+    if (lat && lng && !isNaN(lat) && !isNaN(lng)) return { lng: lng, lat: lat }
+    return null
   },
 
-  goBack() {
-    wx.navigateBack({
-      delta: 1,
-      fail: () => {
-        wx.switchTab({ url: '/pages/index/index' }); 
-      }
-    });
+  buildMarkers(houses) {
+    const markers = []
+    ;(houses || []).forEach((house, index) => {
+      const c = this.coordOf(house)
+      if (!c) return
+      markers.push({
+        id: index,
+        latitude: c.lat,
+        longitude: c.lng,
+        width: 30,
+        height: 30,
+        callout: {
+          content: ' ¥' + (house.price || 0) + ' | ' + (house.title || '房源') + ' ',
+          color: '#ffffff',
+          fontSize: 12,
+          borderRadius: 8,
+          bgColor: '#6b6dfa',
+          padding: 6,
+          display: 'ALWAYS'
+        }
+      })
+    })
+    return markers
+  },
+
+  applyHouses(houses, moveToFirst) {
+    const markers = this.buildMarkers(houses)
+    const next = { houseList: houses || [], markers: markers }
+    if (moveToFirst && markers.length) {
+      next.longitude = markers[0].longitude
+      next.latitude = markers[0].latitude
+    }
+    this.setData(next)
+  },
+
+  fetchMapHouses(searchWord) {
+    searchWord = searchWord || ''
+    wx.showLoading({ title: '加载房源中...' })
+    const query = { isShow: true }
+    if (searchWord) {
+      const safe = String(searchWord).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      query.title = db.RegExp({ regexp: safe, options: 'i' })
+    }
+    db.collection('houses').where(query).limit(100).get()
+      .then((res) => {
+        wx.hideLoading()
+        const houses = res.data || []
+        this.applyHouses(houses, houses.length > 0)
+        if (houses.length === 0 && searchWord) util.toast('没搜到相关的房子')
+      })
+      .catch(() => { wx.hideLoading(); util.toast('加载失败，请重试') })
+  },
+
+  // 附近房源：定位 -> 云函数 geoNear（10 公里内）
+  nearbyHouses() {
+    wx.showLoading({ title: '定位中...', mask: true })
+    wx.getLocation({
+      type: 'gcj02',
+      success: (loc) => {
+        util.callCloud('getNearHouses', { longitude: loc.longitude, latitude: loc.latitude, maxDistance: 10000 }, { showError: false })
+          .then((res) => {
+            wx.hideLoading()
+            if (res && res.code === 0) {
+              const houses = res.data || []
+              this.setData({ longitude: loc.longitude, latitude: loc.latitude, nearMode: true })
+              this.applyHouses(houses, false)
+              if (!houses.length) util.toast('附近暂无房源')
+            } else {
+              this.fetchMapHouses(this.data.keyword)
+            }
+          })
+          .catch(() => { wx.hideLoading(); this.fetchMapHouses(this.data.keyword) })
+      },
+      fail: () => { wx.hideLoading(); util.toast('定位失败，请在设置中开启位置权限') }
+    })
   },
 
   moveToLocation() {
-    const mapCtx = wx.createMapContext('myMap');
-    mapCtx.moveToLocation();
+    const mapCtx = wx.createMapContext('myMap')
+    mapCtx.moveToLocation()
   },
 
-  // 🌟 监听大头针或气泡的点击事件
   onMarkerTap(e) {
-    // 1. 获取被点击的 marker 的纯数字 ID（其实也就是数组的索引 index）
-    const markerId = e.detail.markerId || e.markerId; 
-    
-    // 2. 从我们之前存的 houseList 列表里，根据索引把真正的房源对象拿出来
-    const clickedHouse = this.data.houseList[markerId];
-
-    if (clickedHouse && clickedHouse._id) {
-      // 3. 拿到真实的数据库 _id，跳转到详情页！
-      // ⚠️ 注意：请确认你的详情页路径是不是 /pages/detail/detail
-      wx.navigateTo({
-        url: `/pages/detail/detail?id=${clickedHouse._id}`
-      });
+    const markerId = (e.detail && e.detail.markerId !== undefined) ? e.detail.markerId : e.markerId
+    const clicked = this.data.houseList[markerId]
+    if (clicked && clicked._id) {
+      wx.navigateTo({ url: '/pages/detail/detail?id=' + clicked._id })
     } else {
-      wx.showToast({ title: '房源信息异常', icon: 'none' });
+      util.toast('房源信息异常')
     }
+  },
+
+  goBack() {
+    wx.navigateBack({ delta: 1, fail: () => wx.switchTab({ url: '/pages/home/home' }) })
   }
-});
+})

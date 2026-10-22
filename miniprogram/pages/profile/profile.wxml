@@ -1,61 +1,66 @@
-<view class="modern-wrapper" style="padding-top: {{statusBarHeight + 10}}px">
+<view class="modern-wrapper" style="padding-top: {{statusBarHeight + 16}}px">
 
-<view class="profile-card">
-  <image class="avatar" src="{{userInfo.avatarUrl || '/images/avatar.png'}}"></image>
-  <view class="user-info">
-    <view class="nickname">{{userInfo.nickName}}</view>
-    <view class="account-id">当前身份: {{roleName}} | ID: {{account || '未登录'}}</view>
-  </view>
-</view>
-
-<view class="menu-container">
-
-  <view class="menu-box" wx:if="{{role === 'landlord'}}">
-    <view class="menu-item" bindtap="navTo" data-url="/pages/publish/publish">
-      <text class="menu-icon">📝</text>
-      <text class="menu-text">发布房源</text>
-    </view>
-    <view class="menu-item" bindtap="navTo" data-url="/pages/myhouse/myhouse">
-      <text class="menu-icon">🏘️</text>
-      <text class="menu-text">我的房源</text>
-    </view>
-    <view class="menu-item" bindtap="navTo" data-url="/pages/orders/orders">
-      <text class="menu-icon">📊</text>
-      <text class="menu-text">收到的预约</text>
+  <view class="profile-card" wx:if="{{account}}">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/avatar.png'}}"></image>
+    <view class="user-info">
+      <view class="nickname">{{userInfo.nickName}}</view>
+      <view class="account-id">{{roleName}} · ID: {{account}}</view>
     </view>
   </view>
 
-  <view class="menu-box" wx:if="{{role === 'tenant'}}">
-    <view class="menu-item" bindtap="navTo" data-url="/pages/favorite/favorite">
-      <text class="menu-icon">❤️</text>
-      <text class="menu-text">我的心愿单</text>
+  <view class="guest-card" wx:else>
+    <image class="guest-avatar" src="/images/logo.png" mode="aspectFill"></image>
+    <view class="guest-info">
+      <view class="guest-title">未登录</view>
+      <view class="guest-sub">登录后可收藏房源、预约看房</view>
     </view>
-    <view class="menu-item" bindtap="navTo" data-url="/pages/orders/orders">
-      <text class="menu-icon">📅</text>
-      <text class="menu-text">我的预约</text>
+    <view class="guest-btn" bindtap="gotoLogin">登录 / 注册</view>
+  </view>
+
+  <view class="menu-container">
+    <view class="menu-box" wx:if="{{role === 'landlord'}}">
+      <view class="menu-item" bindtap="navTo" data-url="/pages/publish/publish">
+        <text class="menu-icon">📝</text><text class="menu-text">发布房源</text>
+      </view>
+      <view class="menu-item" bindtap="navTo" data-url="/pages/myhouse/myhouse">
+        <text class="menu-icon">🏘️</text><text class="menu-text">我的房源</text>
+      </view>
+      <view class="menu-item" bindtap="navTo" data-url="/pages/orders/orders">
+        <text class="menu-icon">📊</text><text class="menu-text">收到的预约</text>
+      </view>
+    </view>
+
+    <view class="menu-box" wx:if="{{role === 'tenant'}}">
+      <view class="menu-item" bindtap="navTo" data-url="/pages/favorite/favorite">
+        <text class="menu-icon">❤️</text><text class="menu-text">我的心愿单</text>
+      </view>
+      <view class="menu-item" bindtap="navTo" data-url="/pages/orders/orders">
+        <text class="menu-icon">📅</text><text class="menu-text">我的预约</text>
+      </view>
+    </view>
+
+    <view class="menu-box" wx:if="{{role === 'admin'}}">
+      <view class="menu-item" bindtap="navTo" data-url="/pages/admin/admin">
+        <text class="menu-icon">🛡️</text><text class="menu-text">管理后台</text>
+      </view>
+    </view>
+
+    <view class="menu-box">
+      <view class="menu-item" bindtap="navTo" data-url="/pages/messages/messages">
+        <text class="menu-icon">🔔</text>
+        <text class="menu-text">消息中心</text>
+        <text class="menu-badge" wx:if="{{unread > 0}}">{{unread > 99 ? '99+' : unread}}</text>
+      </view>
+    </view>
+
+    <view class="menu-box">
+      <view class="menu-item" bindtap="navTo" data-url="/pages/chat/chat">
+        <text class="menu-icon">🤖</text>
+        <text class="menu-text">智能助手</text>
+      </view>
     </view>
   </view>
 
-  <view class="menu-box" wx:if="{{role === 'admin'}}">
-    <view class="menu-item" bindtap="navTo" data-url="/pages/admin/admin">
-      <text class="menu-icon">🛡️</text>
-      <text class="menu-text">平台房源审核</text>
-    </view>
-    <view class="menu-item" bindtap="navTo" data-url="/pages/users/users">
-      <text class="menu-icon">👥</text>
-      <text class="menu-text">用户管理</text>
-    </view>
-  </view>
-
-  <view class="menu-box">
-    <view class="menu-item" bindtap="navTo" data-url="/pages/chat/chat">
-      <text class="menu-icon">🤖</text>
-      <text class="menu-text">智能助手</text>
-    </view>
-  </view>
-
-</view>
-
-  <view class="logout-btn" bindtap="logout" wx:if="{{account}}">退出登录，切换身份</view>
-
+  <view class="logout-btn" bindtap="logout" wx:if="{{account}}">退出登录</view>
+  <view class="version">云福租 v1.0.0</view>
 </view>
