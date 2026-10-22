@@ -172,8 +172,24 @@ Page({
       const m = path.match(/\.[^.]+?$/)
       const suffix = m ? m[0] : '.jpg'
       const cloudPath = 'houses/' + Date.now() + '_' + i + suffix
-      return wx.cloud.uploadFile({ cloudPath: cloudPath, filePath: path }).then((r) => r.fileID)
+      return this.compressImage(path).then((src) => {
+        return wx.cloud.uploadFile({ cloudPath: cloudPath, filePath: src }).then((r) => r.fileID)
+      })
     }))
+  },
+
+  // 上传前压缩，避免详情/列表加载大图
+  compressImage(path) {
+    return new Promise((resolve) => {
+      if (typeof wx.compressImage !== 'function') return resolve(path)
+      wx.compressImage({
+        src: path,
+        quality: 70,
+        compressedWidth: 1200,
+        success: (res) => resolve(res.tempFilePath || path),
+        fail: () => resolve(path)
+      })
+    })
   },
 
   // 优先走云函数做归属校验；不可用时本地兜底

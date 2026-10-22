@@ -1,20 +1,11 @@
 <view class="detail-page" wx:if="{{house}}">
   <view class="hero">
-    <swiper class="hero-swiper" circular indicator-dots="{{house.image ? true : false}}" indicator-color="rgba(255,255,255,0.4)" indicator-active-color="#ffffff">
-      <block wx:if="{{house.images && house.images.length}}">
-        <swiper-item wx:for="{{house.images}}" wx:key="*this">
-          <image src="{{item}}" mode="aspectFill" class="hero-img" bindtap="previewImage"></image>
-        </swiper-item>
-      </block>
-      <swiper-item wx:elif="{{house.image}}">
-        <image src="{{house.image}}" mode="aspectFill" class="hero-img" bindtap="previewImage"></image>
-      </swiper-item>
-      <swiper-item wx:else>
-        <view class="hero-placeholder">
-          <text class="ph-text">暂无房源实拍图</text>
-        </view>
-      </swiper-item>
-    </swiper>
+    <image wx:if="{{house.images && house.images.length}}" class="hero-img" src="{{house.images[0]}}" mode="aspectFill" bindtap="previewImage"></image>
+    <image wx:elif="{{house.image}}" class="hero-img" src="{{house.image}}" mode="aspectFill" bindtap="previewImage"></image>
+    <view wx:else class="hero-placeholder">
+      <text class="ph-text">暂无房源实拍图</text>
+    </view>
+    <view class="photo-count" wx:if="{{house.images && house.images.length > 1}}" bindtap="previewImage">{{house.images.length}} 张照片</view>
 
     <view class="hero-mask"></view>
     <view class="nav-btn" style="top: {{statusBarHeight + 8}}px" bindtap="goBack">‹</view>

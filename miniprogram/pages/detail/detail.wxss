@@ -17,6 +17,7 @@ page { background: #F7F4EE; }
 .hero-price { position: absolute; left: 40rpx; bottom: 84rpx; z-index: 5; color: #fff; font-size: 34rpx; font-weight: 700; text-shadow: 0 2rpx 14rpx rgba(0,0,0,0.45); }
 .hero-price-num { font-size: 64rpx; font-weight: 800; }
 .hero-price-unit { font-size: 26rpx; font-weight: 400; }
+.photo-count { position: absolute; right: 24rpx; bottom: 84rpx; z-index: 5; padding: 6rpx 14rpx; background: rgba(20,23,28,0.55); color: #FFFFFF; font-size: 20rpx; letter-spacing: 1rpx; }
 
 /* 上浮白卡片 */
 .sheet { position: relative; z-index: 6; margin-top: -44rpx; background: #F7F4EE; border-radius: 0; padding: 44rpx 40rpx 0; box-shadow: none; }
