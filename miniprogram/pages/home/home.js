@@ -136,6 +136,8 @@ Page({
 
   goSearch() { wx.switchTab({ url: '/pages/list/list' }) },
   viewMore() { wx.switchTab({ url: '/pages/list/list' }) },
+  goToMap() { wx.navigateTo({ url: '/pages/map/map' }) },
+  goToCommute() { wx.navigateTo({ url: '/pages/commute/commute' }) },
 
   goPublish() {
     if (!util.requireLogin('/pages/publish/publish')) return

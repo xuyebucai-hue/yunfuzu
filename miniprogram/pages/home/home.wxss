@@ -243,6 +243,48 @@ page {
   color: #9A948A;
 }
 
+/* ===== 探索方式 ===== */
+.explore-list {
+  margin: 30rpx 40rpx 0;
+  border-top: 1rpx solid rgba(20, 23, 28, 0.12);
+}
+.explore-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid rgba(20, 23, 28, 0.12);
+  transition: opacity 0.2s ease;
+}
+.explore-item:active {
+  opacity: 0.8;
+}
+.explore-no {
+  width: 60rpx;
+  flex-shrink: 0;
+  padding-top: 4rpx;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20rpx;
+  color: #B98A4B;
+}
+.explore-main {
+  flex: 1;
+}
+.explore-title {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #14171C;
+}
+.explore-desc {
+  margin-top: 6rpx;
+  font-size: 21rpx;
+  color: #8A857B;
+}
+.explore-arrow {
+  padding-top: 2rpx;
+  font-size: 26rpx;
+  color: #C9C3B8;
+}
+
 /* ===== 区块标题 ===== */
 .section {
   padding-top: 96rpx;

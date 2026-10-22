@@ -43,9 +43,42 @@
     <text class="guest-close" catchtap="closeTip">×</text>
   </view>
 
+  <view class="section explore">
+    <view class="section-head">
+      <view class="eyebrow">02 / EXPLORE</view>
+      <view class="section-title">换一种方式找房</view>
+    </view>
+    <view class="explore-list">
+      <view class="explore-item" bindtap="goToMap">
+        <text class="explore-no">01</text>
+        <view class="explore-main">
+          <view class="explore-title">地图找房</view>
+          <view class="explore-desc">在地图上比较位置、周边与通勤</view>
+        </view>
+        <text class="explore-arrow">→</text>
+      </view>
+      <view class="explore-item" bindtap="goToCommute">
+        <text class="explore-no">02</text>
+        <view class="explore-main">
+          <view class="explore-title">通勤找房</view>
+          <view class="explore-desc">输入工作地点，按通勤时间筛选</view>
+        </view>
+        <text class="explore-arrow">→</text>
+      </view>
+      <view class="explore-item" bindtap="goSearch">
+        <text class="explore-no">03</text>
+        <view class="explore-main">
+          <view class="explore-title">全部房源</view>
+          <view class="explore-desc">按区域、租金、距离慢慢挑</view>
+        </view>
+        <text class="explore-arrow">→</text>
+      </view>
+    </view>
+  </view>
+
   <view class="section">
     <view class="section-head">
-      <view class="eyebrow">02 / SELECTED HOMES</view>
+      <view class="eyebrow">03 / SELECTED HOMES</view>
       <view class="section-title-row">
         <view class="section-title">精选住居</view>
         <view class="section-more" bindtap="viewMore">全部 →</view>
@@ -90,7 +123,7 @@
 
   <view class="section notes">
     <view class="section-head">
-      <view class="eyebrow">03 / LIVING NOTES</view>
+      <view class="eyebrow">04 / LIVING NOTES</view>
       <view class="section-title">居住灵感</view>
     </view>
 
@@ -114,7 +147,7 @@
   </view>
 
   <view class="section promise-section">
-    <view class="eyebrow">04 / OUR PROMISE</view>
+    <view class="eyebrow">05 / OUR PROMISE</view>
     <view class="promise-list">
       <view class="promise-item">
         <text class="promise-no">01</text>
@@ -141,7 +174,7 @@
   </view>
 
   <view class="landlord">
-    <view class="eyebrow light">05 / FOR LANDLORDS</view>
+    <view class="eyebrow light">06 / FOR LANDLORDS</view>
     <view class="landlord-title">把你的房子，</view>
     <view class="landlord-title">交给懂它的人。</view>
     <view class="landlord-desc">发布房源，接收预约，与合适的租客直接对话。</view>
