@@ -1,28 +1,162 @@
-page { background: #F8FAFC; }
-.modern-wrapper { padding: 0 40rpx; min-height: 100vh; box-sizing: border-box; }
+page {
+  background: #F7F4EE;
+}
 
-.profile-card { background: linear-gradient(135deg, #6b6dfa 0%, #8b8cff 100%); border-radius: 36rpx; padding: 48rpx 44rpx; display: flex; align-items: center; margin-bottom: 40rpx; box-shadow: 0 18rpx 40rpx rgba(107,109,250,0.22); }
-.avatar { width: 132rpx; height: 132rpx; border-radius: 66rpx; border: 6rpx solid rgba(255,255,255,0.35); background: #fff; }
-.user-info { margin-left: 28rpx; color: #fff; flex: 1; overflow: hidden; }
-.nickname { font-size: 40rpx; font-weight: 800; margin-bottom: 10rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.account-id { font-size: 24rpx; opacity: 0.85; }
+.modern-wrapper {
+  padding: 0 40rpx 60rpx;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #F7F4EE;
+}
 
-.guest-card { background: #fff; border-radius: 36rpx; padding: 40rpx; display: flex; align-items: center; margin-bottom: 40rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.05); }
-.guest-avatar { width: 96rpx; height: 96rpx; border-radius: 28rpx; background: #f0f0ff; }
-.guest-info { flex: 1; margin-left: 24rpx; }
-.guest-title { font-size: 34rpx; font-weight: 700; color: #1a1a2e; }
-.guest-sub { font-size: 24rpx; color: #94a3b8; margin-top: 8rpx; }
-.guest-btn { background: linear-gradient(135deg, #6b6dfa, #8b8cff); color: #fff; font-size: 26rpx; font-weight: 600; padding: 16rpx 32rpx; border-radius: 40rpx; box-shadow: 0 8rpx 20rpx rgba(107,109,250,0.28); }
-.guest-btn:active { transform: scale(0.96); }
+.page-head {
+  padding: 18rpx 0 40rpx;
+}
+.page-eyebrow {
+  font-size: 18rpx;
+  font-weight: 600;
+  letter-spacing: 5rpx;
+  color: #B98A4B;
+}
+.page-title {
+  margin-top: 10rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  letter-spacing: -1rpx;
+  color: #14171C;
+}
 
-.menu-container { background: #fff; border-radius: 36rpx; padding: 8rpx 0; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.03); overflow: hidden; }
-.menu-item { display: flex; align-items: center; padding: 36rpx 40rpx; border-bottom: 1rpx solid #F1F5F9; transition: all 0.2s ease-out; }
-.menu-item:last-child { border-bottom: none; }
-.menu-item:active { background: #f8f9ff; }
-.menu-icon { font-size: 40rpx; margin-right: 28rpx; }
-.menu-text { font-size: 30rpx; color: #2D3748; font-weight: 500; flex: 1; }
+/* ===== 已登录 ===== */
+.profile-card {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 0 40rpx;
+  border-bottom: 1rpx solid #E5DFD4;
+}
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 1rpx solid #E5DFD4;
+  background: #FFFFFF;
+}
+.user-info {
+  flex: 1;
+  margin-left: 26rpx;
+  overflow: hidden;
+}
+.nickname {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #14171C;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-id {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+  color: #8A857B;
+}
 
-.logout-btn { margin-top: 48rpx; text-align: center; color: #EF4444; font-size: 30rpx; font-weight: 600; padding: 30rpx; }
-.version { text-align: center; color: #cbd5e1; font-size: 22rpx; padding: 10rpx 0 60rpx; }
-/* 未读角标 */
-.menu-badge { min-width: 34rpx; height: 34rpx; padding: 0 10rpx; border-radius: 20rpx; background: #ff6b6b; color: #fff; font-size: 22rpx; line-height: 34rpx; text-align: center; box-sizing: border-box; }
+/* ===== 未登录 ===== */
+.guest-card {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 0 40rpx;
+  border-bottom: 1rpx solid #E5DFD4;
+}
+.guest-avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #E9E1D3;
+}
+.guest-info {
+  flex: 1;
+  margin-left: 24rpx;
+}
+.guest-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #14171C;
+}
+.guest-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8A857B;
+}
+.guest-btn {
+  padding: 14rpx 26rpx;
+  border: 1rpx solid #0E3B2E;
+  color: #0E3B2E;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+.guest-btn:active {
+  opacity: 0.75;
+}
+
+/* ===== 菜单 ===== */
+.menu-container {
+  margin-top: 8rpx;
+  border-top: 1rpx solid #E5DFD4;
+}
+.menu-box {
+  display: block;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 34rpx 0;
+  border-bottom: 1rpx solid #E5DFD4;
+  transition: opacity 0.2s ease;
+}
+.menu-index {
+  width: 64rpx;
+  flex-shrink: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20rpx;
+  color: #B98A4B;
+}
+.menu-text {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #14171C;
+}
+.menu-arrow {
+  font-size: 26rpx;
+  color: #C9C3B8;
+}
+.menu-badge {
+  min-width: 34rpx;
+  height: 34rpx;
+  padding: 0 10rpx;
+  margin-right: 16rpx;
+  border-radius: 20rpx;
+  background: #B4553F;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  line-height: 34rpx;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.logout-btn {
+  margin-top: 60rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
+  color: #B4553F;
+}
+.version {
+  margin-top: 20rpx;
+  padding-bottom: 40rpx;
+  text-align: center;
+  font-size: 17rpx;
+  letter-spacing: 3rpx;
+  color: #C9C3B8;
+}

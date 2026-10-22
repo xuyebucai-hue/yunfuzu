@@ -10,6 +10,6 @@
     markers="{{markers}}" show-location="true" bindmarkertap="onMarkerTap" bindcallouttap="onMarkerTap">
   </map>
 
-  <cover-view class="map-action-btn nearby-btn" bindtap="nearbyHouses">📡 附近房源</cover-view>
-  <cover-view class="map-action-btn locate-btn" bindtap="moveToLocation">📍 回到我的位置</cover-view>
+  <cover-view class="map-action-btn nearby-btn" bindtap="nearbyHouses">附近房源</cover-view>
+  <cover-view class="map-action-btn locate-btn" bindtap="moveToLocation">回到我的位置</cover-view>
 </view>

@@ -67,7 +67,7 @@ function confirm(content, title, confirmText) {
       title: title || '提示',
       content: content,
       confirmText: confirmText || '确定',
-      confirmColor: '#6b6dfa',
+      confirmColor: '#0E3B2E',
       success: function (r) { resolve(!!r.confirm) },
       fail: function () { resolve(false) }
     })

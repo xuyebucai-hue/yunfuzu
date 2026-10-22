@@ -6,11 +6,11 @@
   </view>
 
   <scroll-view scroll-y class="list-scroll" refresher-enabled="{{true}}" refresher-triggered="{{refreshing}}" bindrefresherrefresh="onRefresh">
-    <view class="loading-box" wx:if="{{loading}}">✨ 正在同步订单数据...</view>
+    <view class="loading-box" wx:if="{{loading}}">正在同步预约数据…</view>
 
     <empty-state
       wx:elif="{{error}}"
-      icon="📡"
+      icon="!"
       text="加载失败，请检查网络"
       action-text="重新加载"
       bindaction="retry"
@@ -18,7 +18,6 @@
 
     <empty-state
       wx:elif="{{orders.length === 0}}"
-      icon="📅"
       text="暂无任何预约记录"
       sub-text="{{role === 'landlord' ? '租客预约后会出现在这里' : '去房源详情页预约看房吧'}}"
       action-text="{{role === 'tenant' ? '去找房' : ''}}"

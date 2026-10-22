@@ -1,10 +1,15 @@
 <view class="modern-wrapper" style="padding-top: {{statusBarHeight + 16}}px">
 
+  <view class="page-head">
+    <view class="page-eyebrow">MY YUNFUZU</view>
+    <view class="page-title">我的</view>
+  </view>
+
   <view class="profile-card" wx:if="{{account}}">
     <image class="avatar" src="{{userInfo.avatarUrl || '/images/avatar.png'}}"></image>
     <view class="user-info">
       <view class="nickname">{{userInfo.nickName}}</view>
-      <view class="account-id">{{roleName}} · ID: {{account}}</view>
+      <view class="account-id">{{roleName}} · ID {{account}}</view>
     </view>
   </view>
 
@@ -20,47 +25,44 @@
   <view class="menu-container">
     <view class="menu-box" wx:if="{{role === 'landlord'}}">
       <view class="menu-item" bindtap="navTo" data-url="/pages/publish/publish">
-        <text class="menu-icon">📝</text><text class="menu-text">发布房源</text>
+        <text class="menu-index">01</text><text class="menu-text">发布房源</text><text class="menu-arrow">→</text>
       </view>
       <view class="menu-item" bindtap="navTo" data-url="/pages/myhouse/myhouse">
-        <text class="menu-icon">🏘️</text><text class="menu-text">我的房源</text>
+        <text class="menu-index">02</text><text class="menu-text">我的房源</text><text class="menu-arrow">→</text>
       </view>
       <view class="menu-item" bindtap="navTo" data-url="/pages/orders/orders">
-        <text class="menu-icon">📊</text><text class="menu-text">收到的预约</text>
+        <text class="menu-index">03</text><text class="menu-text">收到的预约</text><text class="menu-arrow">→</text>
       </view>
     </view>
 
     <view class="menu-box" wx:if="{{role === 'tenant'}}">
       <view class="menu-item" bindtap="navTo" data-url="/pages/favorite/favorite">
-        <text class="menu-icon">❤️</text><text class="menu-text">我的心愿单</text>
+        <text class="menu-index">01</text><text class="menu-text">我的心愿单</text><text class="menu-arrow">→</text>
       </view>
       <view class="menu-item" bindtap="navTo" data-url="/pages/orders/orders">
-        <text class="menu-icon">📅</text><text class="menu-text">我的预约</text>
+        <text class="menu-index">02</text><text class="menu-text">我的预约</text><text class="menu-arrow">→</text>
       </view>
     </view>
 
     <view class="menu-box" wx:if="{{role === 'admin'}}">
       <view class="menu-item" bindtap="navTo" data-url="/pages/admin/admin">
-        <text class="menu-icon">🛡️</text><text class="menu-text">管理后台</text>
+        <text class="menu-index">01</text><text class="menu-text">管理后台</text><text class="menu-arrow">→</text>
       </view>
     </view>
 
     <view class="menu-box">
       <view class="menu-item" bindtap="navTo" data-url="/pages/messages/messages">
-        <text class="menu-icon">🔔</text>
+        <text class="menu-index">{{role === 'landlord' ? '04' : (role === 'admin' ? '02' : '03')}}</text>
         <text class="menu-text">消息中心</text>
         <text class="menu-badge" wx:if="{{unread > 0}}">{{unread > 99 ? '99+' : unread}}</text>
+        <text class="menu-arrow">→</text>
       </view>
-    </view>
-
-    <view class="menu-box">
       <view class="menu-item" bindtap="navTo" data-url="/pages/chat/chat">
-        <text class="menu-icon">🤖</text>
-        <text class="menu-text">智能助手</text>
+        <text class="menu-index">{{role === 'landlord' ? '05' : (role === 'admin' ? '03' : '04')}}</text><text class="menu-text">智能助手</text><text class="menu-arrow">→</text>
       </view>
     </view>
   </view>
 
   <view class="logout-btn" bindtap="logout" wx:if="{{account}}">退出登录</view>
-  <view class="version">云福租 v1.0.0</view>
+  <view class="version">云福租 · YUNFUZU</view>
 </view>

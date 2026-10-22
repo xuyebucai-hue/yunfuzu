@@ -1,6 +1,6 @@
-page { background: #f5f6fa; }
+page { background: #F7F4EE; }
 .page-wrapper { position: relative; min-height: 100vh; }
-.top-bg { position: absolute; top: 0; left: 0; width: 100%; background: linear-gradient(150deg, #6b6dfa 0%, #8b8cff 55%, #a5a6ff 100%); border-bottom-left-radius: 64rpx; border-bottom-right-radius: 64rpx; }
+.top-bg { position: absolute; top: 0; left: 0; width: 100%; background: linear-gradient(150deg, #0E3B2E 0%, #1C5A46 55%, #3C7A63 100%); border-bottom-left-radius: 64rpx; border-bottom-right-radius: 64rpx; }
 
 .nav-bar { position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; height: 88rpx; background: transparent; border-bottom: none; }
 .nav-title { color: #fff; font-size: 32rpx; font-weight: 700; letter-spacing: 4rpx; }
@@ -12,23 +12,23 @@ page { background: #f5f6fa; }
 .brand-name { color: #fff; font-size: 46rpx; font-weight: 800; margin-top: 26rpx; letter-spacing: 4rpx; }
 .brand-slogan { color: rgba(255,255,255,0.85); font-size: 26rpx; margin-top: 10rpx; }
 
-.role-toggle { display: flex; background: #fff; border-radius: 56rpx; padding: 8rpx; width: 100%; box-shadow: 0 10rpx 30rpx rgba(107,109,250,0.12); margin-bottom: 32rpx; box-sizing: border-box; }
-.role-btn { flex: 1; height: 76rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #64748b; border-radius: 48rpx; transition: all 0.25s; }
-.role-btn.active { background: linear-gradient(135deg, #6b6dfa, #8b8cff); color: #fff; font-weight: 700; box-shadow: 0 8rpx 18rpx rgba(107,109,250,0.3); }
+.role-toggle { display: flex; background: #fff; border-radius: 56rpx; padding: 8rpx; width: 100%; box-shadow: 0 10rpx 30rpx rgba(14,59,46,0.12); margin-bottom: 32rpx; box-sizing: border-box; }
+.role-btn { flex: 1; height: 76rpx; display: flex; align-items: center; justify-content: center; font-size: 28rpx; color: #6B665D; border-radius: 48rpx; transition: all 0.25s; }
+.role-btn.active { background: linear-gradient(135deg, #0E3B2E, #1C5A46); color: #fff; font-weight: 700; box-shadow: 0 8rpx 18rpx rgba(14,59,46,0.3); }
 
 .form-card { width: 100%; background: #fff; border-radius: 32rpx; padding: 12rpx 40rpx; box-shadow: 0 12rpx 30rpx rgba(0,0,0,0.04); box-sizing: border-box; }
-.input-row { display: flex; align-items: center; height: 116rpx; border-bottom: 2rpx solid #f0f2f5; }
+.input-row { display: flex; align-items: center; height: 116rpx; border-bottom: 2rpx solid #EAE4D9; }
 .input-row.border-none { border-bottom: none; }
-.label { width: 120rpx; font-size: 30rpx; font-weight: 600; color: #1a1a2e; }
-.input-row input { flex: 1; font-size: 28rpx; color: #1a1a2e; height: 100%; }
-.ph-color { color: #a0aec0; font-size: 26rpx; }
+.label { width: 120rpx; font-size: 30rpx; font-weight: 600; color: #14171C; }
+.input-row input { flex: 1; font-size: 28rpx; color: #14171C; height: 100%; }
+.ph-color { color: #9A948A; font-size: 26rpx; }
 
-.login-btn { width: 100%; margin-top: 48rpx; background: linear-gradient(135deg, #6b6dfa, #8b8cff); color: #fff; border-radius: 52rpx; height: 96rpx; line-height: 96rpx; font-size: 32rpx; font-weight: 700; letter-spacing: 6rpx; border: none; box-shadow: 0 14rpx 30rpx rgba(107,109,250,0.32); }
+.login-btn { width: 100%; margin-top: 48rpx; background: linear-gradient(135deg, #0E3B2E, #1C5A46); color: #fff; border-radius: 52rpx; height: 96rpx; line-height: 96rpx; font-size: 32rpx; font-weight: 700; letter-spacing: 6rpx; border: none; box-shadow: 0 14rpx 30rpx rgba(14,59,46,0.32); }
 .login-btn::after { border: none; }
 
-.register-link { margin-top: 34rpx; font-size: 26rpx; color: #94a3b8; }
-.link-text { color: #6b6dfa; font-weight: 700; margin-left: 6rpx; }
+.register-link { margin-top: 34rpx; font-size: 26rpx; color: #8A857B; }
+.link-text { color: #0E3B2E; font-weight: 700; margin-left: 6rpx; }
 
-.admin-entry { margin-top: 64rpx; font-size: 24rpx; color: #b6bdd0; }
-.admin-entry.on { color: #6b6dfa; font-weight: 600; }
-.skip-link { margin-top: 24rpx; font-size: 26rpx; color: #94a3b8; }
+.admin-entry { margin-top: 64rpx; font-size: 24rpx; color: #9A948A; }
+.admin-entry.on { color: #0E3B2E; font-weight: 600; }
+.skip-link { margin-top: 24rpx; font-size: 26rpx; color: #8A857B; }

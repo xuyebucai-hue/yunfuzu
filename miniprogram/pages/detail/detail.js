@@ -149,7 +149,7 @@ Page({
         content: '该房源暂未提供联系电话，可以直接预约看房，房东会在「消息中心」收到通知。',
         cancelText: '知道了',
         confirmText: '去预约',
-        confirmColor: '#6b6dfa',
+        confirmColor: '#0E3B2E',
         success: (r) => { if (r.confirm) this.bookHouse() }
       })
       return

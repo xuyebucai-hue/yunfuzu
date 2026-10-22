@@ -1,41 +1,41 @@
-page { background: #F8FAFC; }
-.orders-page { height: 100vh; display: flex; flex-direction: column; padding: 0 30rpx; box-sizing: border-box; }
+page { background: #F7F4EE; }
+.orders-page { height: 100vh; display: flex; flex-direction: column; padding: 0 40rpx; box-sizing: border-box; }
 
 .nav-header { display: flex; align-items: center; margin-bottom: 40rpx; }
-.back-btn { font-size: 60rpx; color: #1A202C; margin-right: 20rpx; font-weight: 300; }
-.page-title { font-size: 44rpx; font-weight: 800; color: #1A202C; }
+.back-btn { font-size: 60rpx; color: #14171C; margin-right: 20rpx; font-weight: 300; }
+.page-title { font-size: 46rpx; font-weight: 700; letter-spacing: -1rpx; color: #14171C; }
 
 .list-scroll { flex: 1; overflow: hidden; }
 
-.order-card { background: #fff; border-radius: 32rpx; padding: 30rpx; margin-bottom: 30rpx; box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.03); }
+.order-card { padding: 30rpx 0; border-bottom: 1rpx solid #E5DFD4; }
 
 .card-top { display: flex; align-items: center; margin-bottom: 25rpx; }
-.house-img { width: 120rpx; height: 120rpx; border-radius: 20rpx; background: #eee; flex-shrink: 0; }
+.house-img { width: 120rpx; height: 120rpx; border-radius: 2rpx; background: #E9E1D3; flex-shrink: 0; }
 .house-info { flex: 1; margin-left: 20rpx; overflow: hidden; }
-.house-name { font-size: 30rpx; font-weight: bold; color: #1A202C; margin-bottom: 8rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.book-time { font-size: 24rpx; color: #718096; }
+.house-name { font-size: 29rpx; font-weight: 600; color: #14171C; margin-bottom: 8rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.book-time { font-size: 22rpx; color: #8A857B; }
 
 /* 状态标签样式 */
-.status-tag { font-size: 22rpx; padding: 6rpx 16rpx; border-radius: 10rpx; font-weight: bold; }
-.status-tag.pending { background: #FFF9E6; color: #D97706; }
-.status-tag.accepted { background: #ECFDF5; color: #10B981; }
-.status-tag.rejected { background: #FEF2F2; color: #EF4444; }
+.status-tag { font-size: 19rpx; padding: 5rpx 12rpx; border-radius: 0; font-weight: 600; letter-spacing: 1rpx; border: 1rpx solid; }
+.status-tag.pending { background: transparent; border-color: rgba(154,111,53,0.45); color: #9A6F35; }
+.status-tag.accepted { background: transparent; border-color: rgba(46,125,91,0.45); color: #2E7D5B; }
+.status-tag.rejected { background: transparent; border-color: rgba(180,85,63,0.45); color: #B4553F; }
 
-.card-msg { background: #F8FAFC; padding: 20rpx; border-radius: 16rpx; font-size: 24rpx; color: #4A5568; line-height: 1.5; }
-.card-applicant { margin-top: 16rpx; font-size: 24rpx; color: #4A5568; background: #F6F7FF; padding: 16rpx 20rpx; border-radius: 16rpx; display: flex; align-items: center; }
-.applicant-phone { color: #8b8cff; margin-left: 6rpx; }
-.label { font-weight: bold; color: #718096; }
+.card-msg { background: #FBF9F5; padding: 18rpx; border-radius: 2rpx; font-size: 23rpx; color: #5F5A52; line-height: 1.6; }
+.card-applicant { margin-top: 16rpx; font-size: 23rpx; color: #5F5A52; background: #E9F0EB; padding: 16rpx 18rpx; border-radius: 2rpx; display: flex; align-items: center; }
+.applicant-phone { color: #1C5A46; margin-left: 6rpx; }
+.label { font-weight: bold; color: #6B665D; }
 
 /* 操作按钮区 */
-.action-bar { display: flex; gap: 20rpx; margin-top: 30rpx; border-top: 1rpx solid #F1F5F9; padding-top: 25rpx; }
-.btn { flex: 1; height: 72rpx; line-height: 72rpx; font-size: 26rpx; border-radius: 36rpx; font-weight: bold; padding: 0; }
+.action-bar { display: flex; gap: 20rpx; margin-top: 26rpx; border-top: 1rpx solid #E5DFD4; padding-top: 24rpx; }
+.btn { flex: 1; height: 72rpx; line-height: 72rpx; font-size: 24rpx; border-radius: 2rpx; font-weight: 600; letter-spacing: 1rpx; padding: 0; }
 .btn::after { border: none; }
-.reject { background: #F1F5F9; color: #64748B; }
-.accept { background: #6b6dfa; color: #fff; box-shadow: 0 8rpx 15rpx rgba(107,109,250,0.2); }
+.reject { background: transparent; border: 1rpx solid #C9C3B8; color: #6B665D; }
+.accept { background: #0E3B2E; color: #F7F4EE; box-shadow: none; }
 
-.loading-box, .empty-box { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; color: #A0AEC0; font-size: 28rpx; }
+.loading-box, .empty-box { display: flex; flex-direction: column; align-items: center; padding-top: 200rpx; color: #9A948A; font-size: 28rpx; }
 .empty-icon { font-size: 100rpx; margin-bottom: 20rpx; opacity: 0.5; }
 
 /* ===== 重试按钮 ===== */
-.retry-btn { margin-top: 24rpx; font-size: 26rpx; color: #6b6dfa; background: #f0f0ff; padding: 14rpx 40rpx; border-radius: 40rpx; }
+.retry-btn { margin-top: 24rpx; font-size: 23rpx; color: #0E3B2E; background: #E9F0EB; padding: 14rpx 40rpx; border-radius: 2rpx; }
 .retry-btn:active { opacity: 0.8; }

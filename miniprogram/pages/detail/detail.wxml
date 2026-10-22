@@ -11,7 +11,6 @@
       </swiper-item>
       <swiper-item wx:else>
         <view class="hero-placeholder">
-          <text class="ph-emoji">🏠</text>
           <text class="ph-text">暂无房源实拍图</text>
         </view>
       </swiper-item>
@@ -31,7 +30,6 @@
 
     <view class="info-list">
       <view class="info-item" bindtap="openLocation">
-        <text class="info-icon">📍</text>
         <view class="info-main">
           <text class="info-label">位置</text>
           <text class="info-value">{{house.address_name || '暂无地址'}}</text>
@@ -39,7 +37,6 @@
         <text class="info-arrow">›</text>
       </view>
       <view class="info-item">
-        <text class="info-icon">🗓️</text>
         <view class="info-main">
           <text class="info-label">看房</text>
           <text class="info-value">支持预约上门看房</text>
@@ -57,7 +54,7 @@
 
   <view class="action-bar">
     <view class="fav-btn" bindtap="toggleFavorite">
-      <text class="fav-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+      <text class="fav-icon">{{isFavorite ? '♥' : '♡'}}</text>
       <text class="fav-text">{{isFavorite ? '已收藏' : '收藏'}}</text>
     </view>
     <view class="cta call" bindtap="callLandlord">电话咨询</view>

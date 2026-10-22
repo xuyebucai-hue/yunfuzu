@@ -9,7 +9,7 @@
 
     <empty-state
       wx:elif="{{error}}"
-      icon="📡"
+      icon="!"
       text="加载失败，请检查网络"
       action-text="重新加载"
       bindaction="retry"
@@ -17,7 +17,6 @@
 
     <empty-state
       wx:elif="{{list.length === 0}}"
-      icon="🏘️"
       text="您还没有发布过房源哦"
       sub-text="发布后即可接收租客预约"
       action-text="去发布房源"

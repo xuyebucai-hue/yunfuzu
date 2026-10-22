@@ -4,7 +4,7 @@ Page({
   data: {
     statusBarHeight: util.statusBarHeight(),
     messages: [
-      { role: 'bot', content: '你好！我是云福租智能助手 🤖\n有什么租房问题都可以问我～' }
+      { role: 'bot', content: '你好，我是云福租智能助手。\n可以问我找房、通勤、预约看房的问题。' }
     ],
     inputValue: '',
     loading: false,
@@ -64,7 +64,7 @@ Page({
       }
     } catch (err) {
       console.error('Coze 调用失败:', err)
-      const next = this.data.messages.concat([{ role: 'bot', content: '网络开小差了，请稍后再试 😅' }])
+      const next = this.data.messages.concat([{ role: 'bot', content: '网络开小差了，请稍后再试。' }])
       this.setData({
         messages: next,
         loading: false,
@@ -81,7 +81,7 @@ Page({
       success: (res) => {
         if (res.confirm) {
           this.setData({
-            messages: [{ role: 'bot', content: '你好！我是云福租智能助手 🤖\n有什么租房问题都可以问我～' }],
+            messages: [{ role: 'bot', content: '你好，我是云福租智能助手。\n可以问我找房、通勤、预约看房的问题。' }],
             scrollTo: ''
           })
           wx.showToast({ title: '已开启新对话', icon: 'success' })

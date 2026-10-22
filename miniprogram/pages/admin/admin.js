@@ -54,10 +54,9 @@ Page({
     }
   },
 
-  // 🌟 管理员强制删除房源
+  // 管理员强制删除房源
   handleDelete(e) {
     const id = e.currentTarget.dataset.id;
-    console.log("准备删除的房源ID是:", id); // 🌟 这一步最重要，看控制台有没有打印ID
 
     if (!id) {
       return wx.showToast({ title: '获取ID失败', icon: 'none' });
@@ -193,7 +192,7 @@ Page({
     wx.showModal({
       title: '危险操作',
       content: `确定要永久删除房源【${title}】吗？`,
-      confirmColor: '#e54d42',
+      confirmColor: '#B4553F',
       success: async (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '正在删除...' });
@@ -222,7 +221,7 @@ Page({
     wx.showModal({
       title: '删除用户',
       content: `确定要删除用户【${account}】吗？此操作不可恢复！`,
-      confirmColor: '#e54d42',
+      confirmColor: '#B4553F',
       success: async (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '正在删除...' });
@@ -251,7 +250,7 @@ Page({
     wx.showModal({
       title: '删除订单',
       content: `确定要删除订单【${title}】吗？`,
-      confirmColor: '#e54d42',
+      confirmColor: '#B4553F',
       success: async (res) => {
         if (res.confirm) {
           wx.showLoading({ title: '正在删除...' });
@@ -344,7 +343,7 @@ Page({
       title: '退出登录',
       content: '确定要退出管理员后台吗？',
       confirmText: '确定退出',
-      confirmColor: '#ff4d4f',
+      confirmColor: '#B4553F',
       success: (res) => {
         if (res.confirm) {
           wx.clearStorageSync(); // 清除所有登录缓存

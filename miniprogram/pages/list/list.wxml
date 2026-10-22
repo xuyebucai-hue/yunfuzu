@@ -1,6 +1,6 @@
 <view class="modern-page">
   <view class="top-header">
-    <image class="header-bg" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" mode="aspectFill"></image>
+    <image class="header-bg" src="/images/banner1.jpg" mode="aspectFill"></image>
     <view class="header-overlay"></view>
 
     <view class="search-bar-wrap" style="padding-top: {{statusBarHeight + 10}}px">
@@ -9,7 +9,7 @@
       </view>
       <view class="search-row">
         <view class="search-box">
-          <text class="search-icon">🔍</text>
+          <view class="search-icon"></view>
           <input class="search-input" type="text" placeholder="你想住在哪儿？" value="{{keyword}}"
             bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
         </view>
@@ -62,15 +62,16 @@
       </view>
     </block>
 
-    <view class="state-box" wx:elif="{{error}}">
-      <text class="state-emoji">📡</text>
-      <text class="state-text">加载失败，请检查网络后重试</text>
-      <view class="state-btn" bindtap="retry">重新加载</view>
-    </view>
+    <empty-state
+      wx:elif="{{error}}"
+      icon="!"
+      text="加载失败，请检查网络后重试"
+      action-text="重新加载"
+      bindaction="retry"
+    ></empty-state>
 
     <empty-state
       wx:elif="{{houseList.length === 0}}"
-      icon="📭"
       text="没有找到符合条件的房源"
       sub-text="换个关键词或放宽筛选条件试试"
       action-text="查看全部房源"
@@ -84,7 +85,7 @@
         <view class="house-info">
           <view class="house-title">{{item.title}}</view>
           <view class="house-desc">{{item.address_name}}</view>
-          <view class="house-distance" wx:if="{{item.distanceText}}">📍 距你 {{item.distanceText}}</view>
+          <view class="house-distance" wx:if="{{item.distanceText}}">距你 {{item.distanceText}}</view>
           <view class="tags-row" wx:if="{{item.tags && item.tags.length > 0}}">
             <text class="sub-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
           </view>

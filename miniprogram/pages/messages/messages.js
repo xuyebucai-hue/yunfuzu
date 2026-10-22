@@ -30,7 +30,6 @@ Page({
         const raw = (res && res.code === 0) ? (res.data || []) : []
         const list = raw.map((m) => Object.assign({}, m, {
           timeText: util.formatTime(m.createTime),
-          iconText: this.iconOf(m.type),
           typeText: this.typeOf(m.type)
         }))
         const unread = list.filter((m) => !m.read).length
@@ -38,14 +37,6 @@ Page({
         this.markRead()
       })
       .catch(() => this.setData({ list: [], loading: false }))
-  },
-
-  iconOf(type) {
-    if (type === 'order_new') return '📩'
-    if (type === 'order_submitted') return '📨'
-    if (type === 'order_accepted') return '🎉'
-    if (type === 'order_rejected') return '📅'
-    return '🔔'
   },
 
   typeOf(type) {

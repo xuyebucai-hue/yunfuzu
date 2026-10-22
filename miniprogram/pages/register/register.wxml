@@ -6,8 +6,8 @@
 
   <view class="role-toggle-wrap">
     <view class="role-toggle">
-      <view class="role-btn {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">🙎‍♂️ 我是租客</view>
-      <view class="role-btn {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">🏠 我是房东</view>
+      <view class="role-btn {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">我是租客</view>
+      <view class="role-btn {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">我是房东</view>
     </view>
   </view>
   <view class="role-hint">{{role === 'landlord' ? '注册后即可发布房源、接收看房预约' : '注册后即可收藏房源、预约看房'}}</view>
@@ -15,8 +15,8 @@
   <view class="avatar-wrap">
     <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
       <image wx:if="{{avatarPreview}}" class="avatar-img" src="{{avatarPreview}}" mode="aspectFill"></image>
-      <view wx:else class="avatar-box">👤</view>
-      <view class="avatar-cam">📷</view>
+      <view wx:else class="avatar-box">＋</view>
+      <view class="avatar-cam">＋</view>
     </button>
     <view class="avatar-text">{{avatarUploading ? '头像上传中…' : '点击设置头像（选填）'}}</view>
   </view>
@@ -33,7 +33,7 @@
     <view class="input-row">
       <text class="label">密码</text>
       <input password="{{!showPwd}}" placeholder="至少 6 位" bindinput="inputPassword" placeholder-class="ph-color"/>
-      <view class="eye" bindtap="togglePwd">{{showPwd ? '🙈' : '👁'}}</view>
+      <view class="eye" bindtap="togglePwd">{{showPwd ? '隐藏' : '显示'}}</view>
     </view>
     <view class="pwd-strength" wx:if="{{password}}">
       <view class="bar {{pwdStrength >= 1 ? 'on' : ''}}"></view>

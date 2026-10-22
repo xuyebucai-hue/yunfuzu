@@ -10,14 +10,17 @@
   <view class="map-wrap">
     <map id="pickerMap" class="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="16"
       show-location show-scale bindregionchange="onRegionChange"></map>
-    <cover-view class="center-pin">📍</cover-view>
+    <cover-view class="center-pin">
+      <cover-view class="center-pin-dot"></cover-view>
+      <cover-view class="center-pin-stem"></cover-view>
+    </cover-view>
   </view>
 
   <view class="bottom">
     <view class="addr">{{addressName || (resolving ? '正在解析位置…' : '拖动地图选择位置')}}</view>
     <view class="tip">拖动地图，中心点即所选位置</view>
     <view class="actions">
-      <view class="locate" bindtap="locate">📍 我的位置</view>
+      <view class="locate" bindtap="locate">我的位置</view>
       <view class="confirm" bindtap="confirm">确认选择</view>
     </view>
   </view>

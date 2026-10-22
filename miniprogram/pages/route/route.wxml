@@ -11,9 +11,9 @@
 
   <view class="bottom">
     <view class="modes">
-      <view class="mode {{mode === 'walking' ? 'active' : ''}}" bindtap="setMode" data-mode="walking">🚶 步行</view>
-      <view class="mode {{mode === 'transit' ? 'active' : ''}}" bindtap="setMode" data-mode="transit">🚇 公交地铁</view>
-      <view class="mode {{mode === 'driving' ? 'active' : ''}}" bindtap="setMode" data-mode="driving">🚗 驾车</view>
+      <view class="mode {{mode === 'walking' ? 'active' : ''}}" bindtap="setMode" data-mode="walking">步行</view>
+      <view class="mode {{mode === 'transit' ? 'active' : ''}}" bindtap="setMode" data-mode="transit">公交地铁</view>
+      <view class="mode {{mode === 'driving' ? 'active' : ''}}" bindtap="setMode" data-mode="driving">驾车</view>
     </view>
 
     <view class="info">

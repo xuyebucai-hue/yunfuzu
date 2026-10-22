@@ -64,15 +64,15 @@ Page({
           loading: false,
           polyline: [{
             points: data.points || [],
-            color: '#6b6dfa',
+            color: '#0E3B2E',
             width: 6,
             arrowLine: true,
             borderColor: '#ffffff',
             borderWidth: 1
           }],
           markers: [
-            { id: 1, latitude: d.workLat, longitude: d.workLng, width: 30, height: 36, callout: { content: '🏢 ' + d.workName, color: '#ffffff', fontSize: 12, borderRadius: 8, bgColor: '#22c55e', padding: 6, display: 'ALWAYS' } },
-            { id: 2, latitude: d.houseLat, longitude: d.houseLng, width: 30, height: 36, callout: { content: '🏠 ' + d.houseTitle, color: '#ffffff', fontSize: 12, borderRadius: 8, bgColor: '#6b6dfa', padding: 6, display: 'ALWAYS' } }
+            { id: 1, latitude: d.workLat, longitude: d.workLng, width: 30, height: 36, callout: { content: '工作地点 · ' + d.workName, color: '#ffffff', fontSize: 12, borderRadius: 8, bgColor: '#2E7D5B', padding: 6, display: 'ALWAYS' } },
+            { id: 2, latitude: d.houseLat, longitude: d.houseLng, width: 30, height: 36, callout: { content: '房源 · ' + d.houseTitle, color: '#ffffff', fontSize: 12, borderRadius: 8, bgColor: '#0E3B2E', padding: 6, display: 'ALWAYS' } }
           ],
           includePoints: [
             { latitude: d.workLat, longitude: d.workLng },

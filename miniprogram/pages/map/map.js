@@ -79,7 +79,7 @@ Page({
           color: '#ffffff',
           fontSize: 12,
           borderRadius: 8,
-          bgColor: '#6b6dfa',
+          bgColor: '#0E3B2E',
           padding: 6,
           display: 'ALWAYS'
         }

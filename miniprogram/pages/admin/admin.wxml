@@ -42,13 +42,12 @@
     
     <empty-state
       wx:if="{{houseList.length === 0}}"
-      icon="🏠"
       text="系统内暂无房源数据"
       sub-text="点击上方「发布官办房源」录入第一套"
     ></empty-state>
   </view>
 
-  <!-- 🌟 底部退出按钮区域 -->
+  <!-- 底部退出按钮区域 -->
   <view class="bottom-action">
     <button class="logout-btn-bottom" bindtap="adminLogout">退出登录</button>
   </view>

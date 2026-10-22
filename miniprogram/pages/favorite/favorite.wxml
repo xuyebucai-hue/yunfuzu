@@ -17,7 +17,7 @@
 
     <empty-state
       wx:elif="{{list.length === 0}}"
-      icon="💔"
+      icon="♡"
       text="您还没有收藏任何房源哦"
       sub-text="收藏喜欢的房源，方便随时对比"
       action-text="去逛逛"
@@ -31,7 +31,7 @@
           <view class="name">{{item.title}}</view>
           <view class="price">¥{{item.price}}<text class="unit">/月</text></view>
         </view>
-        <view class="heart-btn" catchtap="cancelFavorite" data-id="{{item._id}}">❤️ 取消</view>
+        <view class="heart-btn" catchtap="cancelFavorite" data-id="{{item._id}}">取消收藏</view>
       </view>
     </block>
     <view style="height: 60rpx;"></view>

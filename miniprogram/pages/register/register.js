@@ -106,7 +106,7 @@ Page({
       content: '注册即表示你同意：账号仅限本人使用；手机号仅用于看房预约时联系，不对外展示；实名信息仅用于身份核验，不会向其他用户披露；发布房源须保证信息真实、图片合规。',
       showCancel: false,
       confirmText: '我知道了',
-      confirmColor: '#6b6dfa'
+      confirmColor: '#0E3B2E'
     })
   },
 
