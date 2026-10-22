@@ -10,17 +10,19 @@
   display: flex;
   align-items: center;
   padding: 10rpx 30rpx;
-  background: #fff;
-  border-bottom: 1rpx solid #eee;
+  background: #F7F4EE;
+  border-bottom: 1rpx solid #E5DFD4;
 }
 
 .nav-back {
-  padding: 10rpx;
+  width: 56rpx;
+  text-align: center;
 }
 
-.back-icon {
-  width: 40rpx;
-  height: 40rpx;
+.back-char {
+  font-size: 52rpx;
+  line-height: 1;
+  color: #14171C;
 }
 
 .nav-title {
@@ -28,22 +30,19 @@
   text-align: center;
   font-size: 32rpx;
   font-weight: 600;
+  color: #14171C;
 }
 
 .nav-new {
-  width: 60rpx;
-  height: 60rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.new-icon {
-  font-size: 40rpx;
+  flex-shrink: 0;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid #C9C3B8;
   color: #0E3B2E;
-  font-weight: 600;
-  line-height: 1;
+  font-size: 20rpx;
+  font-weight: 500;
+  letter-spacing: 1rpx;
 }
+.nav-new:active { opacity: 0.7; }
 
 .message-list {
   flex: 1;
@@ -122,16 +121,17 @@
 .input-area {
   padding: 20rpx 30rpx;
   padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
-  background: #fff;
-  border-top: 1rpx solid #eee;
+  background: #F7F4EE;
+  border-top: 1rpx solid #E5DFD4;
 }
 
 .input-wrap {
   display: flex;
   align-items: center;
-  background: #f5f5f5;
-  border-radius: 40rpx;
-  padding: 6rpx 6rpx 6rpx 24rpx;
+  background: #FBF9F5;
+  border: 1rpx solid #E5DFD4;
+  border-radius: 2rpx;
+  padding: 6rpx 6rpx 6rpx 20rpx;
 }
 
 .input {
@@ -141,17 +141,17 @@
 }
 
 .send-btn {
-  padding: 14rpx 30rpx;
-  border-radius: 30rpx;
-  font-size: 28rpx;
-  color: #ccc;
-  background: #e8e8e8;
+  padding: 14rpx 26rpx;
+  border-radius: 2rpx;
+  font-size: 24rpx;
+  color: #9A948A;
+  background: #EAE4D9;
   transition: all .2s;
 }
 
 .send-btn.active {
-  color: #fff;
-  background: linear-gradient(135deg, #0E3B2E, #1C5A46);
+  color: #F7F4EE;
+  background: #0E3B2E;
 }
 
 /* 避开右上角胶囊 */

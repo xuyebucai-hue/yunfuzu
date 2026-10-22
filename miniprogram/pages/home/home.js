@@ -127,11 +127,6 @@ Page({
   goToMap() { wx.navigateTo({ url: '/pages/map/map' }) },
   goToCommute() { wx.navigateTo({ url: '/pages/commute/commute' }) },
 
-  goPublish() {
-    if (!util.requireLogin('/pages/publish/publish')) return
-    wx.navigateTo({ url: '/pages/publish/publish' })
-  },
-
   onShareAppMessage() {
     return { title: '云福租 · 让租房更简单', path: '/pages/home/home' }
   },

@@ -20,7 +20,7 @@
         <view class="search-icon"></view>
         <input
           class="search-input"
-          placeholder="搜索小区、商圈或地铁站"
+          placeholder="搜索小区或商圈"
           placeholder-class="search-ph"
           value="{{searchKeyword}}"
           bindinput="onSearchInput"
@@ -94,14 +94,6 @@
         </view>
       </block>
     </view>
-  </view>
-
-  <view class="landlord-bar" bindtap="goPublish">
-    <view class="landlord-copy">
-      <view class="landlord-title">我是房东</view>
-      <view class="landlord-desc">发布房源，接收看房预约</view>
-    </view>
-    <view class="landlord-cta">去发布 →</view>
   </view>
 
   <view class="footer">云福租 · 让租房更简单</view>

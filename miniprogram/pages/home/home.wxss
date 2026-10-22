@@ -334,40 +334,6 @@ page {
 .w70 { width: 70%; }
 .w40 { width: 40%; }
 
-/* ===== 房东入口 ===== */
-.landlord-bar {
-  display: flex;
-  align-items: center;
-  margin: 30rpx 40rpx 0;
-  padding: 30rpx 24rpx;
-  background: #0E3B2E;
-  transition: opacity 0.2s ease;
-}
-.landlord-bar:active {
-  opacity: 0.85;
-}
-.landlord-copy {
-  flex: 1;
-}
-.landlord-title {
-  font-size: 30rpx;
-  font-weight: 600;
-  color: #F7F4EE;
-}
-.landlord-desc {
-  margin-top: 6rpx;
-  font-size: 20rpx;
-  color: rgba(247, 244, 238, 0.62);
-}
-.landlord-cta {
-  flex-shrink: 0;
-  padding: 14rpx 22rpx;
-  background: #B98A4B;
-  color: #14171C;
-  font-size: 21rpx;
-  font-weight: 600;
-}
-
 /* ===== 页脚 ===== */
 .footer {
   padding: 50rpx 0 calc(80rpx + env(safe-area-inset-bottom));
