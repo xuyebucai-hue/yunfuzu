@@ -45,7 +45,7 @@
     "disableSWC": true
   },
   "appid": "wx7bada122fdba482d",
-  "projectname": "quickstart-wx-cloud",
+  "projectname": "云福租",
   "libVersion": "2.20.1",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "condition": {

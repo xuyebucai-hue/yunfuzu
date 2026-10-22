@@ -1,0 +1,14 @@
+{
+  "name": "云福租-uni-app示例",
+  "appid": "",
+  "description": "uni-app (Vue3) 示例：租房浏览 + 通勤匹配",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false },
+    "usingComponents": true
+  },
+  "vueVersion": "3"
+}
