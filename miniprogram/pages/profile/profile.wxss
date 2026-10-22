@@ -113,13 +113,6 @@ page {
   border-bottom: 1rpx solid #E5DFD4;
   transition: opacity 0.2s ease;
 }
-.menu-index {
-  width: 64rpx;
-  flex-shrink: 0;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 20rpx;
-  color: #B98A4B;
-}
 .menu-text {
   flex: 1;
   font-size: 28rpx;

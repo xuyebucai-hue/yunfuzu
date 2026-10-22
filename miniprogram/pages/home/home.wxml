@@ -13,191 +13,97 @@
   <view class="hero">
     <image class="hero-img" src="/images/banner1.jpg" mode="aspectFill"></image>
     <view class="hero-shade"></view>
-    <view class="hero-content" style="padding-top: {{statusBarHeight + 40}}px">
-      <view class="eyebrow light">CURATED RENTAL LIVING</view>
-      <view class="hero-title">把日子，</view>
-      <view class="hero-title">住成想要的样子</view>
-      <view class="hero-sub">真实房源 <text class="dot">·</text> 直连房东 <text class="dot">·</text> 通勤可计算</view>
-      <view class="hero-search" bindtap="goSearch">
-        <view class="hero-search-icon"></view>
-        <text class="hero-search-text">搜索小区、商圈或地铁站</text>
-        <text class="hero-search-cta">搜索</text>
-      </view>
-      <view class="scroll-cue">
-        <text class="scroll-text">SCROLL</text>
-        <view class="scroll-line"></view>
-      </view>
-    </view>
-  </view>
-
-  <view class="section explore">
-    <view class="section-head">
-      <view class="eyebrow">01 / EXPLORE</view>
-      <view class="section-title">开始找房</view>
-    </view>
-    <view class="explore-list">
-      <view class="explore-item" bindtap="goToMap">
-        <text class="explore-no">01</text>
-        <view class="explore-main">
-          <view class="explore-title">地图找房</view>
-          <view class="explore-desc">在地图上比较位置、周边与通勤</view>
-        </view>
-        <view class="explore-cta">进入 <text class="explore-cta-arrow">→</text></view>
-      </view>
-      <view class="explore-item" bindtap="goToCommute">
-        <text class="explore-no">02</text>
-        <view class="explore-main">
-          <view class="explore-title">通勤找房</view>
-          <view class="explore-desc">输入工作地点，按通勤时间筛选</view>
-        </view>
-        <view class="explore-cta">进入 <text class="explore-cta-arrow">→</text></view>
-      </view>
-      <view class="explore-item" bindtap="goSearch">
-        <text class="explore-no">03</text>
-        <view class="explore-main">
-          <view class="explore-title">全部房源</view>
-          <view class="explore-desc">按区域、租金、距离慢慢挑</view>
-        </view>
-        <view class="explore-cta">进入 <text class="explore-cta-arrow">→</text></view>
+    <view class="hero-content" style="padding-top: {{statusBarHeight + 30}}px">
+      <view class="hero-title">今天，想住哪里？</view>
+      <view class="hero-sub">真实房源 · 直连房东</view>
+      <view class="search-bar">
+        <view class="search-icon"></view>
+        <input
+          class="search-input"
+          placeholder="搜索小区、商圈或地铁站"
+          placeholder-class="search-ph"
+          value="{{searchKeyword}}"
+          bindinput="onSearchInput"
+          bindconfirm="doSearch"
+          confirm-type="search"
+        />
+        <view class="search-btn" catchtap="doSearch">搜索</view>
       </view>
     </view>
-  </view>
-
-  <view class="guest-note" wx:if="{{guestTip}}">
-    <text class="guest-text">登录后可收藏房源、预约看房</text>
-    <text class="guest-link" catchtap="goLogin">登录 →</text>
-    <text class="guest-close" catchtap="closeTip">×</text>
   </view>
 
   <view class="section">
     <view class="section-head">
-      <view class="eyebrow">02 / SELECTED HOMES</view>
-      <view class="section-title-row">
-        <view class="section-title">精选住居</view>
-        <view class="section-more" bindtap="viewMore">全部 →</view>
-      </view>
+      <view class="section-title">开始找房</view>
+      <view class="section-sub">选一种方式，马上看房</view>
     </view>
-
-    <scroll-view scroll-x class="homes-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
-      <view class="homes-track">
-        <block wx:if="{{loading}}">
-          <view class="home-card" wx:for="{{[1,2,3]}}" wx:key="*this">
-            <view class="skeleton-img"></view>
-            <view class="skeleton-line w70"></view>
-            <view class="skeleton-line w40"></view>
-          </view>
-        </block>
-
-        <view class="home-empty" wx:elif="{{error}}">
-          <text class="home-empty-text">房源暂时没有加载出来</text>
-          <text class="home-empty-link" bindtap="retry">重新加载 →</text>
+    <view class="quick-list">
+      <view class="quick-item" bindtap="goToMap">
+        <view class="quick-main">
+          <view class="quick-title">地图找房</view>
+          <view class="quick-desc">在地图上比较位置与通勤</view>
         </view>
-
-        <block wx:else>
-          <view class="home-card" wx:for="{{recommendList}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
-            <view class="home-img-wrap">
-              <image class="home-img" src="{{item.image || '/images/default-goods-image.png'}}" mode="aspectFill" lazy-load="{{true}}"></image>
-              <view class="home-price">¥{{item.price}}<text class="home-price-unit">/月</text></view>
-            </view>
-            <view class="home-name">{{item.title}}</view>
-            <view class="home-loc">{{item.address_name}}</view>
-            <view class="home-tags" wx:if="{{item.tags && item.tags.length}}">
-              <text class="home-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
-            </view>
-          </view>
-          <view class="home-empty" wx:if="{{recommendList.length === 0}}">
-            <text class="home-empty-text">还没有精选房源</text>
-            <text class="home-empty-link" bindtap="viewMore">去看全部房源 →</text>
-          </view>
-        </block>
+        <view class="quick-cta">进入 →</view>
       </view>
-    </scroll-view>
-  </view>
-
-  <view class="manifesto">
-    <view class="eyebrow">03 / OUR BELIEF</view>
-    <view class="manifesto-title">房子是租的，生活不是。</view>
-    <view class="manifesto-body">我们把位置、采光与通勤重新看一遍，让每一次搬家都更接近想要的生活。</view>
-  </view>
-
-  <view class="section notes">
-    <view class="section-head">
-      <view class="eyebrow">04 / LIVING NOTES</view>
-      <view class="section-title">居住灵感</view>
-    </view>
-
-    <view class="note note-sand" bindtap="openStory" data-index="0">
-      <text class="note-index">01</text>
-      <view class="note-main">
-        <view class="note-title">独居的尺度</view>
-        <view class="note-desc">一个人住，也要有完整的客厅、一张好椅子，和下午四点的光。</view>
-        <text class="note-link">阅读 →</text>
-      </view>
-    </view>
-
-    <view class="note note-forest" bindtap="openStory" data-index="1">
-      <text class="note-index">02</text>
-      <view class="note-main">
-        <view class="note-title">两个人的合租</view>
-        <view class="note-desc">好的合租不是分摊房租，是各自有门，也共享一盏灯。</view>
-        <text class="note-link">阅读 →</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="section promise-section">
-    <view class="eyebrow">05 / OUR PROMISE</view>
-    <view class="promise-list">
-      <view class="promise-item">
-        <text class="promise-no">01</text>
-        <view class="promise-main">
-          <view class="promise-title">真实房源</view>
-          <view class="promise-desc">图片、价格、位置保持一致</view>
+      <view class="quick-item" bindtap="goToCommute">
+        <view class="quick-main">
+          <view class="quick-title">通勤找房</view>
+          <view class="quick-desc">输入工作地点，按通勤时间筛选</view>
         </view>
+        <view class="quick-cta">进入 →</view>
       </view>
-      <view class="promise-item">
-        <text class="promise-no">02</text>
-        <view class="promise-main">
-          <view class="promise-title">直连房东</view>
-          <view class="promise-desc">预约直达，不经过中间人</view>
+      <view class="quick-item" bindtap="goAllHouses">
+        <view class="quick-main">
+          <view class="quick-title">全部房源</view>
+          <view class="quick-desc">按区域、租金、距离筛选</view>
         </view>
-      </view>
-      <view class="promise-item">
-        <text class="promise-no">03</text>
-        <view class="promise-main">
-          <view class="promise-title">通勤可算</view>
-          <view class="promise-desc">步行、公交、驾车时间可见</view>
-        </view>
+        <view class="quick-cta">进入 →</view>
       </view>
     </view>
   </view>
 
-  <view class="landlord">
-    <view class="eyebrow light">06 / FOR LANDLORDS</view>
-    <view class="landlord-title">把你的房子，</view>
-    <view class="landlord-title">交给懂它的人。</view>
-    <view class="landlord-desc">发布房源，接收预约，与合适的租客直接对话。</view>
-    <view class="landlord-btn" bindtap="goPublish">发布我的房源</view>
-  </view>
-
-  <view class="footer">
-    <view class="footer-brand">云福租</view>
-    <view class="footer-en">YUNFUZU · RENTAL LIVING</view>
-    <view class="footer-line"></view>
-    <view class="footer-note">让每一次搬家，都更接近想要的生活。</view>
-  </view>
-
-</view>
-
-<view class="story-mask" wx:if="{{showStory}}" bindtap="closeStory" catchtouchmove="noop">
-  <view class="story-panel" catchtap="noop">
-    <view class="story-top">
-      <text class="story-index">{{story.index}}</text>
-      <text class="story-close" bindtap="closeStory">关闭 ×</text>
+  <view class="section">
+    <view class="section-head row">
+      <view class="section-title">精选房源</view>
+      <view class="section-more" bindtap="goAllHouses">全部 →</view>
     </view>
-    <view class="story-title">{{story.title}}</view>
-    <view class="story-body">{{story.body}}</view>
-    <view class="story-rule"></view>
-    <view class="story-sign">云福租 · 居住灵感</view>
+    <view class="homes-grid">
+      <block wx:if="{{loading}}">
+        <view class="house-card" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+          <view class="skeleton-img"></view>
+          <view class="skeleton-line w70"></view>
+          <view class="skeleton-line w40"></view>
+        </view>
+      </block>
+
+      <view class="homes-state" wx:elif="{{error}}">
+        <text class="homes-state-text">房源暂时没有加载出来</text>
+        <text class="homes-state-link" bindtap="retry">重新加载 →</text>
+      </view>
+
+      <block wx:else>
+        <view class="house-card" wx:for="{{recommendList}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+          <image class="house-img" src="{{item.image || '/images/default-goods-image.png'}}" mode="aspectFill" lazy-load="{{true}}"></image>
+          <view class="house-name">{{item.title}}</view>
+          <view class="house-meta">{{item.address_name}}</view>
+          <view class="house-price">¥{{item.price}}<text class="house-price-unit">/月</text></view>
+        </view>
+        <view class="homes-state" wx:if="{{recommendList.length === 0}}">
+          <text class="homes-state-text">还没有房源</text>
+          <text class="homes-state-link" bindtap="goAllHouses">去看全部房源 →</text>
+        </view>
+      </block>
+    </view>
   </view>
+
+  <view class="landlord-bar" bindtap="goPublish">
+    <view class="landlord-copy">
+      <view class="landlord-title">我是房东</view>
+      <view class="landlord-desc">发布房源，接收看房预约</view>
+    </view>
+    <view class="landlord-cta">去发布 →</view>
+  </view>
+
+  <view class="footer">云福租 · 让租房更简单</view>
+
 </view>

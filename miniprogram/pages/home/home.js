@@ -9,24 +9,8 @@ Page({
     recommendList: [],
     loading: true,
     error: false,
-    guestTip: false,
     scrolled: false,
-    showStory: false,
-    story: {},
-    stories: [
-      {
-        index: '01',
-        title: '独居的尺度',
-        desc: '一个人住，也要有完整的客厅、一张好椅子，和下午四点的光。',
-        body: '独居不是把生活缩小，而是把注意力还给自己。选一套采光完整、动线清楚的房子，留一张能坐很久的椅子，给下班后的两小时一个落点。房子不必大，但要有属于你的角落。'
-      },
-      {
-        index: '02',
-        title: '两个人的合租',
-        desc: '好的合租不是分摊房租，是各自有门，也共享一盏灯。',
-        body: '合租的舒适度，往往决定于公共区域和作息边界。优先看通勤是否顺路、卫生间是否独立、公共空间是否够用。先把规则说清楚，再把日子过松弛。'
-      }
-    ]
+    searchKeyword: ''
   },
 
   onLoad() {
@@ -37,7 +21,6 @@ Page({
 
   onShow() {
     if (this.__loaded) this.loadAll(false)
-    this.refreshGuestTip()
     const app = getApp()
     if (app && app.refreshBadge) app.refreshBadge()
     this.syncNavColor(this.data.scrolled)
@@ -95,17 +78,24 @@ Page({
 
   chooseCity() { this.initCity(true) },
 
-  refreshGuestTip() {
-    const logged = !!wx.getStorageSync('account')
-    this.setData({ guestTip: !logged && !this.__tipClosed })
+  onSearchInput(e) {
+    this.setData({ searchKeyword: e.detail.value })
   },
 
-  closeTip() {
-    this.__tipClosed = true
-    this.setData({ guestTip: false })
+  doSearch() {
+    const keyword = String(this.data.searchKeyword || '').trim()
+    if (!keyword) return this.goAllHouses()
+    wx.setStorageSync('passKeyword', keyword)
+    wx.removeStorageSync('resetSearch')
+    wx.switchTab({ url: '/pages/list/list' })
   },
 
-  goLogin() { wx.navigateTo({ url: '/pages/login/login' }) },
+  goAllHouses() {
+    this.setData({ searchKeyword: '' })
+    wx.removeStorageSync('passKeyword')
+    wx.setStorageSync('resetSearch', true)
+    wx.switchTab({ url: '/pages/list/list' })
+  },
 
   retry() { this.loadAll() },
 
@@ -123,7 +113,7 @@ Page({
     return db.collection('houses')
       .where({ isShow: true })
       .orderBy('createTime', 'desc')
-      .limit(6)
+      .limit(4)
       .get()
       .then((res) => this.setData({ recommendList: res.data || [] }))
   },
@@ -134,8 +124,6 @@ Page({
     wx.navigateTo({ url: '/pages/detail/detail?id=' + houseId })
   },
 
-  goSearch() { wx.switchTab({ url: '/pages/list/list' }) },
-  viewMore() { wx.switchTab({ url: '/pages/list/list' }) },
   goToMap() { wx.navigateTo({ url: '/pages/map/map' }) },
   goToCommute() { wx.navigateTo({ url: '/pages/commute/commute' }) },
 
@@ -144,22 +132,11 @@ Page({
     wx.navigateTo({ url: '/pages/publish/publish' })
   },
 
-  openStory(e) {
-    const index = Number(e.currentTarget.dataset.index)
-    const story = this.data.stories[index]
-    if (!story) return
-    this.setData({ showStory: true, story: story })
-  },
-
-  closeStory() { this.setData({ showStory: false }) },
-
-  noop() {},
-
   onShareAppMessage() {
-    return { title: '云福租 · 把日子住成想要的样子', path: '/pages/home/home' }
+    return { title: '云福租 · 让租房更简单', path: '/pages/home/home' }
   },
 
   onShareTimeline() {
-    return { title: '云福租 · 把日子住成想要的样子' }
+    return { title: '云福租 · 让租房更简单' }
   }
 })

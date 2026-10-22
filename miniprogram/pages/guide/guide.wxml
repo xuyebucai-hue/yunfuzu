@@ -9,7 +9,6 @@
 
   <view class="g-cards">
     <view class="g-card {{role === 'tenant' ? 'active' : ''}}" bindtap="chooseRole" data-role="tenant">
-      <text class="g-index">01</text>
       <view class="g-info">
         <view class="g-title">我要租房</view>
         <view class="g-desc">找房 · 收藏 · 预约看房</view>
@@ -18,7 +17,6 @@
     </view>
 
     <view class="g-card {{role === 'landlord' ? 'active' : ''}}" bindtap="chooseRole" data-role="landlord">
-      <text class="g-index">02</text>
       <view class="g-info">
         <view class="g-title">我要出租</view>
         <view class="g-desc">发布房源 · 管理预约</view>

@@ -11,7 +11,6 @@ page { background: #F7F4EE; }
 .g-card { position: relative; background: rgba(255,255,255,0.96); border-radius: 2rpx; padding: 40rpx 36rpx; display: flex; align-items: center; border: 1rpx solid rgba(20,23,28,0.08); box-shadow: none; transition: all 0.25s; margin-bottom: 20rpx; }
 .g-card.active { border-color: #B98A4B; background: #F7F4EE; }
 .g-card:active { opacity: 0.85; }
-.g-index { width: 64rpx; flex-shrink: 0; margin-right: 28rpx; font-family: Georgia, 'Times New Roman', serif; font-size: 32rpx; color: #B98A4B; }
 .g-info { flex: 1; }
 .g-title { font-size: 34rpx; font-weight: 700; color: #14171C; }
 .g-desc { font-size: 24rpx; color: #8A857B; margin-top: 8rpx; }

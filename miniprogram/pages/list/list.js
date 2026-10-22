@@ -61,6 +61,19 @@ Page({
   onShow() {
     const app = getApp()
     if (app && app.refreshBadge) app.refreshBadge()
+    const resetSearch = wx.getStorageSync('resetSearch')
+    if (resetSearch) {
+      wx.removeStorageSync('resetSearch')
+      this.setData({
+        keyword: '',
+        selectedRegion: '全部',
+        selectedPrice: '全部',
+        selectedRange: '全部',
+        activeFilter: ''
+      })
+      this.getHouseList('')
+      return
+    }
     const passKeyword = wx.getStorageSync('passKeyword')
     const searchType = wx.getStorageSync('searchType')
     if (passKeyword) {
