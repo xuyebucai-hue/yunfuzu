@@ -1,11 +1,13 @@
 <view class="home">
 
   <view class="nav {{scrolled ? 'nav-solid' : ''}}" style="padding-top: {{statusBarHeight}}px">
-    <view class="brand">
-      <text class="brand-cn">云福租</text>
-      <text class="brand-en">YUNFUZU</text>
+    <view class="nav-inner">
+      <view class="brand">
+        <text class="brand-cn">云福租</text>
+        <text class="brand-en">YUNFUZU</text>
+      </view>
+      <view class="city" bindtap="chooseCity">{{currentCity}} <text class="chev">⌄</text></view>
     </view>
-    <view class="city" bindtap="chooseCity">{{currentCity}} <text class="chev">⌄</text></view>
   </view>
 
   <view class="hero">
