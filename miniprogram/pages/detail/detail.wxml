@@ -42,13 +42,6 @@
           <text class="info-value">支持预约上门看房</text>
         </view>
       </view>
-      <button class="info-item info-contact" open-type="contact" hover-class="none">
-        <view class="info-main">
-          <text class="info-label">在线咨询</text>
-          <text class="info-value">与房东或平台顾问沟通</text>
-        </view>
-        <text class="info-arrow">›</text>
-      </button>
     </view>
 
     <view class="desc-section">
