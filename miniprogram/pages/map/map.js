@@ -1,6 +1,7 @@
 // pages/map/map.js
 const util = require('../../utils/util')
 const db = wx.cloud.database()
+const _ = db.command
 
 Page({
   data: {
@@ -13,13 +14,35 @@ Page({
     nearMode: false
   },
 
-  onShow() { this.fetchMapHouses() },
+  onLoad() {
+    this.__loaded = false
+    this.initLocation()
+  },
+
+  onShow() {
+    if (this.__loaded) return
+    this.__loaded = true
+    this.fetchMapHouses()
+  },
+
+  initLocation(manual) {
+    wx.getLocation({
+      type: 'gcj02',
+      success: (loc) => {
+        this.setData({ longitude: loc.longitude, latitude: loc.latitude })
+        if (manual) util.toast('已回到当前位置')
+      },
+      fail: () => {
+        if (manual) util.toast('定位失败，请在设置中开启位置权限')
+      }
+    })
+  },
 
   onSearchInput(e) { this.setData({ keyword: e.detail.value.trim() }) },
 
   onSearch() {
     this.setData({ nearMode: false })
-    this.fetchMapHouses(this.data.keyword)
+    this.fetchMapHouses(this.data.keyword, !!this.data.keyword)
   },
 
   // 兼容 GeoPoint / 数组 / 独立经纬度字段（修复原 length===2 误判）
@@ -75,19 +98,25 @@ Page({
     this.setData(next)
   },
 
-  fetchMapHouses(searchWord) {
+  fetchMapHouses(searchWord, focusResult) {
     searchWord = searchWord || ''
     wx.showLoading({ title: '加载房源中...' })
-    const query = { isShow: true }
+    const base = { isShow: true }
+    let query = base
     if (searchWord) {
       const safe = String(searchWord).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      query.title = db.RegExp({ regexp: safe, options: 'i' })
+      const re = db.RegExp({ regexp: safe, options: 'i' })
+      query = _.or([
+        Object.assign({}, base, { title: re }),
+        Object.assign({}, base, { address_name: re }),
+        Object.assign({}, base, { tags: re })
+      ])
     }
     db.collection('houses').where(query).limit(100).get()
       .then((res) => {
         wx.hideLoading()
         const houses = res.data || []
-        this.applyHouses(houses, houses.length > 0)
+        this.applyHouses(houses, !!focusResult && houses.length > 0)
         if (houses.length === 0 && searchWord) util.toast('没搜到相关的房子')
       })
       .catch(() => { wx.hideLoading(); util.toast('加载失败，请重试') })
@@ -118,8 +147,7 @@ Page({
   },
 
   moveToLocation() {
-    const mapCtx = wx.createMapContext('myMap')
-    mapCtx.moveToLocation()
+    this.initLocation(true)
   },
 
   onMarkerTap(e) {

@@ -3,6 +3,7 @@
     <view class="back-btn" catchtap="goBack">‹</view>
     <input class="search-box" type="text" placeholder="搜索小区/商圈" value="{{keyword}}"
       bindinput="onSearchInput" bindconfirm="onSearch" confirm-type="search" />
+    <view class="search-btn" catchtap="onSearch">搜索</view>
   </view>
 
   <map id="myMap" class="house-map" longitude="{{longitude}}" latitude="{{latitude}}" scale="13"
